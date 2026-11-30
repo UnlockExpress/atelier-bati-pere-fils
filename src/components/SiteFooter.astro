@@ -1,0 +1,86 @@
+---
+import { company } from '../data/company';
+
+const googleMapsAvis =
+  'https://www.google.com/maps/place/UNLOCK+EXPRESS/@48.8881307,2.0171826,11z/data=!4m8!3m7!1s0x684de0cae842f449:0xcb4e2cd9e7898a0f!8m2!3d48.8588418!4d2.1573583!9m1!1b1!16s%2Fg%2F11yk38m6p6?entry=ttu&g_ep=EgoyMDI2MDMwNC4xIKXMDSoASAFQAw%3D%3D';
+const services = [
+  'Ouverture porte',
+  'Changement serrure',
+  "Vitrerie d'urgence",
+  'Après effraction',
+  'Porte palière',
+  'Blindage porte',
+  'Remplacement vitre',
+  'Cornières anti‑pince',
+  'Volets roulants',
+  'Tarifs serrurerie',
+];
+const zones = ['Paris (1er – 20e)', '92 – Hauts‑de‑Seine', '93 – Seine‑St‑Denis', '94 – Val‑de‑Marne', '91 / 78 / 95'];
+---
+
+<!-- Avant footer -->
+<div class="topbar" data-aos="fade-up">
+  <div class="topbar-container">
+    <span class="badge-free">GRATUIT</span>
+    <span class="badge-urgence"><i class="fa-solid fa-bolt"></i> Urgence 24/7</span>
+    <a href={`tel:${company.telephoneLien}`} class="topbar-phone">
+      <i class="fa-solid fa-phone"></i> {company.telephone}
+    </a>
+    <a href={company.whatsapp} class="topbar-whatsapp">
+      <i class="fa-brands fa-whatsapp"></i> WhatsApp
+    </a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-col">
+      <h3>{company.nom}</h3>
+      <p>
+        Spécialiste du dépannage d'urgence en serrurerie et vitrerie.<br />
+        Service professionnel 24h/24 et 7j/7 à Paris et Île‑de‑France.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Nos Services</h3>
+      <ul>{services.map((s) => <li>{s}</li>)}</ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Zones d’intervention</h3>
+      <ul>{zones.map((z) => <li>{z}</li>)}</ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Informations</h3>
+      <ul>
+        <li><a href="/pages/mention.html">Mentions légales</a></li>
+        <li><a href="/pages/confidentialite.html">Politique de confidentialité</a></li>
+        <li><a href="/pages/cgv.html">Conditions générales de vente</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li>Disponible 7j/7 - 24h/24</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-social">
+      <a href="https://snapchat.com/add/unlock-express" target="_blank" rel="noopener"><i class="snap fa-brands fa-snapchat"></i></a>
+      <a href={`mailto:${company.email}`}><i class="envelope fa-solid fa-envelope"></i></a>
+    </div>
+    <div class="rights">
+      © 2026 {company.nom} – {company.formeCourte} – SIRET {company.siret}. Tous droits réservés.
+    </div>
+    <div class="footer-reviews">
+      <strong><span class="stars">★★★★★</span>5.0/5</strong> —
+      <a href={googleMapsAvis}>Voir les avis</a> • <a href={googleMapsAvis}>Laisser un avis</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Bouton de navigation -->
+<div class="nav-buttons">
+  <button id="scroll-down" class="nav-btn down"><i class="fa-solid fa-chevron-down"></i></button>
+  <button id="scroll-up" class="nav-btn up"><i class="fa-solid fa-chevron-up"></i></button>
+</div>

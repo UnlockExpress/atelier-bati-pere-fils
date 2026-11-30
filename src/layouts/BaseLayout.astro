@@ -1,0 +1,69 @@
+---
+import { company } from '../data/company';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Chemin de la page (ex. "/pages/mention.html"), pour la balise canonical */
+  path: string;
+  current?: 'services' | 'tarifs' | 'intervention' | 'devis' | 'faq' | 'blog';
+  home?: boolean;
+  ogImage?: string;
+  noindex?: boolean;
+}
+const {
+  title,
+  description,
+  path,
+  current,
+  home = false,
+  ogImage = `${company.url}/brand-logo.avif`,
+  noindex = false,
+} = Astro.props;
+const canonical = new URL(path, company.url).href;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content="lLTlN5ZDy0CMUBXsRRKXeKjtsndSJyvegbzikdT73VY" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={company.nom} />
+    <meta property="og:image" content={ogImage} />
+
+    <link rel="icon" type="image/x-icon" href="/favicon.png" />
+    <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+    <link rel="stylesheet" href="/font/stylesheet.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+
+    <!-- CSS / JS propres à chaque page -->
+    <slot name="head" />
+
+    <!-- headerFooter.css reste en dernier : il surcharge les CSS de page, comme avant la migration -->
+    <link rel="stylesheet" href="/css/headerFooter.css" />
+    <script is:inline src="/js/headerFooter.js" defer></script>
+  </head>
+
+  <body>
+    <SiteHeader current={current} home={home} />
+    <slot />
+    <SiteFooter />
+  </body>
+</html>

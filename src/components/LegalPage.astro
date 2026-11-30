@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { company } from '../data/company';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  heading: string;
+  intro: string;
+  /** Liens d'ancre vers les articles de la page : [{ id, label }] */
+  sommaire?: { id: string; label: string }[];
+}
+const { title, description, path, heading, intro, sommaire = [] } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} path={path}>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/css/mention.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+    <script is:inline src="/js/dataAOS.JS" defer></script>
+    <link rel="stylesheet" href="/css/special.css" />
+  </Fragment>
+
+  <section class="hero">
+    <div class="hero-badge">Disponible 24h/24 – 7j/7</div>
+    <h1>{heading} – <span>Atelier Bati<span class="logo-title"> père &amp; fils</span></span></h1>
+
+    <div class="contact-btn">
+      <a href={`tel:${company.telephoneLien}`}>
+        <i class="fa-solid fa-phone"></i>
+        Appel Urgence
+      </a>
+      <a href={company.whatsapp}>
+        <i class="fa-brands fa-whatsapp"></i>
+        WhatsApp
+      </a>
+      <a href="/pages/devis.html">
+        <i class="fa-solid fa-calculator"></i>
+        Devis Gratuit
+      </a>
+    </div>
+  </section>
+
+  <main class="mentions-legales">
+    <div class="ml-header" data-aos="zoom-in">
+      <h1>{heading}</h1>
+      <p class="ml-intro">{intro}</p>
+    </div>
+
+    {
+      sommaire.length > 0 && (
+        <nav class="ml-sommaire" aria-label="Sommaire">
+          {sommaire.map((s) => (
+            <a href={`#${s.id}`}>{s.label}</a>
+          ))}
+        </nav>
+      )
+    }
+
+    <slot />
+
+    <p class="ml-maj">Dernière mise à jour : {company.miseAJourLegale}</p>
+  </main>
+</BaseLayout>

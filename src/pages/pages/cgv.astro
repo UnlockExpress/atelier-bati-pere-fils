@@ -1,0 +1,232 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { company, adresseComplete } from '../../data/company';
+---
+
+<LegalPage
+  title="Conditions générales de vente | Atelier Bati Père & Fils, serrurier Paris"
+  description="Conditions générales de vente d'Atelier Bati Père & Fils : devis préalable, prix, paiement, droit de rétractation, garanties, responsabilité et médiation de la consommation."
+  path="/pages/cgv.html"
+  heading="Conditions générales de vente"
+  intro={`Les présentes conditions régissent les prestations de serrurerie, vitrerie et dépannage réalisées par ${company.nom}. Elles sont communiquées avant toute intervention et rappelées sur chaque devis.`}
+  sommaire={[
+    { id: 'objet', label: '1. Objet' },
+    { id: 'prestataire', label: '2. Prestataire' },
+    { id: 'identification', label: '3. Identification du client' },
+    { id: 'devis', label: '4. Devis et prix' },
+    { id: 'execution', label: '5. Intervention' },
+    { id: 'paiement', label: '6. Paiement' },
+    { id: 'retractation', label: '7. Rétractation' },
+    { id: 'garanties', label: '8. Garanties' },
+    { id: 'responsabilite', label: '9. Responsabilité' },
+    { id: 'professionnels', label: '10. Clients professionnels' },
+    { id: 'reclamations', label: '11. Réclamations et médiation' },
+    { id: 'droit', label: '12. Droit applicable' },
+  ]}
+>
+  <article class="ml-bloc" id="objet" data-aos="zoom-in">
+    <h2>1. Objet et champ d’application</h2>
+    <p>
+      Les présentes conditions générales de vente (« CGV ») s’appliquent à toutes les prestations de dépannage, de
+      réparation, d’installation et de fourniture de pièces en serrurerie, vitrerie, blindage de porte et volets
+      roulants réalisées par {company.nom} auprès de ses clients, particuliers (« consommateurs ») ou professionnels,
+      à Paris et en Île-de-France.
+    </p>
+    <p>
+      Toute commande d’une prestation implique l’acceptation sans réserve des CGV en vigueur au jour de la commande.
+      Les conditions particulières figurant sur le devis prévalent en cas de contradiction.
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="prestataire" data-aos="zoom-in">
+    <h2>2. Le prestataire</h2>
+    <p>
+      <strong>{company.denomination}</strong>, {company.formeJuridique} {company.capital && <> au capital de {company.capital}</>}, siège social : {adresseComplete}, France – RCS {company.rcsGreffe} {company.siren} – SIRET {company.siret} {company.tva && <> – TVA intracommunautaire {company.tva}</>}.
+    </p>
+    <p>
+      Téléphone : <a href={`tel:${company.telephoneLien}`}>{company.telephone}</a> – E-mail : <a href={`mailto:${company.email}`}>{company.email}</a>. Voir aussi les <a href="/pages/mention.html">mentions légales</a>.
+    </p>
+    {
+      company.assurance.assureur && (
+        <p>
+          Le prestataire est couvert par une assurance de responsabilité professionnelle souscrite auprès de {company.assurance.assureur} {company.assurance.contact && <> ({company.assurance.contact})</>}
+          {company.assurance.couverture && <>, couverture géographique : {company.assurance.couverture}</>}.
+        </p>
+      )
+    }
+  </article>
+
+  <article class="ml-bloc" id="identification" data-aos="zoom-in">
+    <h2>3. Identification du client et accès aux lieux</h2>
+    <p>
+      Avant toute ouverture de porte ou intervention sur une serrure, le client doit justifier de son identité et de son
+      droit d’occuper ou de faire intervenir sur les lieux (pièce d’identité, justificatif de domicile, bail, titre de
+      propriété ou mandat du propriétaire ou du syndic).
+    </p>
+    <p>
+      À défaut de justificatif, le technicien est en droit de refuser d’intervenir. Les frais de déplacement annoncés
+      lors de la prise de rendez-vous restent alors dus.
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="devis" data-aos="zoom-in">
+    <h2>4. Devis et prix</h2>
+    <p>
+      Un <strong>devis détaillé est remis au client avant toute intervention</strong>. Il précise la nature des
+      travaux, les pièces fournies, le prix total toutes taxes comprises, les éventuels frais de déplacement et
+      majorations, ainsi que la durée estimée. Les travaux ne commencent qu’après son acceptation par le client.
+    </p>
+    <p>
+      Les prix indiqués sur le site ou par téléphone sont des fourchettes indicatives : seul le devis accepté engage {company.nom}. Les interventions réalisées la nuit, le week-end et les jours fériés peuvent donner lieu à une
+      majoration, qui est annoncée avant le déplacement et mentionnée sur le devis.
+    </p>
+    <p>
+      Les conditions de gratuité du devis et les éventuels frais de déplacement ou de diagnostic en cas de refus du
+      devis sont communiqués au client avant le déplacement du technicien.
+    </p>
+    <p>
+      Si des travaux supplémentaires s’avèrent nécessaires en cours d’intervention, ils ne sont réalisés qu’après
+      remise d’un nouveau devis et accord exprès du client.
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="execution" data-aos="zoom-in">
+    <h2>5. Intervention et délais</h2>
+    <p>
+      Les délais d’arrivée annoncés (par exemple en urgence à Paris) sont des estimations qui dépendent de la
+      circulation, de la distance depuis notre siège et de la disponibilité des techniciens ; ils sont précisés lors de
+      l’appel et ne constituent pas un engagement ferme, sauf mention contraire au devis.
+    </p>
+    <p>
+      Le client s’engage à garantir l’accès aux lieux et à signaler tout élément utile (type de porte, serrure, état
+      de la fermeture, présence d’un système d’alarme ou de contrôle d’accès).
+    </p>
+    <p>
+      Le technicien privilégie l’ouverture sans détérioration. Lorsque la destruction ou le remplacement d’un élément
+      est nécessaire (cylindre, serrure, vitrage), il en informe le client et l’indique sur le devis.
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="paiement" data-aos="zoom-in">
+    <h2>6. Facturation et paiement</h2>
+    <p>
+      Le prix est payable à l’issue de l’intervention, sur remise de la facture, par les moyens de paiement indiqués
+      au devis (carte bancaire, virement, espèces dans la limite prévue par la loi…). Une facture est remise pour toute
+      prestation.
+    </p>
+    <p>
+      Pour les travaux importants (blindage de porte, fourniture de menuiseries ou de vitrages sur mesure), un acompte
+      peut être demandé à la commande ; son montant figure sur le devis.
+    </p>
+    <p>
+      Les pièces et équipements fournis restent la propriété de {company.nom} jusqu’au paiement intégral du prix, dans
+      la mesure permise par la loi.
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="retractation" data-aos="zoom-in">
+    <h2>7. Droit de rétractation (consommateurs)</h2>
+    <p>
+      Lorsque le contrat est conclu hors établissement (au domicile du client) ou à distance (par téléphone ou via le
+      site), le consommateur dispose d’un délai de <strong>14 jours</strong> à compter de la conclusion du contrat pour
+      se rétracter, sans avoir à motiver sa décision (articles L. 221-18 et suivants du Code de la consommation).
+    </p>
+    <p>Pour l’exercer, il suffit de nous le notifier par e-mail à <a href={`mailto:${company.email}`}>{company.email}</a> ou par courrier, avec une déclaration claire de sa volonté de se rétracter.</p>
+    <p>
+      <strong>Exceptions et exécution immédiate.</strong> Conformément à l’article L. 221-28 du Code de la
+      consommation, le droit de rétractation ne s’applique pas aux travaux d’entretien ou de réparation à réaliser en
+      urgence au domicile du consommateur et expressément demandés par lui, dans la limite des pièces et travaux
+      strictement nécessaires pour répondre à l’urgence. Il ne s’applique pas non plus aux biens confectionnés selon
+      les spécifications du consommateur ou nettement personnalisés.
+    </p>
+    <p>
+      Lorsque le consommateur demande que la prestation commence avant la fin du délai de 14 jours, il en fait la
+      demande expresse sur le devis ; s’il se rétracte ensuite, il règle la part de prestation déjà fournie
+      (article L. 221-25 du Code de la consommation).
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="garanties" data-aos="zoom-in">
+    <h2>8. Garanties</h2>
+    <p>
+      Les biens fournis bénéficient de la garantie légale de conformité (articles L. 217-3 et suivants du Code de la
+      consommation) et de la garantie des vices cachés (articles 1641 et suivants du Code civil), que le client soit
+      ou non couvert par une garantie commerciale.
+    </p>
+    <p>
+      Toute garantie commerciale complémentaire (durée, pièces et main-d’œuvre couvertes) est précisée sur le devis
+      et la facture. Elle ne s’applique pas aux dommages résultant d’un usage anormal, d’un défaut d’entretien, d’une
+      intervention d’un tiers ou d’une effraction ultérieure.
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="responsabilite" data-aos="zoom-in">
+    <h2>9. Responsabilité</h2>
+    <p>
+      {company.nom} est responsable des dommages résultant de sa faute dans l’exécution de la prestation, dans les
+      conditions du droit commun et dans la limite des garanties légales applicables aux consommateurs.
+    </p>
+    <p>
+      Elle ne peut être tenue responsable des dommages antérieurs à l’intervention (huisserie, porte ou vitrage déjà
+      abîmés, vice de construction), ni de ceux résultant d’informations inexactes fournies par le client ou de
+      l’absence de justificatif prévu à l’article 3. Aucune clause des présentes ne limite les droits que le
+      consommateur tient de la loi.
+    </p>
+    <p>
+      En cas de force majeure (événement imprévisible et irrésistible : intempéries exceptionnelles, blocage des
+      transports, etc.), l’exécution de la prestation peut être retardée ou suspendue sans que cela donne lieu à
+      dédommagement.
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="professionnels" data-aos="zoom-in">
+    <h2>10. Clients professionnels</h2>
+    <p>
+      Pour les clients professionnels (entreprises, syndics, bailleurs…), les factures sont payables dans un délai de
+      30 jours à compter de leur date d’émission, sauf accord contraire écrit. Tout retard de paiement entraîne de
+      plein droit des pénalités calculées au taux de trois fois le taux d’intérêt légal, ainsi qu’une indemnité
+      forfaitaire de 40 € pour frais de recouvrement (article L. 441-10 du Code de commerce).
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="reclamations" data-aos="zoom-in">
+    <h2>11. Réclamations et médiation de la consommation</h2>
+    <p>
+      Pour toute réclamation, contactez-nous en premier lieu par e-mail à <a href={`mailto:${company.email}`}>{company.email}</a> ou par téléphone au {company.telephone}. Nous nous
+      engageons à vous répondre dans les meilleurs délais.
+    </p>
+    <p>
+      Conformément à l’article L. 612-1 du Code de la consommation, si le litige n’a pas été résolu, le consommateur
+      peut recourir gratuitement à un médiateur de la consommation. {
+        company.mediateur.nom ? (
+          <>
+            Le médiateur compétent est : <strong>{company.mediateur.nom}</strong> {company.mediateur.adresse && <>, {company.mediateur.adresse}</>}
+            {company.mediateur.site && (
+              <>
+                {' '}
+                –{' '} <a href={company.mediateur.site} target="_blank" rel="noopener">
+                  {company.mediateur.site.replace('https://', '')}
+                </a>
+              </>
+            )} .
+          </>
+        ) : (
+          <> Les coordonnées du médiateur sont communiquées sur simple demande.</>
+        )
+      }
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="droit" data-aos="zoom-in">
+    <h2>12. Données personnelles, droit applicable et litiges</h2>
+    <p>
+      Le traitement de vos données personnelles est décrit dans la <a href="/pages/confidentialite.html">politique de confidentialité</a>.
+    </p>
+    <p>
+      Les présentes CGV sont soumises au droit français. En cas de litige, et à défaut de résolution amiable, les
+      tribunaux français sont compétents ; le consommateur peut saisir, à son choix, la juridiction du lieu où il
+      demeurait au moment de la conclusion du contrat ou de la survenance du fait dommageable. Pour les clients
+      professionnels, le tribunal de commerce du siège de {company.nom} est seul compétent.
+    </p>
+  </article>
+</LegalPage>
