@@ -1,0 +1,92 @@
+# ==========================================
+# 1. SECRETS & ENVIRONNEMENT (CRITIQUE)
+# ==========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+secrets.*
+
+# ==========================================
+# 2. DÉPENDANCES & GESTIONNAIRES DE PAQUETS
+# ==========================================
+node_modules/
+vendor/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pnpm-store/
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ==========================================
+# 3. BUILDS, COMPILATIONS & ARTEFACTS
+# ==========================================
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+.cache/
+*.tsbuildinfo
+coverage/
+.nyc_output/
+*.min.js
+*.min.css
+
+# ==========================================
+# 4. LOGS & FICHIERS TEMPORAIRES
+# ==========================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# ==========================================
+# 5. BASES DE DONNÉES LOCALES & UPLOADS
+# ==========================================
+*.sqlite
+*.sqlite3
+*.db
+dump.rdb
+
+# ==========================================
+# 6. ÉDITEURS DE CODE & IDE
+# ==========================================
+.vscode/*
+.idea/
+*.iml
+*.sublime-workspace
+*.sublime-project
+
+# ==========================================
+# 7. SYSTÈME D'EXPLOITATION (LINUX / MAC / WIN)
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.directory
+priv/
+
+
+*.pdf
