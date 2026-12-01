@@ -1,0 +1,19 @@
+---
+/**
+ * Icônes du site (onglet du navigateur, iOS, Android, Google).
+ * Une seule déclaration, utilisée par BaseLayout : à modifier ici uniquement.
+ *
+ * Fichiers :
+ *   public/favicon.ico                         racine : navigateurs et robots le demandent d'eux-mêmes
+ *   public/favicon/favicon-96x96.png           onglet (écrans haute densité) ; Google exige un multiple de 48 px
+ *   public/favicon/apple-touch-icon.png        écran d'accueil iOS (180×180, fond blanc : iOS ne gère pas la transparence)
+ *   public/favicon/web-app-manifest-*.png      Android / installation (déclarés dans site.webmanifest)
+ */
+---
+
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+<link rel="manifest" href="/favicon/site.webmanifest" />
+<meta name="apple-mobile-web-app-title" content="Atelier Bati" />
+<meta name="theme-color" content="#ffffff" />

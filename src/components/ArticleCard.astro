@@ -1,0 +1,48 @@
+---
+/** Carte d'un article sur la page blog. Le HTML reste celui qu'attendent blog.css et blog.js. */
+import type { Article } from "../lib/article-types";
+import { categories } from "../data/categories";
+import { articlePath } from "../lib/articles";
+
+interface Props {
+  article: Article;
+}
+const { article } = Astro.props;
+const mainCategory = article.categories[0];
+// data-category : « nouveau » (si besoin) + toutes les catégories → utilisé par les filtres de blog.js
+const dataCategory = [...(article.isNew ? ["nouveau"] : []), ...article.categories].join(" ");
+---
+
+<a href={articlePath(article.slug)} class="blog-card" data-category={dataCategory}>
+  <img loading="lazy" src={article.image} alt="" />
+  <div class="blog-tags">
+    {
+      article.isNew && (
+        <span class="tag tag-new">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-sparkles h-3 w-3"
+          >
+            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+            <path d="M20 3v4" />
+            <path d="M22 5h-4" />
+            <path d="M4 17v2" />
+            <path d="M5 18H3" />
+          </svg>
+          Nouveau
+        </span>
+      )
+    }
+    <span class={`tag tag-cat ${mainCategory}`}>{categories[mainCategory].label}</span>
+  </div>
+  <h3>{article.cardTitle ?? article.title}</h3>
+  <p>{article.excerpt}</p>
+</a>

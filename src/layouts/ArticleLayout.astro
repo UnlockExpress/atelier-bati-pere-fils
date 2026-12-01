@@ -1,0 +1,116 @@
+---
+/**
+ * Modèle unique de toutes les pages d'article (header, footer, mise en page, SEO).
+ * Reçoit les métadonnées (src/data/articles.ts) et le contenu HTML (src/content/articles/<slug>.html).
+ */
+import BaseLayout from "./BaseLayout.astro";
+import { company } from "../data/company";
+import type { Article } from "../lib/article-types";
+import {
+  articlePath,
+  articleUrl,
+  formatDate,
+  imageUrl,
+  seoTitleOf,
+} from "../lib/articles";
+
+interface Props {
+  article: Article;
+  /** Contenu HTML de l'article (introduction + sections), inséré tel quel. */
+  html: string;
+}
+const { article, html } = Astro.props;
+
+const blogUrl = `${company.url}/pages/blog`;
+const organization = { "@type": "Organization", name: company.nom, url: company.url };
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title.slice(0, 110),
+    description: article.description,
+    image: [imageUrl(article.image)],
+    datePublished: article.date,
+    dateModified: article.updated ?? article.date,
+    inLanguage: "fr-FR",
+    author: organization,
+    publisher: {
+      ...organization,
+      logo: { "@type": "ImageObject", url: `${company.url}/brand-icon.png` },
+    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl(article.slug) },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Accueil", item: `${company.url}/` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: blogUrl },
+      { "@type": "ListItem", position: 3, name: article.breadcrumb, item: articleUrl(article.slug) },
+    ],
+  },
+];
+// "<" échappé pour qu'aucune donnée ne puisse fermer la balise <script> ; un <script> par objet
+const jsonLdScripts = jsonLd.map((data) => JSON.stringify(data).replace(/</g, "\\u003c"));
+---
+
+<BaseLayout
+  title={seoTitleOf(article)}
+  description={article.description}
+  path={articlePath(article.slug)}
+  current="blog"
+  ogImage={imageUrl(article.image)}
+  ogType="article"
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/css/articles.css" />
+    <meta property="article:published_time" content={article.date} />
+    {article.updated && <meta property="article:modified_time" content={article.updated} />}
+    {jsonLdScripts.map((json) => <script type="application/ld+json" is:inline set:html={json} />)}
+  </Fragment>
+
+  <div class="container">
+    <nav class="fil-nav" aria-label="Fil d'Ariane">
+      <ul>
+        <li class="fil-arianne">
+          <a href="/"><i class="fa-solid fa-home"></i> Accueil</a>
+        </li>
+        <li aria-hidden="true">&gt;</li>
+        <li class="fil-arianne">
+          <a href="/pages/blog#blog">Blog</a>
+        </li>
+        <li aria-hidden="true">&gt;</li>
+        <li class="fil-arianne" aria-current="page">{article.breadcrumb}</li>
+      </ul>
+    </nav>
+
+    <!-- META -->
+    <div class="publication">
+      <ul>
+        <li><i class="fa-solid fa-calendar"></i></li>
+        <li>
+          Publié le <time datetime={article.date}>{formatDate(article.date)}</time>
+        </li>
+        {
+          article.updated && (
+            <>
+              <li class="point">•</li>
+              <li>
+                Mis à jour le <time datetime={article.updated}>{formatDate(article.updated)}</time>
+              </li>
+            </>
+          )
+        }
+        <li class="point">•</li>
+        <li>{article.readingTime} min de lecture</li>
+      </ul>
+    </div>
+
+    <!-- TITRE -->
+    <h1 class="article-name">{article.title}</h1>
+
+    <!-- CONTENU : src/content/articles/<slug>.html -->
+    <Fragment set:html={html} />
+  </div>
+</BaseLayout>

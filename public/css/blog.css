@@ -516,3 +516,52 @@ body {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+/* ── PAGINATION : « … », flèches sur mobile, accessibilité ─────────────── */
+.page-ellipsis {
+  min-width: 22px;
+  text-align: center;
+  color: var(--gray);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  user-select: none;
+}
+
+.page-btn-arrow {
+  display: none;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.page-btn:focus-visible,
+.filter-btn:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .pagination {
+    gap: 6px;
+  }
+
+  .page-btn {
+    min-width: 38px;
+    padding: 0 8px;
+  }
+
+  .page-btn.prev,
+  .page-btn.next {
+    padding: 0 12px;
+  }
+
+  .page-btn-label {
+    display: none;
+  }
+
+  .page-btn-arrow {
+    display: inline;
+  }
+
+  .page-ellipsis {
+    min-width: 16px;
+  }
+}

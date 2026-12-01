@@ -1,0 +1,19 @@
+---
+/**
+ * Route dynamique : génère /articles/<slug> pour chaque article du registre
+ * (src/data/articles.ts). Aucune page à créer à la main.
+ */
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { getArticles, getArticleHtml } from "../../lib/articles";
+
+export function getStaticPaths() {
+  return getArticles().map((article) => ({
+    params: { slug: article.slug },
+    props: { article, html: getArticleHtml(article.slug) },
+  }));
+}
+
+const { article, html } = Astro.props;
+---
+
+<ArticleLayout article={article} html={html} />
