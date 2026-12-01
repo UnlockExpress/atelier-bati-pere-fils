@@ -1,34 +1,47 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title={"Services Serrurerie Paris | Ouverture de Porte & Dépannage – Atelier Bati Père & Fils"}
-  description={"Découvrez nos services de serrurerie à Paris : ouverture de porte, changement de serrure, dépannage rapide en Île-de-France avec Atelier Bati Père & Fils."}
-  path="/pages/services.html"
+  title={
+    "Services Serrurerie Paris | Ouverture de Porte & Dépannage – Atelier Bati Père & Fils"
+  }
+  description={
+    "Découvrez nos services de serrurerie à Paris : ouverture de porte, changement de serrure, dépannage rapide en Île-de-France avec Atelier Bati Père & Fils."
+  }
+  path="/pages/services"
   current="services"
 >
   <Fragment slot="head">
-    <link rel="stylesheet" href="/css/services.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-    <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+    <link rel="stylesheet" href="/css/services.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+    />
+    <script
+      is:inline
+      src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"
+      defer
+    ></script>
     <script is:inline src="/js/dataAOS.JS" defer></script>
-    <link rel="stylesheet" href="/css/special.css">
+    <link rel="stylesheet" href="/css/special.css" />
   </Fragment>
 
   <!--HERO-->
   <!-- HERO -->
   <section class="hero">
     <div class="hero-badge">Disponible 24h/24 – 7j/7</div>
-    <h1>Nos <span>Services</span></h1>
+    <h1>
+      Nos <span>Services</span>
+    </h1>
     <p>
-      Atelier Bati Père & Fils propose une gamme complète de prestations en serrurerie et vitrerie pour les particuliers
-      et les
-      professionnels à Paris et en Île-de-France. Que vous ayez besoin d'une ouverture de porte en urgence, d'un
-      blindage certifié A2P ou d'un remplacement de vitre, nos serruriers qualifiés interviennent rapidement avec un
-      tarif transparent, annoncé avant toute intervention.
+      Atelier Bati Père & Fils propose une gamme complète de prestations en
+      serrurerie et vitrerie pour les particuliers et les professionnels à Paris
+      et en Île-de-France. Que vous ayez besoin d'une ouverture de porte en
+      urgence, d'un blindage certifié A2P ou d'un remplacement de vitre, nos
+      serruriers qualifiés interviennent rapidement avec un tarif transparent,
+      annoncé avant toute intervention.
     </p>
-
 
     <div class="contact-btn">
       <a href="tel:0759656065">
@@ -39,29 +52,27 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <i class="fa-brands fa-whatsapp"></i>
         WhatsApp
       </a>
-      <a href="./devis.html">
+      <a href="./devis">
         <i class="fa-solid fa-calculator"></i>
         Devis Gratuit
       </a>
     </div>
   </section>
 
-
-
-
-
-
   <!--SERVICES-->
   <section class="services">
     <div class="container">
       <h2 data-aos="fade-right">Accès rapide aux services</h2>
-      <p class="subtitle" data-aos="fade-left">Trouvez rapidement le service dont vous avez besoin</p>
+      <p class="subtitle" data-aos="fade-left">
+        Trouvez rapidement le service dont vous avez besoin
+      </p>
 
       <div class="services-grid">
-
         <!-- SERVICE ITEM -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="red-i fa-solid fa-key"></i> Porte claquée</h3>
+          <h3>
+            <i class="red-i fa-solid fa-key"></i> Porte claquée
+          </h3>
           <p>Ouverture rapide 24/7</p>
           <span class="price">À partir de 90€ TTC</span>
 
@@ -77,7 +88,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <!-- SERVICE ITEM -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="blue-i fa-solid fa-shield"></i> Blindage de porte</h3>
+          <h3>
+            <i class="blue-i fa-solid fa-shield"></i> Blindage de porte
+          </h3>
           <p>Sécurité A2P certifiée</p>
           <span class="price">sur devis</span>
 
@@ -93,7 +106,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <!-- SERVICE ITEM -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="blue-i fa-solid fa-shield"></i> Pack cornières + serrure</h3>
+          <h3>
+            <i class="blue-i fa-solid fa-shield"></i> Pack cornières + serrure
+          </h3>
           <p>Protection anti-effraction</p>
           <span class="price">À partir de 450€ TTC</span>
 
@@ -109,7 +124,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <!-- SERVICE ITEM -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="blue-i fa-solid fa-lock-open"></i> Cornières seules</h3>
+          <h3>
+            <i class="blue-i fa-solid fa-lock-open"></i> Cornières seules
+          </h3>
           <p>Anti-pince et anti-dégondage</p>
           <span class="price">À partir de 120€ TTC</span>
 
@@ -125,7 +142,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <!-- SERVICE ITEM -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="blue-i fa-regular fa-building"></i> Copropriétés</h3>
+          <h3>
+            <i class="blue-i fa-regular fa-building"></i> Copropriétés
+          </h3>
           <p>Solutions pour syndics</p>
           <span class="price">Devis gratuit</span>
 
@@ -141,7 +160,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <!-- SERVICE ITEM -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="blue-i fa-solid fa-wrench"></i> Remplacement de vitre</h3>
+          <h3>
+            <i class="blue-i fa-solid fa-wrench"></i> Remplacement de vitre
+          </h3>
           <p>Tous types de vitrages</p>
           <span class="price">À partir de 150€</span>
 
@@ -157,7 +178,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <!-- SERVICE ITEM -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="blue-i fa-solid fa-lock"></i> Serrure multipoints</h3>
+          <h3>
+            <i class="blue-i fa-solid fa-lock"></i> Serrure multipoints
+          </h3>
           <p>3, 5, 7 points de fermeture</p>
           <span class="price">À partir de 450€ TTC</span>
 
@@ -173,7 +196,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <!-- SERVICE ITEM -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="red-i fa-solid fa-gear"></i> Réparation de serrure</h3>
+          <h3>
+            <i class="red-i fa-solid fa-gear"></i> Réparation de serrure
+          </h3>
           <p>Diagnostic et remise en état</p>
           <span class="price">À partir de 120€ TTC</span>
 
@@ -196,30 +221,34 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <h1>Ouverture porte rapide en Île-de-France – intervention 24/7</h1>
 
       <p class="subtitle">
-        Des professionnels qualifiés à votre service 24h/24 et 7j/7 pour tous vos
-        problèmes de serrurerie, vitrerie et sécurisation
+        Des professionnels qualifiés à votre service 24h/24 et 7j/7 pour tous
+        vos problèmes de serrurerie, vitrerie et sécurisation
       </p>
     </div>
   </section>
 
-
-
   <!--urgence-services-->
   <section class="urgence-services">
     <div class="container">
-      <h2><i class="red-i fa-solid fa-key"></i></h2>
+      <h2>
+        <i class="red-i fa-solid fa-key"></i>
+      </h2>
       <h2>Services d'urgence 24h/24</h2>
       <p class="subtitle">
-        Intervention rapide en moins de 45 minutes* • Tarifs transparents • Pas de mauvaise surprise
+        Intervention rapide en moins de 45 minutes* • Tarifs transparents • Pas
+        de mauvaise surprise
       </p>
 
       <div class="urgence-grid">
-
         <!-- SERVICE 1 -->
         <div class="urgence-card" data-aos="fade-up">
           <span class="badge">URGENCE</span>
-          <h3><i class="blue-i fa-solid fa-key"></i> Serrurerie d'urgence</h3>
-          <p class="desc">Ouverture de portes claquées, changement de serrures, réparation...</p>
+          <h3>
+            <i class="blue-i fa-solid fa-key"></i> Serrurerie d'urgence
+          </h3>
+          <p class="desc">
+            Ouverture de portes claquées, changement de serrures, réparation...
+          </p>
           <span class="price">À partir de 120€ TTC</span>
 
           <a href="tel:0759656065" class="btn-call">
@@ -230,8 +259,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <!-- SERVICE 2 -->
         <div class="urgence-card" data-aos="fade-up">
           <span class="badge">URGENCE</span>
-          <h3><i class="blue-i fa-solid fa-lock"></i> Porte claquée</h3>
-          <p class="desc">Intervention rapide pour ouverture de porte claquée sans endommager la serrure.</p>
+          <h3>
+            <i class="blue-i fa-solid fa-lock"></i> Porte claquée
+          </h3>
+          <p class="desc">
+            Intervention rapide pour ouverture de porte claquée sans endommager
+            la serrure.
+          </p>
           <span class="price">À partir de 120€ TTC</span>
 
           <a href="tel:0759656065" class="btn-call">
@@ -242,8 +276,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <!-- SERVICE 3 -->
         <div class="urgence-card" data-aos="fade-up">
           <span class="badge">URGENCE</span>
-          <h3><i class="blue-i fa-solid fa-gear"></i> Serrure cassée ou clé cassée</h3>
-          <p class="desc">Réparation et remplacement de serrures défaillantes ou cassées.</p>
+          <h3>
+            <i class="blue-i fa-solid fa-gear"></i> Serrure cassée ou clé cassée
+          </h3>
+          <p class="desc">
+            Réparation et remplacement de serrures défaillantes ou cassées.
+          </p>
           <span class="price">À partir de 120€</span>
 
           <a href="tel:0759656065" class="btn-call">
@@ -254,21 +292,24 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <!-- SERVICE 4 -->
         <div class="urgence-card" data-aos="fade-up">
           <span class="badge">URGENCE</span>
-          <h3><i class="blue-i fa-solid fa-shield"></i> Sécurisation après effraction</h3>
-          <p class="desc">Remise en sécurité immédiate de votre domicile ou commerce.</p>
+          <h3>
+            <i class="blue-i fa-solid fa-shield"></i> Sécurisation après
+            effraction
+          </h3>
+          <p class="desc">
+            Remise en sécurité immédiate de votre domicile ou commerce.
+          </p>
           <span class="price">À partir de 210€</span>
 
           <a href="tel:0759656065" class="btn-call">
             <i class="fa-solid fa-phone"></i> Appeler unlock
           </a>
         </div>
-
       </div>
     </div>
   </section>
 
   <div class="footer-urgence">
-
     <h3>Une urgence ? Nous intervenons en moins de 30 minutes</h3>
     <p>Service disponible 24h/24, 7j/7 dans toute l’Île-de-France</p>
 
@@ -277,133 +318,178 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <i class="fa-solid fa-phone"></i> Appelez-nous maintenant
       </a>
 
-      <a href="./devis.html" class="btn-urgence-devis">
+      <a href="./devis" class="btn-urgence-devis">
         Demander un devis gratuit
       </a>
     </div>
-
   </div>
-
 
   <!--SERVICES STANDARDS-->
   <section class="services-standards">
     <div class="container">
-      <h2><i class="grey-i fa-solid fa-gear"></i></h2>
+      <h2>
+        <i class="grey-i fa-solid fa-gear"></i>
+      </h2>
       <h2>Services Standards</h2>
       <p class="subtitle">
         Installations programmées • Devis gratuit • Garantie professionnelle
       </p>
 
       <div class="standards-grid">
-
         <!-- 1 -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="grey-i fa-solid fa-shield"></i> Installation blindage</h3>
-          <p class="desc">Pose de portes blindées et systèmes de blindage pour renforcer votre sécurité</p>
+          <h3>
+            <i class="grey-i fa-solid fa-shield"></i> Installation blindage
+          </h3>
+          <p class="desc">
+            Pose de portes blindées et systèmes de blindage pour renforcer votre
+            sécurité
+          </p>
           <span class="price">À partir de 1590€</span>
-          <a href="./devis.html" class="btn call">
+          <a href="./devis" class="btn call">
             <i class="fa-solid fa-shield"></i> Devis gratuit unlock
           </a>
         </div>
 
         <!-- 2 -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="grey-i fa-solid fa-eye"></i> Audit sécurité</h3>
-          <p class="desc">Analyse complète de vos installations pour optimiser votre niveau de sécurité</p>
+          <h3>
+            <i class="grey-i fa-solid fa-eye"></i> Audit sécurité
+          </h3>
+          <p class="desc">
+            Analyse complète de vos installations pour optimiser votre niveau de
+            sécurité
+          </p>
           <span class="price">À partir de 159€</span>
-          <a href="./devis.html" class="btn call">
+          <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
         </div>
 
         <!-- 3 -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="grey-i fa-solid fa-tools"></i> Maintenance préventive</h3>
-          <p class="desc">Entretien régulier de vos installations pour éviter les pannes et dysfonctionnements
+          <h3>
+            <i class="grey-i fa-solid fa-tools"></i> Maintenance préventive
+          </h3>
+          <p class="desc">
+            Entretien régulier de vos installations pour éviter les pannes et
+            dysfonctionnements
           </p>
           <span class="price">À partir de 109€</span>
-          <a href="./devis.html" class="btn call">
+          <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
         </div>
 
         <!-- 4 -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="grey-i fa-solid fa-video"></i> Vidéosurveillance</h3>
-          <p class="desc">Solutions complètes de vidéosurveillance – Vente et location de matériel
-            professionnel</p>
+          <h3>
+            <i class="grey-i fa-solid fa-video"></i> Vidéosurveillance
+          </h3>
+          <p class="desc">
+            Solutions complètes de vidéosurveillance – Vente et location de
+            matériel professionnel
+          </p>
           <span class="price">Devis</span>
-          <a href="./devis.html" class="btn call">
+          <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
         </div>
 
         <!-- 5 -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="grey-i fa-solid fa-building"></i> Copropriété clé en main</h3>
-          <p class="desc">Solutions complètes de sécurisation pour copropriétés et immeubles collectifs</p>
+          <h3>
+            <i class="grey-i fa-solid fa-building"></i> Copropriété clé en main
+          </h3>
+          <p class="desc">
+            Solutions complètes de sécurisation pour copropriétés et immeubles
+            collectifs
+          </p>
           <span class="price">À partir de 1059€</span>
-          <a href="./devis.html" class="btn call">
+          <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
         </div>
 
         <!-- 6 -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="grey-i fa-solid fa-wrench"></i> Vitrerie professionnelle</h3>
-          <p class="desc">Remplacement de vitres cassées, pose de vitrages, sécurisation après effraction</p>
+          <h3>
+            <i class="grey-i fa-solid fa-wrench"></i> Vitrerie professionnelle
+          </h3>
+          <p class="desc">
+            Remplacement de vitres cassées, pose de vitrages, sécurisation après
+            effraction
+          </p>
           <span class="price">À partir de 150€</span>
-          <a href="./devis.html" class="btn call">
+          <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
         </div>
 
         <!-- 7 -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="grey-i fa-solid fa-gear"></i> Portes coulissantes automatiques</h3>
-          <p class="desc">Installation et réparation de portes coulissantes automatiques et à bras</p>
+          <h3>
+            <i class="grey-i fa-solid fa-gear"></i> Portes coulissantes
+            automatiques
+          </h3>
+          <p class="desc">
+            Installation et réparation de portes coulissantes automatiques et à
+            bras
+          </p>
           <span class="price">À partir de 2590€</span>
-          <a href="./devis.html" class="btn call">
+          <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
         </div>
 
         <!-- 8 -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="grey-i fa-solid fa-building"></i> Fenêtres PVC</h3>
-          <p class="desc">Installation de fenêtres PVC avec différents types de vitrages et systèmes
-            d’ouverture</p>
+          <h3>
+            <i class="grey-i fa-solid fa-building"></i> Fenêtres PVC
+          </h3>
+          <p class="desc">
+            Installation de fenêtres PVC avec différents types de vitrages et
+            systèmes d’ouverture
+          </p>
           <span class="price">À partir de 399€</span>
-          <a href="./devis.html" class="btn call">
+          <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
         </div>
 
         <!-- 9 -->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="grey-i fa-solid fa-gear"></i> Volets roulants & stores</h3>
-          <p class="desc">Installation, dépannage et maintenance de volets roulants et stores motorisés</p>
+          <h3>
+            <i class="grey-i fa-solid fa-gear"></i> Volets roulants & stores
+          </h3>
+          <p class="desc">
+            Installation, dépannage et maintenance de volets roulants et stores
+            motorisés
+          </p>
           <span class="price">À partir de 65€</span>
-          <a href="./devis.html" class="btn call">
+          <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
         </div>
 
         <!--10-->
         <div class="service-card" data-aos="fade-up">
-          <h3><i class="grey-i fa-solid fa-users"></i> Clé entreprise et copropriété</h3>
-          <p class="desc">Solutions complètes de gestion d'accès et organigramme de clés pour entreprises et
-            copropriétés</p>
+          <h3>
+            <i class="grey-i fa-solid fa-users"></i> Clé entreprise et
+            copropriété
+          </h3>
+          <p class="desc">
+            Solutions complètes de gestion d'accès et organigramme de clés pour
+            entreprises et copropriétés
+          </p>
           <span class="price">À partir de 590€</span>
-          <a href="./devis.html" class="btn call">
+          <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
         </div>
       </div>
-
     </div>
   </section>
-
 
   <!--MAIN-->
   <main>
@@ -413,10 +499,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         Zones d'intervention
       </h2>
       <p class="zones-intro">
-        Nous intervenons dans tout Paris (1<sup>er</sup> au 20<sup>e</sup> arrondissement) et en Île-de-France :
-        Boulogne-Billancourt, Versailles, Nanterre, Saint-Denis, Créteil, Montreuil, Argenteuil, Courbevoie,
-        Levallois-Perret, Neuilly-sur-Seine, Issy-les-Moulineaux, Vincennes, Sarcelles, Évry, Cergy,
-        et plus de 80 communes.
+        Nous intervenons dans tout Paris (1<sup>er</sup> au 20<sup>e</sup>{" "}
+        arrondissement) et en Île-de-France : Boulogne-Billancourt, Versailles,
+        Nanterre, Saint-Denis, Créteil, Montreuil, Argenteuil, Courbevoie,
+        Levallois-Perret, Neuilly-sur-Seine, Issy-les-Moulineaux, Vincennes,
+        Sarcelles, Évry, Cergy, et plus de 80 communes.
       </p>
       <div class="zones-links">
         <span>Serrurier Paris 15</span>
@@ -426,10 +513,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <span>Serrurier Versailles</span>
         <span>Serrurier Nanterre</span>
         <span>Serrurier Boulogne-Billancourt</span>
-        <a href="./intervention.html" class="all">→ Toutes nos zones d'intervention</a>
+        <a href="./intervention" class="all">
+          → Toutes nos zones d'intervention
+        </a>
       </div>
     </section>
-
 
     <section>
       <h2 class="section-title">
@@ -437,11 +525,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         Pourquoi choisir Atelier Bati Père & Fils ?
       </h2>
       <div class="trust-grid">
-
         <div class="trust-item">
           <span class="trust-icon">⭐</span>
           <div class="trust-text">
-            <strong><span class="stars">★★★★★</span> 5/5 sur Google</strong>
+            <strong>
+              <span class="stars">★★★★★</span> 5/5 sur Google
+            </strong>
             <span>Plus de 30 avis clients vérifiés</span>
           </div>
         </div>
@@ -493,22 +582,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <span>Accepté</span>
           </div>
         </div>
-
       </div>
     </section>
 
-
     <div class="links-row">
-      <a href="../index.html?#avis">Avis clients</a>
+      <a href="../index?#avis">Avis clients</a>
       <span class="sep">|</span>
-      <a href="./devis.html">Devis gratuit</a>
+      <a href="./devis">Devis gratuit</a>
       <span class="sep">|</span>
-      <a href="./blog.html">Blog serrurerie</a>
+      <a href="./blog">Blog serrurerie</a>
     </div>
-
   </main>
-
-
-  
-
 </BaseLayout>

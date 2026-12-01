@@ -1,19 +1,28 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
   title={"Tarifs Serrurier Paris | Prix Transparent – Atelier Bati Père & Fils"}
-  description={"Consultez nos tarifs de serrurerie à Paris. Prix clairs, sans surprise. Intervention rapide en Île-de-France avec Atelier Bati Père & Fils."}
-  path="/pages/tarifs.html"
+  description={
+    "Consultez nos tarifs de serrurerie à Paris. Prix clairs, sans surprise. Intervention rapide en Île-de-France avec Atelier Bati Père & Fils."
+  }
+  path="/pages/tarifs"
   current="tarifs"
 >
   <Fragment slot="head">
-    <link rel="stylesheet" href="/css/tarifs.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-    <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+    <link rel="stylesheet" href="/css/tarifs.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+    />
+    <script
+      is:inline
+      src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"
+      defer
+    ></script>
     <script is:inline src="/js/dataAOS.JS" defer></script>
-    <link rel="stylesheet" href="/css/special.css">
+    <link rel="stylesheet" href="/css/special.css" />
     <script is:inline src="/js/faqAccordion.js" defer></script>
   </Fragment>
 
@@ -21,12 +30,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <!-- HERO -->
   <section class="hero">
     <div class="hero-badge">Disponible 24h/24 – 7j/7</div>
-    <h1>Tarifs Serrurier Paris – Prix 2026 <span>Transparents</span></h1>
+    <h1>
+      Tarifs Serrurier Paris – Prix 2026 <span>Transparents</span>
+    </h1>
     <p>
-      Tous nos prix TTC incluent déplacement et main-d'œuvre.
-      Devis gratuit par téléphone, tarif ferme avant intervention. Aucun frais caché.
+      Tous nos prix TTC incluent déplacement et main-d'œuvre. Devis gratuit par
+      téléphone, tarif ferme avant intervention. Aucun frais caché.
     </p>
-
 
     <div class="contact-btn">
       <a href="tel:0759656065">
@@ -37,16 +47,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <i class="fa-brands fa-whatsapp"></i>
         WhatsApp
       </a>
-      <a href="./devis.html">
+      <a href="./devis">
         <i class="fa-solid fa-calculator"></i>
         Devis Gratuit
       </a>
     </div>
   </section>
-
-
-
-
 
   <!--TARIFS GRILLES-->
   <section class="tarif-grille" data-aos="zoom-in">
@@ -54,17 +60,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <h2>Grille tarifaire complète</h2>
 
       <p class="tarif-info">
-        Majoration nuit (20h–8h), week-end et jours fériés : <strong>+50%</strong>
+        Majoration nuit (20h–8h), week-end et jours fériés :{" "}
+        <strong>+50%</strong>
       </p>
     </div>
   </section>
 
-
-
   <!--TABLE-->
   <section class="tarifs-table">
     <div class="container">
-
       <table class="pricing-table">
         <thead data-aos="fade-down">
           <tr>
@@ -163,22 +167,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </div>
   </section>
 
-
   <!--NOTE-INFO-->
   <section class="note-info" data-aos="zoom-in">
     <div class="container">
       <div class="info-box">
         <i class="fa-solid fa-lightbulb"></i>
         <p>
-          Bon à savoir : Les prix ci-dessus sont indicatifs TTC et peuvent varier selon la marque du matériel,
-          le niveau de sécurité et la complexité de l'intervention. Le devis exact est toujours communiqué
+          Bon à savoir : Les prix ci-dessus sont indicatifs TTC et peuvent
+          varier selon la marque du matériel, le niveau de sécurité et la
+          complexité de l'intervention. Le devis exact est toujours communiqué
           par téléphone avant déplacement.
         </p>
       </div>
     </div>
   </section>
-
-
 
   <!--Tarifs-transparents-->
   <section class="tarifs-transparents">
@@ -186,12 +188,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <h2 data-aos="fade-up">Pourquoi nos tarifs sont transparents</h2>
 
       <div class="transpa-grid">
-
         <div class="transpa-card" data-aos="zoom-in">
           <i class="fa-solid fa-file-signature"></i>
           <h3>Devis gratuit</h3>
           <p>
-            Prix communiqué par téléphone avant déplacement. Aucune surprise à l'arrivée du technicien.
+            Prix communiqué par téléphone avant déplacement. Aucune surprise à
+            l'arrivée du technicien.
           </p>
         </div>
 
@@ -199,7 +201,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <i class="fa-solid fa-credit-card"></i>
           <h3>Paiement après</h3>
           <p>
-            Vous payez uniquement après l'intervention terminée et validée. CB, espèces acceptés.
+            Vous payez uniquement après l'intervention terminée et validée. CB,
+            espèces acceptés.
           </p>
         </div>
 
@@ -207,10 +210,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <i class="fa-solid fa-file-invoice"></i>
           <h3>Facture détaillée</h3>
           <p>
-            Facture officielle fournie systématiquement pour vos démarches d'assurance ou votre comptabilité.
+            Facture officielle fournie systématiquement pour vos démarches
+            d'assurance ou votre comptabilité.
           </p>
         </div>
-
       </div>
     </div>
   </section>
@@ -227,12 +230,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <span>Les tarifs incluent-ils le déplacement ?</span>
           </div>
           <i class="fa-solid fa-plus"></i>
-          <span class="span "></span>
-          <hr>
+          <span class="span"></span>
+          <hr />
           <div class="faq-answer">
             <p>
-              Oui, tous nos tarifs TTC incluent le déplacement et la main-d'œuvre dans Paris et proche banlieue. Aucun
-              frais caché. Le devis est communiqué par téléphone avant l'intervention.
+              Oui, tous nos tarifs TTC incluent le déplacement et la
+              main-d'œuvre dans Paris et proche banlieue. Aucun frais caché. Le
+              devis est communiqué par téléphone avant l'intervention.
             </p>
           </div>
         </div>
@@ -241,12 +245,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <span>Pourquoi les prix varient-ils autant ?</span>
           </div>
           <i class="fa-solid fa-plus"></i>
-          <span class="span "></span>
-          <hr>
+          <span class="span"></span>
+          <hr />
           <div class="faq-answer">
-            <p>Le prix final dépend du type de serrure (monopoint, multipoints, blindée), de la marque (Fichet,
-              Vachette, Bricard), de l'horaire d'intervention (jour/nuit/week-end) et de la complexité technique. C'est
-              pourquoi nous donnons un devis précis par téléphone.</p>
+            <p>
+              Le prix final dépend du type de serrure (monopoint, multipoints,
+              blindée), de la marque (Fichet, Vachette, Bricard), de l'horaire
+              d'intervention (jour/nuit/week-end) et de la complexité technique.
+              C'est pourquoi nous donnons un devis précis par téléphone.
+            </p>
           </div>
         </div>
         <div class="faq-card fade-in" data-aos="fade-up">
@@ -254,12 +261,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <span>Y a t-il une majoration la nuit et le week-end ?</span>
           </div>
           <i class="fa-solid fa-plus"></i>
-          <span class="span "></span>
-          <hr>
+          <span class="span"></span>
+          <hr />
           <div class="faq-answer">
             <p>
-              Oui, une majoration de 50% s'applique pour les interventions de nuit (20h-8h), les week-ends et les jours
-              fériés. Cette majoration est légale et transparente, toujours annoncée avant l'intervention.
+              Oui, une majoration de 50% s'applique pour les interventions de
+              nuit (20h-8h), les week-ends et les jours fériés. Cette majoration
+              est légale et transparente, toujours annoncée avant
+              l'intervention.
             </p>
           </div>
         </div>
@@ -268,12 +277,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <span>Comment obtenir un devis préçis ?</span>
           </div>
           <i class="fa-solid fa-plus"></i>
-          <span class="span "></span>
-          <hr>
+          <span class="span"></span>
+          <hr />
           <div class="faq-answer">
             <p>
-              Appelez-nous au 07 59 65 60 65 ou utilisez notre simulateur de prix en ligne. Décrivez votre situation
-              (type de porte, serrure, urgence) et nous vous communiquons un tarif ferme avant de nous déplacer.
+              Appelez-nous au 07 59 65 60 65 ou utilisez notre simulateur de
+              prix en ligne. Décrivez votre situation (type de porte, serrure,
+              urgence) et nous vous communiquons un tarif ferme avant de nous
+              déplacer.
             </p>
           </div>
         </div>
@@ -282,12 +293,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <span>L'assurance peut-elle rembourser l'intervention ?</span>
           </div>
           <i class="fa-solid fa-plus"></i>
-          <span class="span "></span>
-          <hr>
+          <span class="span"></span>
+          <hr />
           <div class="faq-answer">
             <p>
-              Oui, dans de nombreux cas : effraction, tentative de cambriolage, perte de clés (selon contrat). Nous
-              fournissons systématiquement une facture détaillée pour vos démarches auprès de votre assureur.
+              Oui, dans de nombreux cas : effraction, tentative de cambriolage,
+              perte de clés (selon contrat). Nous fournissons systématiquement
+              une facture détaillée pour vos démarches auprès de votre assureur.
             </p>
           </div>
         </div>
@@ -296,12 +308,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <span>Le paiement se fait-il avant ou après l'intervention ?</span>
           </div>
           <i class="fa-solid fa-plus"></i>
-          <span class="span "></span>
-          <hr>
+          <span class="span"></span>
+          <hr />
           <div class="faq-answer">
             <p>
-              Toujours après. Vous payez uniquement une fois le travail terminé et validé. Nous acceptons carte
-              bancaire, espèces et chèque. Nous ne demandons jamais d'acompte.
+              Toujours après. Vous payez uniquement une fois le travail terminé
+              et validé. Nous acceptons carte bancaire, espèces et chèque. Nous
+              ne demandons jamais d'acompte.
             </p>
           </div>
         </div>
@@ -317,7 +330,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         Nos services de serrurerie
       </h2>
       <div class="services-grid">
-
         <div class="service-card">
           <span class="service-card-icon">🚪</span>
           <div>
@@ -374,13 +386,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <div class="service-card">
           <span class="service-card-icon">🔲</span>
           <div>
-            <a href="../index.html">Double vitrage</a>
+            <a href="../index">Double vitrage</a>
           </div>
         </div>
-
       </div>
     </section>
-
 
     <section>
       <h2 class="section-title">
@@ -388,10 +398,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         Zones d'intervention
       </h2>
       <p class="zones-intro">
-        Nous intervenons dans tout Paris (1<sup>er</sup> au 20<sup>e</sup> arrondissement) et en Île-de-France :
-        Boulogne-Billancourt, Versailles, Nanterre, Saint-Denis, Créteil, Montreuil, Argenteuil, Courbevoie,
-        Levallois-Perret, Neuilly-sur-Seine, Issy-les-Moulineaux, Vincennes, Sarcelles, Évry, Cergy,
-        et plus de 80 communes.
+        Nous intervenons dans tout Paris (1<sup>er</sup> au 20<sup>e</sup>{" "}
+        arrondissement) et en Île-de-France : Boulogne-Billancourt, Versailles,
+        Nanterre, Saint-Denis, Créteil, Montreuil, Argenteuil, Courbevoie,
+        Levallois-Perret, Neuilly-sur-Seine, Issy-les-Moulineaux, Vincennes,
+        Sarcelles, Évry, Cergy, et plus de 80 communes.
       </p>
       <div class="zones-links">
         <span>Serrurier Paris 15</span>
@@ -401,10 +412,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <span>Serrurier Versailles</span>
         <span>Serrurier Nanterre</span>
         <span>Serrurier Boulogne-Billancourt</span>
-        <a href="./intervention.html" class="all">→ Toutes nos zones d'intervention</a>
+        <a href="./intervention" class="all">
+          → Toutes nos zones d'intervention
+        </a>
       </div>
     </section>
-
 
     <section>
       <h2 class="section-title">
@@ -412,11 +424,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         Pourquoi choisir Atelier Bati Père & Fils ?
       </h2>
       <div class="trust-grid">
-
         <div class="trust-item">
           <span class="trust-icon">⭐</span>
           <div class="trust-text">
-            <strong><span class="stars">★★★★★</span> 5/5 sur Google</strong>
+            <strong>
+              <span class="stars">★★★★★</span> 5/5 sur Google
+            </strong>
             <span>Plus de 30 avis clients vérifiés</span>
           </div>
         </div>
@@ -468,22 +481,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <span>Accepté</span>
           </div>
         </div>
-
       </div>
     </section>
 
-
     <div class="links-row">
-      <a href="../index.html?#avis">Avis clients</a>
+      <a href="../index?#avis">Avis clients</a>
       <span class="sep">|</span>
-      <a href="./devis.html">Devis gratuit</a>
+      <a href="./devis">Devis gratuit</a>
       <span class="sep">|</span>
-      <a href="./blog.html">Blog serrurerie</a>
+      <a href="./blog">Blog serrurerie</a>
     </div>
-
   </main>
-
-
-  
-
 </BaseLayout>

@@ -1,24 +1,26 @@
 ---
-import { company } from '../data/company';
+import { company } from "../data/company";
 
 interface Props {
   /** Page courante, pour surligner le lien du menu */
-  current?: 'services' | 'tarifs' | 'intervention' | 'devis' | 'faq' | 'blog';
+  current?: "services" | "tarifs" | "intervention" | "devis" | "faq" | "blog";
   /** true sur l'accueil : les ancres #why-us / #avis restent locales */
   home?: boolean;
 }
 const { current, home = false } = Astro.props;
 const anchor = (id: string) => (home ? `#${id}` : `/#${id}`);
-const cls = (name: string) => (current === name ? 'active' : undefined);
+const cls = (name: string) => (current === name ? "active" : undefined);
 const googleMapsAvis =
-  'https://www.google.com/maps/place/UNLOCK+EXPRESS/@48.8881307,2.0171826,11z/data=!4m8!3m7!1s0x684de0cae842f449:0xcb4e2cd9e7898a0f!8m2!3d48.8588418!4d2.1573583!9m1!1b1!16s%2Fg%2F11yk38m6p6?entry=ttu&g_ep=EgoyMDI2MDMwNC4xIKXMDSoASAFQAw%3D%3D';
+  "https://www.google.com/maps/place/UNLOCK+EXPRESS/@48.8881307,2.0171826,11z/data=!4m8!3m7!1s0x684de0cae842f449:0xcb4e2cd9e7898a0f!8m2!3d48.8588418!4d2.1573583!9m1!1b1!16s%2Fg%2F11yk38m6p6?entry=ttu&g_ep=EgoyMDI2MDMwNC4xIKXMDSoASAFQAw%3D%3D";
 ---
 
 <header class="header" id="header">
   <nav class="nav-container">
     <a href="/" class="logo">
       <img loading="lazy" src="/brand-icon.png" alt="" class="logo-header" />
-      <span>Atelier Bati<span class="logo-title"> père &amp; fils</span></span>
+      <span>
+        Atelier Bati<span class="logo-title"> père &amp; fils</span>
+      </span>
     </a>
     <!-- Bouton hamburger -->
     <div class="hamburger" id="hamburger">
@@ -28,21 +30,63 @@ const googleMapsAvis =
     </div>
 
     <ul class="nav-links">
-      <li><a href="/pages/services.html" class={cls('services')}><i class="fa-solid fa-key"></i> Services</a></li>
-      <li><a href={anchor('why-us')}><i class="fa-solid fa-users"></i> Pourquoi Nous</a></li>
-      <li><a href="/pages/tarifs.html" class={cls('tarifs')}><i class="fa-solid fa-tag"></i>Tarifs</a></li>
-      <li><a href={anchor('avis')}><i class="fa-regular fa-comment"></i> Avis</a></li>
-      <li><a href="/pages/intervention.html" class={cls('intervention')}><i class="fa-solid fa-screwdriver-wrench"></i> Interventions</a></li>
-      <li><a href="/pages/devis.html" class={cls('devis')}><i class="fa-solid fa-calculator"></i> Devis</a></li>
-      <li><a href="/pages/faq.html" class={cls('faq')}><i class="fa-regular fa-circle-question"></i> FAQ</a></li>
-      <li><a href="/pages/blog.html" class={cls('blog')}><i class="fa-regular fa-newspaper"></i> BLOG</a></li>
+      <li>
+        <a href="/pages/services" class={cls("services")}>
+          <i class="fa-solid fa-key"></i> Services
+        </a>
+      </li>
+      <li>
+        <a href={anchor("why-us")}>
+          <i class="fa-solid fa-users"></i> Pourquoi Nous
+        </a>
+      </li>
+      <li>
+        <a href="/pages/tarifs" class={cls("tarifs")}>
+          <i class="fa-solid fa-tag"></i>Tarifs
+        </a>
+      </li>
+      <li>
+        <a href={anchor("avis")}>
+          <i class="fa-regular fa-comment"></i> Avis
+        </a>
+      </li>
+      <li>
+        <a href="/pages/intervention" class={cls("intervention")}>
+          <i class="fa-solid fa-screwdriver-wrench"></i> Interventions
+        </a>
+      </li>
+      <li>
+        <a href="/pages/devis" class={cls("devis")}>
+          <i class="fa-solid fa-calculator"></i> Devis
+        </a>
+      </li>
+      <li>
+        <a href="/pages/faq" class={cls("faq")}>
+          <i class="fa-regular fa-circle-question"></i> FAQ
+        </a>
+      </li>
+      <li>
+        <a href="/pages/blog" class={cls("blog")}>
+          <i class="fa-regular fa-newspaper"></i> BLOG
+        </a>
+      </li>
 
       <div class="follow-us">
         <h3>Suivez-nous</h3>
         <div class="follow-social">
-          <a href="https://snapchat.com/add/unlock-express" target="_blank" rel="noopener"><i class="fa-brands fa-snapchat"></i></a>
-          <a href={`mailto:${company.email}`}><i class="fa-solid fa-envelope"></i></a>
-          <a class="star" href={googleMapsAvis} target="_blank" rel="noopener">★ 5.0</a>
+          <a
+            href="https://snapchat.com/add/unlock-express"
+            target="_blank"
+            rel="noopener"
+          >
+            <i class="fa-brands fa-snapchat"></i>
+          </a>
+          <a href={`mailto:${company.email}`}>
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+          <a class="star" href={googleMapsAvis} target="_blank" rel="noopener">
+            ★ 5.0
+          </a>
         </div>
         <h4>Intervention rapide</h4>
         Paris &amp; Proche Banlieue

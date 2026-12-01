@@ -14,7 +14,7 @@ export const company = {
   capital: '', // ex. '1 000 €'  → à compléter
   siren: '101 316 909',
   siret: '101 316 909 00015',
-  tva: '', // ex. 'FR12 101316909' → à compléter (laisser vide si non assujetti)
+  tva: 'FR75 101 316 909', // ex. 'FR12 101316909' → à compléter (laisser vide si non assujetti)
   rcsGreffe: 'Bobigny', // à vérifier sur l'extrait Kbis
   codeApe: '43.32B',
   libelleApe: 'Travaux de menuiserie métallique et serrurerie',
@@ -60,6 +60,6 @@ export const company = {
 
   // Dernière mise à jour des pages légales
   miseAJourLegale: '30 novembre 2026',
-} as const;
+} ;
 
 export const adresseComplete = `${company.adresse.rue}, ${company.adresse.codePostal} ${company.adresse.ville}`;

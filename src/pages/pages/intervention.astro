@@ -1,31 +1,43 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title={"Serrurier Urgence Paris 24/7 | Intervention Rapide – Atelier Bati Père & Fils"}
-  description={"Besoin d’un serrurier en urgence à Paris ? Intervention rapide 24/7 en Île-de-France. Ouverture de porte et dépannage avec Atelier Bati Père & Fils."}
-  path="/pages/intervention.html"
-  current="intervention"
+    title={
+        "Serrurier Urgence Paris 24/7 | Intervention Rapide – Atelier Bati Père & Fils"
+    }
+    description={
+        "Besoin d’un serrurier en urgence à Paris ? Intervention rapide 24/7 en Île-de-France. Ouverture de porte et dépannage avec Atelier Bati Père & Fils."
+    }
+    path="/pages/intervention"
+    current="intervention"
 >
-  <Fragment slot="head">
-    <link rel="stylesheet" href="/css/intervention.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-    <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
-    <script is:inline src="/js/dataAOS.JS" defer></script>
-    <link rel="stylesheet" href="/css/special.css">
-  </Fragment>
+    <Fragment slot="head">
+        <link rel="stylesheet" href="/css/intervention.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+        />
+        <script
+            is:inline
+            src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"
+            defer
+        ></script>
+        <script is:inline src="/js/dataAOS.JS" defer></script>
+        <link rel="stylesheet" href="/css/special.css" />
+    </Fragment>
 
     <!--HERO-->
     <!-- HERO -->
     <section class="hero">
         <div class="hero-badge">Disponible 24h/24 – 7j/7</div>
-        <h1>Zones d<span>'intervention</span></h1>
+        <h1>
+            Zones d<span>'intervention</span>
+        </h1>
         <p>
-            Intervention rapide 24/7 à Paris et dans toute l'Île-de-France. Sélectionnez votre département pour voir
-            toutes les communes.
+            Intervention rapide 24/7 à Paris et dans toute l'Île-de-France.
+            Sélectionnez votre département pour voir toutes les communes.
         </p>
-
 
         <div class="contact-btn">
             <a href="tel:0759656065">
@@ -36,25 +48,23 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 <i class="fa-brands fa-whatsapp"></i>
                 WhatsApp
             </a>
-            <a href="./devis.html">
+            <a href="./devis">
                 <i class="fa-solid fa-calculator"></i>
                 Devis Gratuit
             </a>
         </div>
     </section>
 
-
     <!--Zones d'intervention-->
     <section class="zones-intervention" data-aos="zoom-in">
-
         <h2>Nos zones d'intervention</h2>
 
         <p class="zones-texte">
-            Serrurier et vitrier d'urgence disponible 24h/24 et 7j/7 dans toute l'Île-de-France
+            Serrurier et vitrier d'urgence disponible 24h/24 et 7j/7 dans toute
+            l'Île-de-France
         </p>
 
         <div class="zones-buttons">
-
             <a href="tel:0759656065" class="btn-phone">
                 <i class="fa-solid fa-phone"></i> 07 59 65 60 65
             </a>
@@ -62,16 +72,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <a href="https://wa.me/33759656065" class="btn-whatsapp">
                 <i class="fa-brands fa-whatsapp"></i> WhatsApp
             </a>
-
         </div>
     </section>
 
-
-
     <!--Nous trouver-->
     <section class="nous-trouver" data-aos="zoom-in">
-
-        <h2><i class="fa-solid fa-location-dot"></i> Nous trouver</h2>
+        <h2>
+            <i class="fa-solid fa-location-dot"></i> Nous trouver
+        </h2>
 
         <p class="adresse">
             <!--20 rue Gambetta, 93330 Neuilly sur Marne – Intervention dans toute l’Île-de-France -->
@@ -80,21 +88,27 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <div class="map-wrapper">
             <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2317.437538028998!2d2.527880186172531!3d48.85702829741351!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e61309d038da1f%3A0xe76c97e9ec1fe1c9!2sSerrurerie%20Atelier%20Bati!5e1!3m2!1sfr!2sfr!4v1788636973759!5m2!1sfr!2sfr"
-                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                width="600"
+                height="450"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
         </div>
-
     </section>
 
     <!--Toutes nos villes d'intervention-->
     <section class="villes-intervention">
-
         <h2 data-aos="fade-right">Toutes nos villes d'intervention</h2>
 
         <div class="villes-blocs">
             <!-- 75 - PARIS -->
             <div class="villes-bloc" data-aos="zoom-in">
-                <h3> <i class="fa-solid fa-location-dot"></i> 75 - Paris <span>(20 villes)</span></h3>
+                <h3>
+                    <i class="fa-solid fa-location-dot"></i> 75 - Paris{" "}
+                    <span>(20 villes)</span>
+                </h3>
                 <ul>
                     <div>
                         <li>Paris 10e</li>
@@ -131,7 +145,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
             <!-- 78 -->
             <div class="villes-bloc" data-aos="zoom-in">
-                <h3> <i class="fa-solid fa-location-dot"></i> 78 - Yvelines <span>(3 villes)</span></h3>
+                <h3>
+                    <i class="fa-solid fa-location-dot"></i> 78 - Yvelines{" "}
+                    <span>(3 villes)</span>
+                </h3>
                 <ul>
                     <div>
                         <li>Saint-Germain-en-Laye</li>
@@ -147,7 +164,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
             <!-- 91 -->
             <div class="villes-bloc" data-aos="zoom-in">
-                <h3> <i class="fa-solid fa-location-dot"></i> 91 - Essonne <span>(10 villes)</span></h3>
+                <h3>
+                    <i class="fa-solid fa-location-dot"></i> 91 - Essonne{" "}
+                    <span>(10 villes)</span>
+                </h3>
                 <ul>
                     <div>
                         <li>Athis-Mons</li>
@@ -167,7 +187,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                         <li>Viry-Châtillon</li>
                     </div>
 
-
                     <div>
                         <li>Évry-Courcouronnes</li>
                     </div>
@@ -176,7 +195,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
             <!-- 92 -->
             <div class="villes-bloc" data-aos="zoom-in">
-                <h3> <i class="fa-solid fa-location-dot"></i> 92 - Hauts-de-Seine <span>(31 villes)</span></h3>
+                <h3>
+                    <i class="fa-solid fa-location-dot"></i> 92 - Hauts-de-Seine{" "}
+                    <span>(31 villes)</span>
+                </h3>
                 <ul>
                     <div>
                         <li>Antony</li>
@@ -188,7 +210,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                         <li>Nanterre</li>
                         <li>Neuilly-sur-Seine</li>
                         <li>Vanves</li>
-
                     </div>
 
                     <div>
@@ -221,14 +242,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                         <li>Sèvres</li>
                         <li>Suresnes</li>
                     </div>
-
-
                 </ul>
             </div>
 
             <!-- 93 -->
             <div class="villes-bloc" data-aos="zoom-in">
-                <h3> <i class="fa-solid fa-location-dot"></i> 93 - Seine-Saint-Denis <span>(10 villes)</span></h3>
+                <h3>
+                    <i class="fa-solid fa-location-dot"></i> 93 -
+                    Seine-Saint-Denis <span>(10 villes)</span>
+                </h3>
                 <ul>
                     <div>
                         <li>Aubervilliers</li>
@@ -280,16 +302,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                         <li>Villepinte</li>
                         <li>Villetaneuse</li>
                     </div>
-
                 </ul>
             </div>
 
             <!-- 94 - VAL-DE-MARNE -->
             <div class="villes-bloc" data-aos="zoom-in">
-                <h3> <i class="fa-solid fa-location-dot"></i> 94 - Val-de-Marne <span>(20 villes)</span></h3>
+                <h3>
+                    <i class="fa-solid fa-location-dot"></i> 94 - Val-de-Marne{" "}
+                    <span>(20 villes)</span>
+                </h3>
                 <ul>
-
-
                     <div>
                         <li>Ablon-sur-Seine</li>
                         <li>Alfortville</li>
@@ -348,13 +370,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                         <li>Vincennes</li>
                         <li>Vitry-sur-Seine</li>
                     </div>
-
                 </ul>
             </div>
 
             <!-- 95 - VAL-D'OISE -->
             <div class="villes-bloc" data-aos="zoom-in">
-                <h3> <i class="fa-solid fa-location-dot"></i> 95 - Val-d'Oise <span>(13 villes)</span></h3>
+                <h3>
+                    <i class="fa-solid fa-location-dot"></i> 95 - Val-d'Oise{" "}
+                    <span>(13 villes)</span>
+                </h3>
                 <ul>
                     <div>
                         <li>Argenteuil</li>
@@ -382,30 +406,29 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                     </div>
                 </ul>
             </div>
-
         </div>
-
     </section>
 
     <section class="gallery-section" data-aos="fade-up">
-
         <h2>Galerie d'images</h2>
 
         <div class="gallery">
             <div class="front-image">
-                <img loading="lazy" src="/façade.avif" alt="">
+                <img loading="lazy" src="/façade.avif" alt="" />
             </div>
             <div class="side-images">
-                <img loading="lazy" src="../img/carte-ile-de-france-oise.webp" alt="">
-                <img loading="lazy" src="/brand-logo.avif" alt="">
+                <img
+                    loading="lazy"
+                    src="/img/carte-ile-de-france-oise.webp"
+                    alt=""
+                />
+                <img loading="lazy" src="/brand-logo.avif" alt="" />
             </div>
         </div>
     </section>
 
-
     <!--footer-->
     <div class="footer-urgence">
-
         <h3>Une urgence ? Nous intervenons en moins de 30 minutes</h3>
         <p>Service disponible 24h/24, 7j/7 dans toute l’Île-de-France</p>
 
@@ -414,14 +437,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 <i class="fa-solid fa-phone"></i> Appelez-nous maintenant
             </a>
 
-            <a href="../index.html?#devis" class="btn-urgence-devis">
+            <a href="../index?#devis" class="btn-urgence-devis">
                 Demander un devis gratuit
             </a>
         </div>
-
     </div>
-
-
 
     <!--MAIN-->
     <main>
@@ -431,7 +451,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 Nos services de serrurerie
             </h2>
             <div class="services-grid">
-
                 <div class="service-card">
                     <span class="service-card-icon">🚪</span>
                     <div>
@@ -488,16 +507,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 <div class="service-card">
                     <span class="service-card-icon">🔲</span>
                     <div>
-                        <a href="../index.html">Double vitrage</a>
+                        <a href="../index">Double vitrage</a>
                     </div>
                 </div>
-
             </div>
         </section>
-
-
-
-
 
         <section>
             <h2 class="section-title">
@@ -505,11 +519,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 Pourquoi choisir Atelier Bati Père & Fils ?
             </h2>
             <div class="trust-grid">
-
                 <div class="trust-item">
                     <span class="trust-icon">⭐</span>
                     <div class="trust-text">
-                        <strong><span class="stars">★★★★★</span> 5/5 sur Google</strong>
+                        <strong>
+                            <span class="stars">★★★★★</span> 5/5 sur Google
+                        </strong>
                         <span>Plus de 30 avis clients vérifiés</span>
                     </div>
                 </div>
@@ -561,21 +576,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                         <span>Accepté</span>
                     </div>
                 </div>
-
             </div>
         </section>
 
         <div class="links-row">
-            <a href="../index.html?#avis">Avis clients</a>
+            <a href="../index?#avis">Avis clients</a>
             <span class="sep">|</span>
-            <a href="./devis.html">Devis gratuit</a>
+            <a href="./devis">Devis gratuit</a>
             <span class="sep">|</span>
-            <a href="./blog.html">Blog serrurerie</a>
+            <a href="./blog">Blog serrurerie</a>
         </div>
-
     </main>
-
-
-    
-
 </BaseLayout>
