@@ -53,7 +53,7 @@ export const company = {
     site: '',
   },
   assurance: {
-    assureur: '', // RC professionnelle / garantie décennale
+    assureur: 'RC professionnelle / garantie décennale', // RC professionnelle / garantie décennale
     contact: '',
     couverture: '', // ex. 'France métropolitaine'
   },
