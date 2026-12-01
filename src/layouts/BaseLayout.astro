@@ -3,6 +3,9 @@ import { company } from "../data/company";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import Favicons from "../components/Favicons.astro";
+import CookieBanner from "../components/cookies/CookieBanner.astro";
+import CookiePreferences from "../components/cookies/CookiePreferences.astro";
+import AnnouncementModal from "../components/announcements/AnnouncementModal.astro";
 
 interface Props {
   title: string;
@@ -70,5 +73,8 @@ const canonical = new URL(path, company.url).href;
     <SiteHeader current={current} home={home} />
     <slot />
     <SiteFooter />
+    <CookieBanner />
+    <CookiePreferences />
+    <AnnouncementModal />
   </body>
 </html>

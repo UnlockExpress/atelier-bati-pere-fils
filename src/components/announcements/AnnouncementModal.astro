@@ -1,0 +1,218 @@
+
+---
+import { announcements } from "../../data/announcements";
+
+import AnnouncementImage from "./AnnouncementImage.astro";
+import AnnouncementHtml from "./AnnouncementHtml.astro";
+import AnnouncementBanner from "./AnnouncementBanner.astro";
+---
+
+<dialog
+  id="announcement-modal"
+  class="announcement-modal"
+  aria-label="Annonce Atelier Bati Père & Fils"
+>
+  <button
+    type="button"
+    class="announcement-close"
+    aria-label="Fermer l'annonce"
+    data-announcement-close
+  >
+    &times;
+  </button>
+
+  {
+    announcements.map((announcement) => (
+      <div
+        class="announcement-card"
+        data-announcement-card={announcement.id}
+        data-priority={announcement.priority}
+        data-enabled={announcement.enabled}
+        data-start-date={announcement.startDate ?? ""}
+        data-end-date={announcement.endDate ?? ""}
+        hidden
+      >
+        {announcement.layout === "image" && (
+          <AnnouncementImage announcement={announcement} />
+        )}
+
+        {announcement.layout === "html" && (
+          <AnnouncementHtml announcement={announcement} />
+        )}
+
+        {announcement.layout === "banner" && (
+          <AnnouncementBanner announcement={announcement} />
+        )}
+      </div>
+    ))
+  }
+</dialog>
+
+<script>
+  import { getCookieConsent } from "../../scripts/cookie-consent";
+
+  const modal = document.querySelector<HTMLDialogElement>(
+    "#announcement-modal"
+  );
+
+  if (modal) {
+    const SESSION_KEY = "atelier-bati-announcement-shown";
+    const ROTATION_KEY = "atelier-bati-announcement-last";
+
+    const cards = Array.from(
+      modal.querySelectorAll<HTMLElement>("[data-announcement-card]")
+    );
+
+    function getCurrentDate(): string {
+      const today = new Date();
+
+      return [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0"),
+      ].join("-");
+    }
+
+    function isEligible(card: HTMLElement): boolean {
+      const today = getCurrentDate();
+      const start = card.dataset.startDate;
+      const end = card.dataset.endDate;
+
+      return (
+        card.dataset.enabled === "true" &&
+        (!start || today >= start) &&
+        (!end || today <= end)
+      );
+    }
+
+    function selectAnnouncement(): HTMLElement | null {
+      const eligible = cards
+        .filter(isEligible)
+        .sort(
+          (a, b) =>
+            Number(b.dataset.priority || 0) -
+            Number(a.dataset.priority || 0)
+        );
+
+      if (eligible.length === 0) return null;
+
+      const lastId = localStorage.getItem(ROTATION_KEY);
+
+      const lastIndex = eligible.findIndex(
+        (card) => card.dataset.announcementCard === lastId
+      );
+
+      return eligible[(lastIndex + 1) % eligible.length];
+    }
+
+    function displayAnnouncement(): void {
+      try {
+        if (sessionStorage.getItem(SESSION_KEY)) return;
+
+        const selected = selectAnnouncement();
+
+        if (!selected) return;
+
+        cards.forEach((card) => {
+          card.hidden = card !== selected;
+        });
+
+        modal.showModal();
+
+        sessionStorage.setItem(SESSION_KEY, "true");
+
+        localStorage.setItem(
+          ROTATION_KEY,
+          selected.dataset.announcementCard ?? ""
+        );
+      } catch (error) {
+        console.error("Impossible d'afficher l'annonce :", error);
+      }
+    }
+
+    modal
+      .querySelector<HTMLButtonElement>("[data-announcement-close]")
+      ?.addEventListener("click", () => {
+        modal.close();
+      });
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        modal.close();
+      }
+    });
+
+    modal.addEventListener("cancel", () => {
+      modal.close();
+    });
+
+    // La modale rend le reste de la page inerte : on attend donc que le visiteur
+    // ait répondu à la bannière cookies (sinon il ne pourrait pas cliquer dessus).
+    const start = (): void => {
+      if (getCookieConsent()) {
+        displayAnnouncement();
+      } else {
+        window.addEventListener("cookie-consent-updated", displayAnnouncement, {
+          once: true,
+        });
+      }
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", start, { once: true });
+    } else {
+      start();
+    }
+  }
+</script>
+
+<style>
+  .announcement-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto; /* le reset CSS du site supprime le centrage natif du <dialog> */
+    width: min(92%, 620px);
+    max-width: 620px;
+    max-height: 90vh;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    overflow: auto;
+    background: #fff;
+    color: #222;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 25%);
+  }
+
+  .announcement-modal::backdrop {
+    background: rgb(0 0 0 / 65%);
+    backdrop-filter: blur(4px);
+  }
+
+  .announcement-card[hidden] {
+    display: none !important;
+  }
+
+  .announcement-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #222;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+  }
+
+  @media (max-width: 560px) {
+    .announcement-modal {
+      width: 94%;
+      max-height: 88vh;
+      border-radius: 12px;
+    }
+  }
+</style>

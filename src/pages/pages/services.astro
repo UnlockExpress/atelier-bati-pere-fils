@@ -1,4 +1,5 @@
 ---
+import { fromTTC } from "../../data/pricing";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
@@ -74,7 +75,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             <i class="red-i fa-solid fa-key"></i> Porte claquée
           </h3>
           <p>Ouverture rapide 24/7</p>
-          <span class="price">À partir de 90€ TTC</span>
+          <span class="price">{fromTTC("porte-claquee")}</span>
 
           <div class="actions">
             <a href="tel:0759656065" class="btn call">
@@ -110,7 +111,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             <i class="blue-i fa-solid fa-shield"></i> Pack cornières + serrure
           </h3>
           <p>Protection anti-effraction</p>
-          <span class="price">À partir de 450€ TTC</span>
+          <span class="price">{fromTTC("pack-securite")}</span>
 
           <div class="actions">
             <a href="tel:0759656065" class="btn call">
@@ -128,7 +129,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             <i class="blue-i fa-solid fa-lock-open"></i> Cornières seules
           </h3>
           <p>Anti-pince et anti-dégondage</p>
-          <span class="price">À partir de 120€ TTC</span>
+          <span class="price">{fromTTC("cornieres")}</span>
 
           <div class="actions">
             <a href="tel:0759656065" class="btn call">
@@ -164,7 +165,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             <i class="blue-i fa-solid fa-wrench"></i> Remplacement de vitre
           </h3>
           <p>Tous types de vitrages</p>
-          <span class="price">À partir de 150€</span>
+          <span class="price">{fromTTC("simple-vitrage")}</span>
 
           <div class="actions">
             <a href="tel:0759656065" class="btn call">
@@ -182,7 +183,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             <i class="blue-i fa-solid fa-lock"></i> Serrure multipoints
           </h3>
           <p>3, 5, 7 points de fermeture</p>
-          <span class="price">À partir de 450€ TTC</span>
+          <span class="price">{fromTTC("multipoints-3")}</span>
 
           <div class="actions">
             <a href="tel:0759656065" class="btn call">
@@ -200,7 +201,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             <i class="red-i fa-solid fa-gear"></i> Réparation de serrure
           </h3>
           <p>Diagnostic et remise en état</p>
-          <span class="price">À partir de 120€ TTC</span>
+          <span class="price">{fromTTC("reparation-serrure")}</span>
 
           <div class="actions">
             <a href="tel:0759656065" class="btn call">
@@ -249,7 +250,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <p class="desc">
             Ouverture de portes claquées, changement de serrures, réparation...
           </p>
-          <span class="price">À partir de 120€ TTC</span>
+          <span class="price">{fromTTC("porte-claquee")}</span>
 
           <a href="tel:0759656065" class="btn-call">
             <i class="fa-solid fa-phone"></i> Appeler unlock
@@ -266,7 +267,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             Intervention rapide pour ouverture de porte claquée sans endommager
             la serrure.
           </p>
-          <span class="price">À partir de 120€ TTC</span>
+          <span class="price">{fromTTC("porte-claquee")}</span>
 
           <a href="tel:0759656065" class="btn-call">
             <i class="fa-solid fa-phone"></i> Appeler unlock
@@ -282,7 +283,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <p class="desc">
             Réparation et remplacement de serrures défaillantes ou cassées.
           </p>
-          <span class="price">À partir de 120€</span>
+          <span class="price">{fromTTC("cylindre-standard")}</span>
 
           <a href="tel:0759656065" class="btn-call">
             <i class="fa-solid fa-phone"></i> Appeler unlock
@@ -299,7 +300,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <p class="desc">
             Remise en sécurité immédiate de votre domicile ou commerce.
           </p>
-          <span class="price">À partir de 210€</span>
+          <span class="price">{fromTTC("fermeture-provisoire")}</span>
 
           <a href="tel:0759656065" class="btn-call">
             <i class="fa-solid fa-phone"></i> Appeler unlock
@@ -345,7 +346,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             Pose de portes blindées et systèmes de blindage pour renforcer votre
             sécurité
           </p>
-          <span class="price">À partir de 1590€</span>
+          <span class="price">{fromTTC("blindage-installation")}</span>
           <a href="./devis" class="btn call">
             <i class="fa-solid fa-shield"></i> Devis gratuit unlock
           </a>
@@ -360,7 +361,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             Analyse complète de vos installations pour optimiser votre niveau de
             sécurité
           </p>
-          <span class="price">À partir de 159€</span>
+          <span class="price">{fromTTC("audit-securite")}</span>
           <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
@@ -375,7 +376,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             Entretien régulier de vos installations pour éviter les pannes et
             dysfonctionnements
           </p>
-          <span class="price">À partir de 109€</span>
+          <span class="price">{fromTTC("maintenance-preventive")}</span>
           <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
@@ -405,7 +406,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             Solutions complètes de sécurisation pour copropriétés et immeubles
             collectifs
           </p>
-          <span class="price">À partir de 1059€</span>
+          <span class="price">{fromTTC("copropriete-cle-en-main")}</span>
           <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
@@ -420,7 +421,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             Remplacement de vitres cassées, pose de vitrages, sécurisation après
             effraction
           </p>
-          <span class="price">À partir de 150€</span>
+          <span class="price">{fromTTC("simple-vitrage")}</span>
           <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
@@ -436,7 +437,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             Installation et réparation de portes coulissantes automatiques et à
             bras
           </p>
-          <span class="price">À partir de 2590€</span>
+          <span class="price">{fromTTC("portes-coulissantes")}</span>
           <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
@@ -451,7 +452,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             Installation de fenêtres PVC avec différents types de vitrages et
             systèmes d’ouverture
           </p>
-          <span class="price">À partir de 399€</span>
+          <span class="price">{fromTTC("fenetres-pvc")}</span>
           <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
@@ -466,7 +467,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             Installation, dépannage et maintenance de volets roulants et stores
             motorisés
           </p>
-          <span class="price">À partir de 65€</span>
+          <span class="price">{fromTTC("volets-roulants")}</span>
           <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>
@@ -482,7 +483,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             Solutions complètes de gestion d'accès et organigramme de clés pour
             entreprises et copropriétés
           </p>
-          <span class="price">À partir de 590€</span>
+          <span class="price">{fromTTC("cle-entreprise-copropriete")}</span>
           <a href="./devis" class="btn call">
             <i class="fa-solid fa-phone"></i> Devis gratuit unlock
           </a>

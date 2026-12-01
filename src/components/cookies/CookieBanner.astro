@@ -1,0 +1,117 @@
+
+---
+import { cookieConfig } from "../../data/cookie-config";
+---
+
+<div id="cookie-banner" class="cookie-banner" role="region" aria-label="Gestion des cookies" hidden>
+  <div class="cookie-content">
+    <div class="cookie-text">
+      <h2>{cookieConfig.messages.bannerTitle}</h2>
+
+      <p>{cookieConfig.messages.bannerDescription}</p>
+
+      <a href="/pages/confidentialite#cookies">En savoir plus</a>
+    </div>
+
+    <div class="cookie-actions">
+      <button type="button" data-cookie-accept>
+        {cookieConfig.messages.acceptAll}
+      </button>
+
+      <button type="button" data-cookie-reject>
+        {cookieConfig.messages.rejectAll}
+      </button>
+
+      <button type="button" data-cookie-customize>
+        {cookieConfig.messages.customize}
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../../scripts/cookie-consent";
+</script>
+
+<style>
+  .cookie-banner {
+    position: fixed;
+    z-index: 9999;
+    inset: auto 0 0;
+    padding: 20px;
+    background: #fff;
+    color: #222;
+    box-shadow: 0 -4px 20px rgb(0 0 0 / 12%);
+  }
+
+  .cookie-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    width: min(1100px, 100%);
+    margin: auto;
+  }
+
+  .cookie-text {
+    flex: 1;
+  }
+
+  .cookie-banner h2 {
+    margin: 0 0 8px;
+    font-size: 19px;
+  }
+
+  .cookie-banner p {
+    margin: 0 0 8px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .cookie-banner a {
+    color: #8c4b26;
+    font-size: 13px;
+  }
+
+  .cookie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .cookie-actions button {
+    padding: 11px 16px;
+    border: 1px solid #a45b25;
+    border-radius: 5px;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+  }
+
+  .cookie-actions button[data-cookie-accept],
+  .cookie-actions button[data-cookie-reject] {
+    background: #a45b25;
+    color: #fff;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 700px) {
+    .cookie-content {
+      display: block;
+    }
+
+    .cookie-actions {
+      flex-direction: column;
+      margin-top: 16px;
+    }
+
+    .cookie-actions button {
+      width: 100%;
+    }
+  }
+</style>

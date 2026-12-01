@@ -1,0 +1,279 @@
+---
+import { servicesFor } from "../data/services";
+interface Props {
+  accessKey?: string;
+  /** Page affichée après l'envoi (optionnel) */
+  redirect?: string;
+  title?: string;
+  description?: string;
+}
+
+const {
+  accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY,
+  redirect,
+  title = "Demandez votre devis gratuit",
+  description = "Décrivez votre besoin. Notre équipe vous recontactera dans les meilleurs délais.",
+} = Astro.props;
+
+if (!accessKey) {
+  throw new Error("ContactForm : clé Web3Forms manquante (prop accessKey ou variable PUBLIC_WEB3FORMS_ACCESS_KEY).");
+}
+---
+
+<section class="contact-form-section">
+  <div class="form-heading">
+    <h2>{title}</h2>
+    <p>{description}</p>
+  </div>
+
+  <form
+    action="https://api.web3forms.com/submit"
+    method="POST"
+    class="contact-form"
+  >
+    <input type="hidden" name="access_key" value={accessKey} />
+    {redirect && <input type="hidden" name="redirect" value={redirect} />}
+    <input
+      type="hidden"
+      name="subject"
+      value="Nouvelle demande de devis - Atelier Bati Père & Fils"
+    />
+    <input type="hidden" name="from_name" value="Site Atelier Bati Père & Fils" />
+
+    <!-- Champ anti-spam Web3Forms -->
+    <div class="honeypot" aria-hidden="true">
+      <label for="cf-botcheck">Ne pas remplir</label>
+      <input id="cf-botcheck" type="checkbox" name="botcheck" tabindex="-1" />
+    </div>
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="cf-name">Nom et prénom *</label>
+        <input
+          id="cf-name"
+          type="text"
+          name="name"
+          placeholder="Votre nom"
+          autocomplete="name"
+          required
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="cf-phone">Téléphone *</label>
+        <input
+          id="cf-phone"
+          type="tel"
+          name="phone"
+          placeholder="06 00 00 00 00"
+          autocomplete="tel"
+          required
+        />
+      </div>
+
+      <div class="form-field full-width">
+        <label for="cf-email">Adresse e-mail *</label>
+        <input
+          id="cf-email"
+          type="email"
+          name="email"
+          placeholder="exemple@email.com"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="form-field full-width">
+        <label for="cf-service">Type de prestation *</label>
+        <select id="cf-service" name="service" required>
+          <option value="" disabled selected>Choisir une prestation</option>
+          {servicesFor("inForms").map((s) => <option value={s.name}>{s.name}</option>)}
+          <option value="Autre">Autre demande</option>
+        </select>
+      </div>
+
+      <div class="form-field full-width">
+        <label for="cf-message">Votre message *</label>
+        <textarea
+          id="cf-message"
+          name="message"
+          rows="5"
+          placeholder="Décrivez votre besoin, votre situation et votre ville..."
+          required
+        ></textarea>
+      </div>
+    </div>
+
+    <label class="consent">
+      <input type="checkbox" name="consent" value="accepted" required />
+      <span>
+        J'accepte que mes informations soient utilisées pour traiter ma demande.
+        Consultez notre <a href="/pages/confidentialite">politique de confidentialité</a>.
+      </span>
+    </label>
+
+    <button type="submit" class="submit-button">
+      Envoyer ma demande
+      <span aria-hidden="true">→</span>
+    </button>
+
+    <p class="form-note">
+      Vos informations sont utilisées uniquement pour répondre à votre demande.
+    </p>
+  </form>
+</section>
+
+<style>
+  .contact-form-section {
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+    padding: 32px;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgb(0 0 0 / 5%);
+  }
+
+  .form-heading {
+    margin-bottom: 28px;
+  }
+
+  .form-heading h2 {
+    margin: 0 0 10px;
+    color: #222;
+    font-size: clamp(23px, 4vw, 30px);
+  }
+
+  .form-heading p {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .full-width {
+    grid-column: 1 / -1;
+  }
+
+  .form-field label {
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background: #fff;
+    color: #222;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-field textarea {
+    resize: vertical;
+  }
+
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-color: #a66c24;
+    box-shadow: 0 0 0 3px rgb(166 108 36 / 12%);
+  }
+
+  .form-field input::placeholder,
+  .form-field textarea::placeholder {
+    color: #999;
+  }
+
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 22px;
+    color: #666;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .consent input {
+    margin-top: 3px;
+    accent-color: #a66c24;
+  }
+
+  .consent a {
+    color: #a66c24;
+    text-decoration: underline;
+  }
+
+  .submit-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #a66c24;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .submit-button:hover {
+    background: #87551b;
+  }
+
+  .form-note {
+    margin: 14px 0 0;
+    color: #888;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    .contact-form-section {
+      padding: 22px 18px;
+    }
+
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .full-width {
+      grid-column: auto;
+    }
+  }
+</style>

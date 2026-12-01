@@ -1,4 +1,6 @@
 ---
+import { servicesFor } from "../../data/services";
+import { fromShort } from "../../data/pricing";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
@@ -213,18 +215,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
               </label>
               <select name="type_intervention" id="typeIntervention">
                 <option value="">-- Sélectionnez --</option>
-                <option value="Ouverture de porte">Ouverture de porte</option>
-                <option value="Changement de serrure">
-                  Changement de serrure
-                </option>
-                <option value="Installation serrure 3 points">
-                  Installation serrure 3 points
-                </option>
-                <option value="Blindage de porte">Blindage de porte</option>
-                <option value="Remplacement cylindre">
-                  Remplacement cylindre
-                </option>
-                <option value="Vitrerie / Vitrage">Vitrerie / Vitrage</option>
+                {servicesFor("inForms").map((s) => <option value={s.name}>{s.name}</option>)}
                 <option value="Autre">Autre intervention</option>
               </select>
             </div>
@@ -402,7 +393,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <span class="service-card-icon">🚪</span>
           <div>
             <a href="#">Ouverture de porte</a>
-            <p class="price">Dès 120€</p>
+            <p class="price">{fromShort("porte-claquee")}</p>
           </div>
         </div>
 
@@ -410,7 +401,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <span class="service-card-icon">🔒</span>
           <div>
             <a href="#">Changement de serrure</a>
-            <p class="price">Dès 180€</p>
+            <p class="price">{fromShort("cylindre-standard")}</p>
           </div>
         </div>
 

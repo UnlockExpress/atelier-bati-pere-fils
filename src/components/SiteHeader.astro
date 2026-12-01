@@ -1,4 +1,5 @@
 ---
+import { reviewStats } from "../data/reviews";
 import { company } from "../data/company";
 
 interface Props {
@@ -10,8 +11,7 @@ interface Props {
 const { current, home = false } = Astro.props;
 const anchor = (id: string) => (home ? `#${id}` : `/#${id}`);
 const cls = (name: string) => (current === name ? "active" : undefined);
-const googleMapsAvis =
-  "https://www.google.com/maps/place/UNLOCK+EXPRESS/@48.8881307,2.0171826,11z/data=!4m8!3m7!1s0x684de0cae842f449:0xcb4e2cd9e7898a0f!8m2!3d48.8588418!4d2.1573583!9m1!1b1!16s%2Fg%2F11yk38m6p6?entry=ttu&g_ep=EgoyMDI2MDMwNC4xIKXMDSoASAFQAw%3D%3D";
+const googleMapsAvis = reviewStats.mapsUrl;
 ---
 
 <header class="header" id="header">

@@ -1,0 +1,124 @@
+
+---
+import type { Announcement } from "../../data/announcements";
+
+interface Props {
+  announcement: Announcement;
+}
+
+const { announcement } = Astro.props;
+---
+
+<article
+  class={`announcement-html ${announcement.type}`}
+  style={announcement.background
+    ? `--announcement-background: ${announcement.background}`
+    : undefined}
+>
+  <div class="html-content">
+    {announcement.eyebrow && (
+      <span class="eyebrow">{announcement.eyebrow}</span>
+    )}
+
+    <h2>{announcement.title}</h2>
+
+    <p>{announcement.message}</p>
+
+    {announcement.image && (
+      <img
+        src={announcement.image}
+        alt={announcement.imageAlt ?? ""}
+        loading="lazy"
+      />
+    )}
+
+    <div class="actions">
+      {announcement.cta && (
+        <a class="primary-button" href={announcement.cta.href}>
+          {announcement.cta.label}
+        </a>
+      )}
+
+      {announcement.secondaryCta && (
+        <a class="secondary-button" href={announcement.secondaryCta.href}>
+          {announcement.secondaryCta.label}
+        </a>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .announcement-html {
+    background: var(--announcement-background, #fff7f0);
+    color: #292929;
+  }
+
+  .html-content {
+    padding: 42px 36px;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #a45b25;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: clamp(22px, 4vw, 30px);
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0;
+    color: #555;
+    line-height: 1.7;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    margin-top: 22px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    display: inline-block;
+    padding: 12px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .primary-button {
+    background: #a45b25;
+    color: #fff;
+  }
+
+  .secondary-button {
+    border: 1px solid #ddd;
+    color: #333;
+  }
+
+  @media (max-width: 560px) {
+    .html-content {
+      padding: 42px 22px 26px;
+    }
+  }
+</style>

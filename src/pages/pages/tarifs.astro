@@ -1,4 +1,5 @@
 ---
+import { priceGrid, range, nightRange, nightSurchargePercent, dayHours, fromShort } from "../../data/pricing";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
@@ -61,7 +62,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
       <p class="tarif-info">
         Majoration nuit (20h–8h), week-end et jours fériés :{" "}
-        <strong>+50%</strong>
+        <strong>+{nightSurchargePercent}%</strong>
       </p>
     </div>
   </section>
@@ -73,95 +74,19 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <thead data-aos="fade-down">
           <tr>
             <th>Service</th>
-            <th>Jour (8h–20h)</th>
+            <th>Jour ({dayHours})</th>
             <th>Nuit / Week-end</th>
           </tr>
         </thead>
 
         <tbody data-aos="fade-up">
-          <tr>
-            <td>Porte claquée / ouverture fine</td>
-            <td>120 – 180 €</td>
-            <td>180 – 270 €</td>
-          </tr>
-
-          <tr>
-            <td>Serrure bloquée (standard)</td>
-            <td>130 – 190 €</td>
-            <td>195 – 285 €</td>
-          </tr>
-
-          <tr>
-            <td>Serrure bloquée (porte blindée)</td>
-            <td>180 – 280 €</td>
-            <td>270 – 420 €</td>
-          </tr>
-
-          <tr>
-            <td>Remplacement cylindre standard</td>
-            <td>120 – 180 €</td>
-            <td>180 – 270 €</td>
-          </tr>
-
-          <tr>
-            <td>Remplacement cylindre haute sécurité A2P</td>
-            <td>180 – 280 €</td>
-            <td>270 – 420 €</td>
-          </tr>
-
-          <tr>
-            <td>Serrure multipoints 3 pts (fourni + posé)</td>
-            <td>450 – 850 €</td>
-            <td>675 – 1 275 €</td>
-          </tr>
-
-          <tr>
-            <td>Serrure multipoints 5 pts (fourni + posé)</td>
-            <td>600 – 1 200 €</td>
-            <td>900 – 1 800 €</td>
-          </tr>
-
-          <tr>
-            <td>Réparation serrure</td>
-            <td>80 – 190 €</td>
-            <td>120 – 285 €</td>
-          </tr>
-
-          <tr>
-            <td>Cornières anti-pince</td>
-            <td>250 – 350 €</td>
-            <td>375 – 525 €</td>
-          </tr>
-
-          <tr>
-            <td>Pack sécurité complet</td>
-            <td>450 – 700 €</td>
-            <td>675 – 1 050 €</td>
-          </tr>
-
-          <tr>
-            <td>Simple vitrage</td>
-            <td>150 – 300 €</td>
-            <td>225 – 450 €</td>
-          </tr>
-
-          <tr>
-            <td>Double vitrage</td>
-            <td>250 – 500 €</td>
-            <td>375 – 750 €</td>
-          </tr>
-
-          <tr>
-            <td>Vitrage sécurité / feuilleté</td>
-            <td>350 – 800 €</td>
-            <td>525 – 1 200 €</td>
-          </tr>
-
-          <tr>
-            <td>Fermeture provisoire après effraction</td>
-            <td>210 – 350 €</td>
-            <td>315 – 525 €</td>
-          </tr>
+          {priceGrid.map((row) => (
+            <tr>
+              <td>{row.label}</td>
+              <td>{range(row.day)}</td>
+              <td>{range(nightRange(row))}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
@@ -334,7 +259,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <span class="service-card-icon">🚪</span>
           <div>
             <a href="#">Ouverture de porte</a>
-            <p class="price">Dès 120€</p>
+            <p class="price">{fromShort("porte-claquee")}</p>
           </div>
         </div>
 
@@ -342,7 +267,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <span class="service-card-icon">🔒</span>
           <div>
             <a href="#">Changement de serrure</a>
-            <p class="price">Dès 180€</p>
+            <p class="price">{fromShort("cylindre-standard")}</p>
           </div>
         </div>
 

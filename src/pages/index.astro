@@ -1,4 +1,10 @@
 ---
+import ReviewCard from "../components/ReviewCard.astro";
+import { reviews, reviewStats, homeLimit } from "../data/reviews";
+const reviewStatsDate = reviewStats.updated.split("-").reverse().join("/");
+import { fromShort, fromPrice, euro } from "../data/pricing";
+import GoogleMap from "../components/maps/GoogleMap.astro";
+import { map } from "../data/maps";
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -149,9 +155,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <div class="service-img">
                         <img loading="lazy"  src="/img/services/ouverture_de_Porte.webp" alt="Ouverture de porte">
                         <div class="service-img-overlay"></div>
-                        <span class="service-img-badge">Dès 90€</span>
+                        <span class="service-img-badge">{fromShort("porte-claquee")}</span>
                     </div>
-                    <h3>Ouverture de Porte (à partir de 90€)</h3>
+                    <h3>Ouverture de Porte (à partir de {euro(fromPrice("porte-claquee"))})</h3>
                     <p>Porte claquée, fermée à clé , porte blindée .
                     </p>
                     <ul class="service-features">
@@ -164,7 +170,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <div class="service-img">
                         <img loading="lazy"  src="/img/services/changement_serrure.webp" alt="Changement Serrure">
                         <div class="service-img-overlay"></div>
-                        <span class="service-img-badge">Dès 150€</span>
+                        <span class="service-img-badge">{fromShort("cylindre-standard")}</span>
                     </div>
                     <h3>Changement Serrure</h3>
                     <p>Remplacement cylindre, serrure multipoints, haute sécurité agréée assurance. Devis gratuit.</p>
@@ -344,11 +350,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <div class="tarif-table">
                         <div class="tarif-row">
                             <span>Porte claquée</span>
-                            <strong>à partir de 90€</strong>
+                            <strong>à partir de {euro(fromPrice("porte-claquee"))}</strong>
                         </div>
                         <div class="tarif-row">
                             <span>Porte fermée à clé</span>
-                            <strong>à partir de 140€</strong>
+                            <strong>à partir de {euro(fromPrice("serrure-bloquee"))}</strong>
                         </div>
                         <div class="tarif-row">
                             <span>Porte blindée</span>
@@ -399,77 +405,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <h2>Avis de nos clients</h2>
 
         <div class="rating-summary">
-            <span class="rating-score"> <span class="stars">★★★★★</span> 5.0/5</span>
+            <span class="rating-score"> <span class="stars">★★★★★</span> {reviewStats.rating.toFixed(1)}/5</span>
 
-            <span class="rating-count">Basé sur +28 avis Google</span>
+            <span class="rating-count">Basé sur +{reviewStats.count} avis Google</span>
 
-            <span class="rating-date">Mise à jour le 03/03/2026</span>
+            <span class="rating-date">Mise à jour le {reviewStatsDate}</span>
 
         </div>
 
         <div class="reviews-grid">
-
-            <div class="review-card" data-aos="zoom-in">
-                <h3>Ilan Az</h3>
-                <span class="date">03 février 2026</span>
-                <div class="stars">★★★★★</div>
-                <p class="translated">Intervention rapide et efficace. Le serrurier est arrivé à l’heure, a travaillé
-                    proprement et a tout expliqué clairement. Travail sérieux à un prix honnête, je recommande sans
-                    hésiter.
-                </p>
-                <p class="original">Visité en février</p>
-            </div>
-
-            <div class="review-card" data-aos="zoom-in">
-                <h3>Hugo GRENTE</h3>
-                <span class="date">09 Janvier 2026</span>
-                <div class="stars">★★★★★</div>
-                <p class="translated">Intervention rapide et efficace. Le serrurier d'atelier Bati père & fils a ouvert
-                    ma porte
-                    en perçant le cylindre de manière propre et professionnelle. Travail soigné, sans dégâts inutiles,
-                    et prise en charge très rapide, prix transparent et très honnête. Je recommande sans hésiter. Merci
-                    pour tout !</p>
-                <p class="original">Visité en janvier</p>
-            </div>
-
-            <div class="review-card" data-aos="zoom-in">
-                <h3>Imade Jamai</h3>
-                <span class="date">20 Novembre 2025 </span>
-                <div class="stars">★★★★★</div>
-                <p class="translated">Intervention rapide et efficace. Ma porte était fermée à clé mais le technicien la
-                    ouverte rapidement et proprement. Merci pour le travail rapide et à prix transparent du début à la
-                    fin !!! Je recommande totalement !
-                </p>
-                <p class="original">Visité en Novembre
-                </p>
-            </div>
-
-            <div class="review-card" data-aos="zoom-in">
-                <h3>melyan haddadi</h3>
-                <span class="date">30 Novembre 2025</span>
-                <div class="stars">★★★★★</div>
-                <p class="translated">Appeler pour un problème de porte, il a été rapide, efficace et de bonne humeur.
-                    Ce serrurier n’est pas là pour prendre votre argent mais vraiment pour vous aider je recommande
-                    fortement les prix sont acceptables et il répond et se déplace très rapidement.</p>
-                <p class="original">Visité en Novembre</p>
-            </div>
-
-            <div class="review-card" data-aos="zoom-in">
-                <h3>no.mar06</h3>
-                <span class="date">15 Février 2026</span>
-                <div class="stars">★★★★★</div>
-                <p class="translated">Intervention superbe. Rapide et efficace en plus d'être très sympathique et avec
-                    des tarifs plus qu'honnêtes</p>
-                <p class="original">Visié en février</p>
-            </div>
-
+            {reviews.slice(0, homeLimit).map((review) => <ReviewCard {...review} />)}
         </div>
 
         <div class="review-buttons">
-            <a href="https://www.google.com/maps/place/UNLOCK+EXPRESS/@48.8881307,2.0171826,11z/data=!4m8!3m7!1s0x684de0cae842f449:0xcb4e2cd9e7898a0f!8m2!3d48.8588418!4d2.1573583!9m1!1b1!16s%2Fg%2F11yk38m6p6?entry=ttu&g_ep=EgoyMDI2MDMwNC4xIKXMDSoASAFQAw%3D%3D"
-                target="_blank" class="btn">Voir les avis</a>
-            <a href="https://www.google.com/maps/place/UNLOCK+EXPRESS/@48.8881307,2.0171826,11z/data=!4m8!3m7!1s0x684de0cae842f449:0xcb4e2cd9e7898a0f!8m2!3d48.8588418!4d2.1573583!9m1!1b1!16s%2Fg%2F11yk38m6p6?entry=ttu&g_ep=EgoyMDI2MDMwNC4xIKXMDSoASAFQAw%3D%3D"
-                target="_blank" class="btn btn-outline">Laisser un avis</a>
+            <a href={reviewStats.mapsUrl} target="_blank" rel="noopener" class="btn">Voir les avis</a>
+            <a href={reviewStats.mapsUrl} target="_blank" rel="noopener" class="btn btn-outline">Laisser un avis</a>
         </div>
     </section>
 
@@ -1013,10 +963,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </p>
 
             <div class="map-container">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2317.437538028998!2d2.527880186172531!3d48.85702829741351!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e61309d038da1f%3A0xe76c97e9ec1fe1c9!2sSerrurerie%20Atelier%20Bati!5e1!3m2!1sfr!2sfr!4v1788636973759!5m2!1sfr!2sfr"
-                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <GoogleMap embedUrl={map.embedUrl} mapsUrl={map.mapsUrl} />
             </div>
         </div>
 

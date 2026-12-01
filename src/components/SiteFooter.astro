@@ -1,20 +1,12 @@
 ---
+import { reviewStats } from "../data/reviews";
 import { company } from "../data/company";
 
-const googleMapsAvis =
-  "https://www.google.com/maps/place/UNLOCK+EXPRESS/@48.8881307,2.0171826,11z/data=!4m8!3m7!1s0x684de0cae842f449:0xcb4e2cd9e7898a0f!8m2!3d48.8588418!4d2.1573583!9m1!1b1!16s%2Fg%2F11yk38m6p6?entry=ttu&g_ep=EgoyMDI2MDMwNC4xIKXMDSoASAFQAw%3D%3D";
-const services = [
-  "Ouverture porte",
-  "Changement serrure",
-  "Vitrerie d'urgence",
-  "Après effraction",
-  "Porte palière",
-  "Blindage porte",
-  "Remplacement vitre",
-  "Cornières anti‑pince",
-  "Volets roulants",
-  "Tarifs serrurerie",
-];
+import { servicesFor } from "../data/services";
+import CookieSettingsButton from "./cookies/CookieSettingsButton.astro";
+
+const googleMapsAvis = reviewStats.mapsUrl;
+const services = servicesFor("inFooter");
 const zones = [
   "Paris (1er – 20e)",
   "92 – Hauts‑de‑Seine",
@@ -55,7 +47,7 @@ const zones = [
       <h3>Nos Services</h3>
       <ul>
         {services.map((s) => (
-          <li>{s}</li>
+          <li>{s.href ? <a href={s.href}>{s.name}</a> : s.name}</li>
         ))}
       </ul>
     </div>
@@ -83,6 +75,9 @@ const zones = [
         </li>
         <li>
           <a href="/#contact">Contact</a>
+        </li>
+        <li>
+          <CookieSettingsButton label="Gérer mes cookies" />
         </li>
         <li>Disponible 7j/7 - 24h/24</li>
       </ul>

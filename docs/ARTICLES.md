@@ -41,3 +41,10 @@ Le nombre de pages est calculé à partir du nombre d'articles. Exemples avec 7 
 ## Favicons
 
 Composant `src/components/Favicons.astro`, fichiers dans `public/favicon/` et `public/favicon.ico` (racine). Pour changer l'icône, remplacer ces fichiers en gardant les mêmes noms.
+
+## Cookies, carte et annonces
+
+- Consentement : `src/data/cookie-config.ts` (textes, durée 180 jours) et `src/scripts/cookie-consent.ts`. Bandeau, préférences et bouton « Gérer mes cookies » (pied de page) sont ajoutés par `BaseLayout.astro`.
+- Toute iframe Google Maps doit utiliser `<GoogleMap embedUrl mapsUrl />` (données dans `src/data/maps.ts`) : elle ne se charge qu'après accord.
+- Annonces : `src/data/announcements.ts` (`enabled`, dates `startDate`/`endDate`, `priority`). Elles s'affichent après le choix cookies, une fois par session.
+- `ContactForm`, `ReviewCard`, `ServiceCard` sont disponibles mais pas encore placés dans les pages. Clé Web3Forms : variable `PUBLIC_WEB3FORMS_ACCESS_KEY` (copier `.env.example` en `.env`).

@@ -1,4 +1,5 @@
 ---
+import { fromShort } from "../../data/pricing";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
 import { getArticles } from "../../lib/articles";
@@ -248,7 +249,7 @@ const filters = [
                     <span class="service-card-icon">🚪</span>
                     <div>
                         <a href="#">Ouverture de porte</a>
-                        <p class="price">Dès 120€</p>
+                        <p class="price">{fromShort("porte-claquee")}</p>
                     </div>
                 </div>
 
@@ -256,7 +257,7 @@ const filters = [
                     <span class="service-card-icon">🔒</span>
                     <div>
                         <a href="#">Changement de serrure</a>
-                        <p class="price">Dès 180€</p>
+                        <p class="price">{fromShort("cylindre-standard")}</p>
                     </div>
                 </div>
 
