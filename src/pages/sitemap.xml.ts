@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { company } from "../data/company";
 import { getArticles, articlePath } from "../lib/articles";
+import { getServicePages, servicePath, getZones, zonePath } from "../lib/landing";
 
 /**
  * Sitemap généré automatiquement :
@@ -10,7 +11,7 @@ import { getArticles, articlePath } from "../lib/articles";
  */
 
 /** Pages à ne PAS mettre dans le sitemap (ex. "/pages/merci"). */
-const EXCLUDED = new Set<string>([]);
+const EXCLUDED = new Set<string>(["/pages/merci"]);
 
 const staticModules = import.meta.glob("./pages/*.astro");
 
@@ -39,6 +40,9 @@ export const GET: APIRoute = () => {
           : 0.6;
     entries.push({ loc: abs(path), priority });
   }
+
+  for (const p of getServicePages()) entries.push({ loc: abs(servicePath(p.slug)), priority: 0.9 });
+  for (const z of getZones()) entries.push({ loc: abs(zonePath(z.slug)), priority: 0.8 });
 
   for (const a of getArticles()) {
     entries.push({ loc: abs(articlePath(a.slug)), lastmod: a.updated ?? a.date, priority: 0.7 });

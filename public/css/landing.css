@@ -1,0 +1,41 @@
+/* Pages service et zone (modèle commun) */
+.landing { font-family: var(--roboto, system-ui, -apple-system, "Segoe UI", sans-serif); background: #f6f7f9; color: #1c2230; padding: 130px 0 60px; }
+.landing-container { width: min(980px, 100% - 32px); margin: 0 auto; }
+.landing-crumbs { font-size: 13px; color: #6b7280; margin-bottom: 18px; }
+.landing-crumbs a { color: #2453a3; text-decoration: none; }
+.landing-crumbs a:hover { text-decoration: underline; }
+.landing-kicker { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #b8860b; }
+.landing h1 { margin: 0 0 14px; font-size: clamp(26px, 4.5vw, 38px); line-height: 1.2; color: #0d0f14; }
+.landing-lead { margin: 0 0 20px; font-size: 17px; line-height: 1.65; color: #374151; }
+.landing-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
+.landing-cta a { display: inline-block; padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; }
+.landing-cta .btn-call { background: #e63946; color: #fff; }
+.landing-cta .btn-wa { background: #16a34a; color: #fff; }
+.landing-cta .btn-devis { background: #fff; color: #1a3a6b; border: 2px solid #1a3a6b; }
+.landing-section { margin: 34px 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px 22px; }
+.landing-section h2 { margin: 0 0 14px; font-size: 22px; color: #0d0f14; }
+.landing-section p { line-height: 1.7; color: #374151; margin: 0 0 12px; }
+.landing-list { margin: 0; padding-left: 20px; line-height: 1.8; color: #374151; }
+.landing-steps { counter-reset: s; list-style: none; margin: 0; padding: 0; }
+.landing-steps li { counter-increment: s; position: relative; padding: 0 0 16px 46px; line-height: 1.6; color: #374151; }
+.landing-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: #1a3a6b; color: #fff; display: grid; place-items: center; font-weight: 700; }
+.landing-steps strong { display: block; color: #0d0f14; }
+.landing-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.landing-table th, .landing-table td { padding: 10px 8px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+.landing-table th { font-size: 13px; color: #6b7280; text-transform: uppercase; letter-spacing: .04em; }
+.landing-note { font-size: 13px; color: #6b7280; margin-top: 10px; }
+.landing-from { display: inline-block; margin: 0 0 14px; padding: 6px 14px; background: #fff7d6; color: #7a5b00; border-radius: 999px; font-weight: 700; }
+.landing-faq { border-bottom: 1px solid #e5e7eb; padding: 12px 0; }
+.landing-faq summary { cursor: pointer; font-weight: 700; color: #0d0f14; }
+.landing-faq p { margin: 10px 0 0; }
+.landing-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.landing-chips li, .landing-chips a { display: inline-block; padding: 6px 12px; background: #eef2f9; border-radius: 999px; color: #1a3a6b; font-size: 14px; text-decoration: none; }
+.landing-chips a:hover { background: #dfe7f5; }
+.landing-quotes { display: grid; gap: 14px; }
+.landing-quote { margin: 0; padding: 14px 16px; background: #f8fafc; border-left: 4px solid #f5c518; border-radius: 8px; line-height: 1.6; color: #374151; }
+.landing-quote cite { display: block; margin-top: 6px; font-size: 13px; font-style: normal; color: #6b7280; }
+.landing-final { margin: 34px 0 0; text-align: center; background: #1a3a6b; color: #fff; border-radius: 14px; padding: 28px 20px; }
+.landing-final h2 { margin: 0 0 8px; color: #fff; }
+.landing-final p { margin: 0 0 10px; color: #dbe5f7; }
+.landing-final .landing-cta { justify-content: center; }
+@media (max-width: 600px) { .landing { padding-top: 110px; } .landing-table { font-size: 13px; } }

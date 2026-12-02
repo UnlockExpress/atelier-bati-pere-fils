@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { company } from "../../data/company";
+---
+
+<BaseLayout
+  title="Demande envoyée | Atelier Bati Père & Fils"
+  description="Votre demande a bien été envoyée. Nous vous recontactons rapidement."
+  path="/pages/merci"
+  noindex
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/css/mention.css" />
+  </Fragment>
+  <main class="mentions-legales" style="min-height:60vh;display:grid;place-content:center;text-align:center;padding:140px 20px 60px">
+    <div class="ml-header">
+      <h1>Merci, votre demande est envoyée</h1>
+      <p class="ml-intro">
+        Nous vous recontactons très rapidement. Pour une urgence, appelez-nous directement :
+        <a href={`tel:${company.telephoneLien}`}>{company.telephone}</a>.
+      </p>
+      <p style="margin-top:24px"><a href="/" class="btn">Retour à l'accueil</a></p>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,109 @@
+---
+/**
+ * Modèle commun des pages service (/services/<slug>) et zone (/zones/<slug>) :
+ * en-tête, bloc d'appel, contenu (slot), FAQ, JSON-LD (fil d'Ariane, FAQ, + schéma fourni par la page).
+ */
+import BaseLayout from "./BaseLayout.astro";
+import { company } from "../data/company";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  h1: string;
+  breadcrumb: { name: string; path?: string }[];
+  /** Objets JSON-LD supplémentaires (Service, …) */
+  schemas?: object[];
+  faq?: { q: string; a: string }[];
+  /** Petite mention au-dessus du titre */
+  kicker?: string;
+}
+const { title, description, path, h1, breadcrumb, schemas = [], faq = [], kicker } = Astro.props;
+
+const crumbs = [{ name: "Accueil", path: "/" }, ...breadcrumb];
+const jsonLd: object[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: new URL(c.path ?? path, company.url).href,
+    })),
+  },
+  ...schemas.map((s) => ({ "@context": "https://schema.org", ...s })),
+  ...(faq.length
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ]
+    : []),
+];
+const scripts = jsonLd.map((d) => JSON.stringify(d).replace(/</g, "\\u003c"));
+---
+
+<BaseLayout title={title} description={description} path={path} current="services">
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/landing.css" />
+    {scripts.map((s) => <script type="application/ld+json" set:html={s} />)}
+  </Fragment>
+
+  <main class="landing">
+    <div class="landing-container">
+      <nav class="landing-crumbs" aria-label="Fil d'Ariane">
+        {crumbs.map((c, i) =>
+          i < crumbs.length - 1 ? (
+            <><a href={c.path}>{c.name}</a><span aria-hidden="true"> › </span></>
+          ) : (
+            <span aria-current="page">{c.name}</span>
+          ),
+        )}
+      </nav>
+
+      <header class="landing-head">
+        {kicker && <p class="landing-kicker">{kicker}</p>}
+        <h1>{h1}</h1>
+        <slot name="intro" />
+        <div class="landing-cta">
+          <a class="btn-call" href={`tel:${company.telephoneLien}`}>Appeler {company.telephone}</a>
+          <a class="btn-wa" href={company.whatsapp} rel="noopener">WhatsApp</a>
+          <a class="btn-devis" href="/pages/devis">Devis gratuit</a>
+        </div>
+      </header>
+
+      <slot />
+
+      {
+        faq.length > 0 && (
+          <section class="landing-section" aria-labelledby="faq-title">
+            <h2 id="faq-title">Questions fréquentes</h2>
+            {faq.map((f) => (
+              <details class="landing-faq">
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </section>
+        )
+      }
+
+      <section class="landing-final">
+        <h2>Besoin d'une intervention ?</h2>
+        <p>Service d'urgence 24h/24 et 7j/7, devis remis avant toute intervention.</p>
+        <div class="landing-cta">
+          <a class="btn-call" href={`tel:${company.telephoneLien}`}>Appeler {company.telephone}</a>
+          <a class="btn-devis" href="/pages/devis">Demander un devis</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>

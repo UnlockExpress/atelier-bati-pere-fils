@@ -26,7 +26,6 @@ import AnnouncementBanner from "./AnnouncementBanner.astro";
       <div
         class="announcement-card"
         data-announcement-card={announcement.id}
-        data-priority={announcement.priority}
         data-enabled={announcement.enabled}
         data-start-date={announcement.startDate ?? ""}
         data-end-date={announcement.endDate ?? ""}
@@ -86,21 +85,21 @@ import AnnouncementBanner from "./AnnouncementBanner.astro";
     }
 
     function selectAnnouncement(): HTMLElement | null {
-      const eligible = cards
-        .filter(isEligible)
-        .sort(
-          (a, b) =>
-            Number(b.dataset.priority || 0) -
-            Number(a.dataset.priority || 0)
-        );
+      const eligible = cards.filter(isEligible);
 
       if (eligible.length === 0) return null;
 
+      // Rotation : à chaque nouvelle session, on passe à l'annonce suivante.
+      // Premier passage (aucune mémoire) : annonce tirée au hasard.
       const lastId = localStorage.getItem(ROTATION_KEY);
 
       const lastIndex = eligible.findIndex(
         (card) => card.dataset.announcementCard === lastId
       );
+
+      if (lastIndex === -1) {
+        return eligible[Math.floor(Math.random() * eligible.length)];
+      }
 
       return eligible[(lastIndex + 1) % eligible.length];
     }

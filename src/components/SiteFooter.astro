@@ -2,6 +2,7 @@
 import { reviewStats } from "../data/reviews";
 import { company } from "../data/company";
 
+import { getZones, zonePath } from "../lib/landing";
 import { servicesFor } from "../data/services";
 import CookieSettingsButton from "./cookies/CookieSettingsButton.astro";
 
@@ -57,6 +58,9 @@ const zones = [
       <ul>
         {zones.map((z) => (
           <li>{z}</li>
+        ))}
+        {getZones().map((z) => (
+          <li><a href={zonePath(z.slug)}>Serrurier {z.name}</a></li>
         ))}
       </ul>
     </div>

@@ -24,9 +24,14 @@ Tout se fait dans des fichiers de données. Après chaque modification : `npm ru
 ## Avis
 
 `src/data/reviews.ts`, tableau `allReviews`.
-- **Ajouter** : copier un bloc `{ author, rating, text, date: "AAAA-MM-JJ" }`.
-- **Modifier** : éditer le bloc. **Masquer** sans supprimer : `hidden: true`. **Supprimer** : retirer le bloc.
-- La note affichée, le nombre d'avis et la date de mise à jour sont dans `reviewStats` (à tenir à jour à la main). `homeLimit` = nombre d'avis sur l'accueil.
+- **Ajouter** : copier un bloc `{ author, rating, text, ago: "il y a 2 mois" }`. Coller le texte de Google **tel quel** dans `ago` ; la date de copie est `reviewsCapturedAt` (à changer pour un nouveau lot, ou donner `capturedAt` sur l'avis). Si tu connais la date exacte : `date: "AAAA-MM-JJ"` à la place de `ago`.
+- **Comment ça reste juste** : la date est estimée (milieu de la plage d'arrondi de Google), puis l'affichage « il y a N mois » est recalculé à chaque visite. Dans 6 mois, « il y a 2 mois » s'affichera « il y a 8 mois ». Sans JavaScript ou pour les robots, le texte de repli est « mois année ».
+- **Modifier** : éditer le bloc. **Masquer** : `hidden: true`. **Supprimer** : retirer le bloc.
+- Note affichée, nombre d'avis et date de mise à jour : `reviewStats`. `homeLimit` = nombre d'avis sur l'accueil.
+
+## Recherche du blog
+
+Barre de recherche automatique sur `/pages/blog` : insensible aux accents et aux majuscules, tous les mots doivent être présents, le titre compte plus que le texte. Elle se combine avec les filtres de catégorie et la pagination, et l'adresse garde la recherche (`?q=…`). Chaque filtre de catégorie affiche son nombre d'articles ; ces chiffres se recalculent pendant une recherche. Rien à configurer : un nouvel article est trouvé et compté dès son ajout.
 
 ## Annonces
 
@@ -45,3 +50,20 @@ Tout se fait dans des fichiers de données. Après chaque modification : `npm ru
 ## Sitemap et robots.txt
 
 Générés au build (`/sitemap.xml`, `/robots.txt`) : accueil, toute page de `src/pages/pages/*.astro` et tous les articles. Pour exclure une page : l'ajouter à `EXCLUDED` dans `src/pages/sitemap.xml.ts`.
+
+## Pages service et pages zone
+
+- **Services** : `src/data/service-pages.ts` → une page `/services/<slug>` par bloc `published: true`. Les prix viennent de `pricing.ts` (`priceIds`, `fromId`) ; les montants dans les textes FAQ utilisent `euro(fromPrice("id"))`.
+- Pages B2B déjà créées (à partir du mémoire technique) : `syndics-copropriete`, `agences-immobilieres`, `controle-acces-badges`, `rideaux-metalliques-volets-roulants`. `priceIds: []` affiche « Devis et tarifs » au lieu d'un tableau ; `problemsTitle` / `stepsTitle` personnalisent les titres de sections.
+- **Zones** : `src/data/zones.ts` → `/zones/<slug>`. Une zone n'est publiée que si `intro` et `local` contiennent du texte propre à la zone (le build échoue sinon). Un avis de `reviews.ts` avec `zone: "paris-17"` apparaît sur la page de cette zone.
+- Le sitemap, le pied de page (liens zones et services) et le JSON-LD (Service, FAQPage, fil d'Ariane) se mettent à jour seuls.
+- Pour ajouter une zone ou un service : copier un bloc, changer le `slug`, rédiger un contenu réellement différent des autres pages.
+
+## Données structurées
+
+- Accueil : `LocalBusiness` (type Locksmith) généré depuis `company.ts` (`src/components/LocalBusinessSchema.astro`), sans note ni avis.
+- FAQ et Devis : `FAQPage` extrait automatiquement du texte visible de la page (`src/lib/faq-schema.ts`) : modifier une question dans la page met le schéma à jour.
+
+## Formulaires
+
+Les formulaires (accueil, devis) envoient vers Web3Forms avec `subject`, `from_name`, un champ anti-spam `botcheck` et une redirection vers `/pages/merci` (page non indexée). Les deux formulaires utilisent des clés d'accès différentes : vérifier dans Web3Forms qu'elles pointent bien vers la bonne boîte mail.

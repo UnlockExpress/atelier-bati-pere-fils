@@ -1,0 +1,80 @@
+---
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import { company } from "../../data/company";
+import { getZones, getZone, zonePath, getServicePages, servicePath } from "../../lib/landing";
+import { reviews } from "../../data/reviews";
+import ReviewDate from "../../components/ReviewDate.astro";
+import { fromTTC } from "../../data/pricing";
+import type { Zone } from "../../data/zones";
+
+export function getStaticPaths() {
+  return getZones().map((zone) => ({ params: { slug: zone.slug }, props: { zone } }));
+}
+const { zone } = Astro.props as { zone: Zone };
+const services = getServicePages();
+const nearby = zone.nearby.map((s) => getZone(s)).filter(Boolean) as Zone[];
+const localReviews = reviews.filter((r) => r.zone === zone.slug);
+
+const schema = {
+  "@type": "Locksmith",
+  "@id": `${company.url}/#entreprise`,
+  name: company.nom,
+  url: company.url,
+  telephone: `+33${company.telephoneLien.replace(/^0/, "")}`,
+  areaServed: { "@type": zone.type === "ville" ? "City" : "AdministrativeArea", name: zone.name },
+};
+---
+
+<LandingLayout
+  title={zone.seoTitle}
+  description={zone.description}
+  path={zonePath(zone.slug)}
+  h1={zone.h1}
+  kicker={`Intervention · ${zone.postalCodes.join(", ")}`}
+  breadcrumb={[{ name: "Interventions", path: "/pages/intervention" }, { name: zone.name }]}
+  schemas={[schema]}
+>
+  <p slot="intro" class="landing-lead">{zone.intro}</p>
+
+  <section class="landing-section">
+    <h2>Notre intervention à {zone.name}</h2>
+    {zone.local.map((p) => <p>{p}</p>)}
+    <ul class="landing-chips">{zone.areas.map((a) => <li>{a}</li>)}</ul>
+  </section>
+
+  <section class="landing-section">
+    <h2>Nos prestations</h2>
+    <ul class="landing-list">
+      {services.map((s) => (
+        <li><a href={servicePath(s.slug)}>{s.name}</a>{s.fromId ? ` — ${fromTTC(s.fromId)}` : ""}</li>
+      ))}
+    </ul>
+  </section>
+
+  {
+    localReviews.length > 0 && (
+      <section class="landing-section">
+        <h2>Avis de clients ({zone.name})</h2>
+        <div class="landing-quotes">
+          {localReviews.map((r) => (
+            <blockquote class="landing-quote">
+              {r.text}
+              <cite>{r.author} · Avis Google · <ReviewDate date={r.date} /></cite>
+            </blockquote>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    nearby.length > 0 && (
+      <section class="landing-section">
+        <h2>Zones voisines</h2>
+        <ul class="landing-chips">
+          {nearby.map((n) => <li><a href={zonePath(n.slug)}>{n.name}</a></li>)}
+        </ul>
+      </section>
+    )
+  }
+</LandingLayout>

@@ -18,7 +18,6 @@ export interface Announcement {
   layout: AnnouncementLayout;
 
   enabled: boolean;
-  priority: number;
 
   startDate?: string | null;
   endDate?: string | null;
@@ -39,7 +38,7 @@ export interface Announcement {
  * AJOUTER   : copier un bloc { … } dans `announcements` avec un `id` unique.
  * SUPPRIMER : retirer le bloc.   DÉSACTIVER : `enabled: false`.
  * PLANIFIER : `startDate` / `endDate` au format "AAAA-MM-JJ" (ou null).
- * ORDRE     : `priority` plus grand = plus prioritaire.
+ * ORDRE     : aucune priorité — rotation automatique (nouvelle session = annonce suivante ; 1er passage = au hasard).
  * LAYOUT    : "banner" (fond coloré), "html" (fond clair), "image" (image en haut ; fichier dans public/img/announcements/).
  */
 export const announcements: Announcement[] = [
@@ -51,7 +50,6 @@ export const announcements: Announcement[] = [
     type: "urgence",
     layout: "banner",
     enabled: true,
-    priority: 10,
     startDate: null,
     endDate: null,
     eyebrow: "Disponible 7j/7",
@@ -75,7 +73,6 @@ export const announcements: Announcement[] = [
     type: "promotion",
     layout: "image",
     enabled: true,
-    priority: 5,
     startDate: null,
     endDate: null,
     image: "/img/announcements/offre-hiver.webp",
@@ -90,7 +87,6 @@ export const announcements: Announcement[] = [
     type: "info",
     layout: "html",
     enabled: true,
-    priority: 4,
     startDate: null,
     endDate: null,
     eyebrow: "Démo",

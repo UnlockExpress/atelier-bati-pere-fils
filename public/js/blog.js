@@ -75,11 +75,65 @@
 
   let currentPage = 1;
   let activeFilter = "all";
+  let query = "";
+
+  // ── Recherche ────────────────────────────────────────────────
+  const searchInput = document.getElementById("blog-search-input");
+  const clearBtn = document.querySelector(".blog-search-clear");
+  const statusEl = document.querySelector(".blog-search-status");
+  const emptyEl = document.querySelector(".blog-empty");
+  const originalOrder = allCards.slice();
+
+  // minuscules + sans accents : « Clé » trouve « cle »
+  const normalize = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const terms = () => normalize(query).split(/\s+/).filter(Boolean);
+
+  // Score d'une carte pour les mots recherchés : tous les mots doivent être présents (ET).
+  function score(card, words) {
+    const title = card.dataset.searchTitle || "";
+    const body = card.dataset.searchBody || "";
+    let total = 0;
+    for (const w of words) {
+      const inTitle = title.includes(w);
+      const inBody = body.includes(w);
+      if (!inTitle && !inBody) return 0;
+      total += (inTitle ? 3 : 0) + (inBody ? 1 : 0);
+    }
+    return total;
+  }
 
   // ── Cartes du filtre actif ───────────────────────────────────
   function getFilteredCards() {
-    if (activeFilter === "all") return allCards;
-    return allCards.filter((card) => card.dataset.category.split(" ").includes(activeFilter));
+    let cards = originalOrder;
+    if (activeFilter !== "all") {
+      cards = cards.filter((card) => card.dataset.category.split(" ").includes(activeFilter));
+    }
+    const words = terms();
+    if (words.length === 0) return cards;
+    // pertinence décroissante, à égalité l'ordre d'origine (le plus récent d'abord)
+    return cards
+      .map((card, i) => ({ card, i, s: score(card, words) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s || a.i - b.i)
+      .map((x) => x.card);
+  }
+
+  // ── Compteurs des filtres : nombre d'articles par catégorie (suit la recherche) ──
+  function updateCounts() {
+    const words = terms();
+    filterButtons.forEach((btn) => {
+      const id = btn.dataset.filter;
+      const n = originalOrder.filter(
+        (c) =>
+          (id === "all" || c.dataset.category.split(" ").includes(id)) &&
+          (words.length === 0 || score(c, words) > 0)
+      ).length;
+      const badge = btn.querySelector(".filter-count");
+      const sr = btn.querySelector(".sr-only");
+      if (badge) badge.textContent = n;
+      if (sr) sr.textContent = " (" + n + " article" + (n > 1 ? "s" : "") + ")";
+      btn.classList.toggle("is-empty", n === 0);
+    });
   }
 
   // ── Adresse : ?cat=securite&page=3 (le bouton Retour retrouve la bonne page) ──
@@ -87,16 +141,20 @@
     const params = new URLSearchParams(location.search);
     if (activeFilter === "all") params.delete("cat");
     else params.set("cat", activeFilter);
+    if (query.trim()) params.set("q", query.trim());
+    else params.delete("q");
     if (currentPage === 1) params.delete("page");
     else params.set("page", String(currentPage));
-    const query = params.toString();
-    history.replaceState(null, "", location.pathname + (query ? "?" + query : "") + location.hash);
+    const qs = params.toString();
+    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
   }
 
   function readUrl() {
     const params = new URLSearchParams(location.search);
     const cat = params.get("cat");
     if (cat && filterButtons.some((b) => b.dataset.filter === cat)) activeFilter = cat;
+    query = (params.get("q") || "").slice(0, 80);
+    if (searchInput) searchInput.value = query;
     const page = parseInt(params.get("page"), 10);
     return page > 0 ? page : 1;
   }
@@ -109,7 +167,20 @@
 
     const start = (currentPage - 1) * PER_PAGE;
     allCards.forEach((card) => (card.style.display = "none"));
-    filtered.slice(start, start + PER_PAGE).forEach((card) => (card.style.display = "block"));
+    const visible = filtered.slice(start, start + PER_PAGE);
+    visible.forEach((card) => (card.style.display = "block"));
+    // pendant une recherche, l'ordre de la grille suit la pertinence ; sinon ordre d'origine
+    grid.append(...(query.trim() ? filtered : originalOrder).concat(allCards).filter((c, i, a) => a.indexOf(c) === i));
+
+    updateCounts();
+    const searching = query.trim().length > 0;
+    if (clearBtn) clearBtn.hidden = !searching;
+    if (emptyEl) emptyEl.hidden = filtered.length > 0;
+    if (statusEl) {
+      statusEl.textContent = searching && filtered.length > 0
+        ? filtered.length + (filtered.length > 1 ? " articles trouvés" : " article trouvé")
+        : "";
+    }
 
     pagination.classList.toggle("display-none", totalPages <= 1);
     renderNumbers(totalPages);
@@ -166,6 +237,35 @@
       showPage(1, false);
     });
   });
+
+  let timer;
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        query = searchInput.value;
+        showPage(1, false);
+      }, 120);
+    });
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && searchInput.value) resetSearch();
+    });
+  }
+  function resetSearch() {
+    query = "";
+    if (searchInput) searchInput.value = "";
+    showPage(1, false);
+    if (searchInput) searchInput.focus();
+  }
+  if (clearBtn) clearBtn.addEventListener("click", resetSearch);
+  const resetAll = document.querySelector(".blog-empty-reset");
+  if (resetAll) {
+    resetAll.addEventListener("click", () => {
+      activeFilter = "all";
+      filterButtons.forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+      resetSearch();
+    });
+  }
 
   smallScreen.addEventListener("change", () => showPage(currentPage, false));
 

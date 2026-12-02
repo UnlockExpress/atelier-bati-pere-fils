@@ -46,11 +46,18 @@ function resetForm() {
 
 const devisForm = document.getElementById('devisForm')
 devisForm.addEventListener('submit', prepareSubmit)
+
+// Les pastilles « 1 Vos infos / 2 Intervention » deviennent cliquables
+document.querySelectorAll('.step-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () { goStep(Number(btn.dataset.step)) })
+})
+
 function prepareSubmit(e) {
   e.preventDefault()
-  const errMsg = document.querySelector('.err-msg')
-  let validate = validateField('f_desc', 'description_travaux', v =>  v.trim().length >= 10)
-  if (validate) {
-    document.getElementById('devisForm').submit();
+  // Entrée dans un champ de l'étape 1 déclenchait l'envoi sans validation : on revalide tout
+  if (!validateStep(1)) { goStep(1); return }
+  if (!validateField('f_desc', 'description_travaux', function (v) { return v.trim().length >= 10 })) {
+    goStep(2); return
   }
+  devisForm.submit()
 }

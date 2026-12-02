@@ -1,4 +1,7 @@
 ---
+import faqSource from "./faq.astro?raw";
+import { faqJsonLd } from "../../lib/faq-schema";
+const faqLd = faqJsonLd(faqSource);
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
@@ -13,6 +16,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     current="faq"
 >
     <Fragment slot="head">
+        {faqLd && <script type="application/ld+json" set:html={faqLd} />}
         <link rel="stylesheet" href="/css/faq.css" />
         <link
             rel="stylesheet"
@@ -106,9 +110,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                             <hr />
                             <div class="faq-answer">
                                 <p>
-                                    Intervention garantie en moins de{" "}
-                                    <em>30 minutes</em> sur Paris intramuros
-                                    (1er-20e arrondissements).
+                                    Le délai indicatif d'arrivée est généralement de <em>30 minutes à 1 heure</em>, mais peut varier selon la localisation, les conditions de circulation, l'accessibilité du site et le nombre de demandes en cours.
                                 </p>
                             </div>
                         </div>

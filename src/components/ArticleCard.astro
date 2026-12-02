@@ -9,11 +9,16 @@ interface Props {
 }
 const { article } = Astro.props;
 const mainCategory = article.categories[0];
+// Texte interrogé par la barre de recherche du blog (minuscules, sans accents) :
+// titre (pondéré dans blog.js), extrait, description, catégories.
+const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const searchTitle = norm([article.title, article.cardTitle ?? ""].join(" "));
+const searchBody = norm([article.excerpt, article.description, article.breadcrumb, ...article.categories.map((c) => categories[c].label)].join(" "));
 // data-category : « nouveau » (si besoin) + toutes les catégories → utilisé par les filtres de blog.js
 const dataCategory = [...(article.isNew ? ["nouveau"] : []), ...article.categories].join(" ");
 ---
 
-<a href={articlePath(article.slug)} class="blog-card" data-category={dataCategory}>
+<a href={articlePath(article.slug)} class="blog-card" data-category={dataCategory} data-search-title={searchTitle} data-search-body={searchBody}>
   <img loading="lazy" src={article.image} alt="" />
   <div class="blog-tags">
     {

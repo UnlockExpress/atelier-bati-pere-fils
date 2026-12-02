@@ -1,4 +1,5 @@
 ---
+import { company } from "../data/company";
 import ReviewCard from "../components/ReviewCard.astro";
 import { reviews, reviewStats, homeLimit } from "../data/reviews";
 const reviewStatsDate = reviewStats.updated.split("-").reverse().join("/");
@@ -105,7 +106,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
                 <div class="item">
                     <i class="fa-solid fa-bolt"></i>
-                    <span>&lt; 30 min</span>
+                    <span>30 min à 1 h</span>
                 </div>
 
                 <div class="item">
@@ -326,7 +327,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z">
                 </path>
             </svg>
-            Intervention garantie en moins de 30 minutes*
+            Délai d'arrivée indicatif : 30 min à 1 h
         </div>
         <p class="indic" data-aos="zoom-in">
             *Tarifs indicatifs région parisienne.
@@ -580,8 +581,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <span class="span "></span>
                     <hr>
                     <div class="faq-answer">
-                        <p>Intervention garantie en moins de <strong>30 minutes</strong> sur Paris intramuros (1er-20e
-                            arrondissements).</p>
+                        <p>Le délai indicatif d'arrivée est généralement de <strong>30 minutes à 1 heure</strong>, mais peut varier selon la localisation, les conditions de circulation, l'accessibilité du site et le nombre de demandes en cours.</p>
                     </div>
                 </div>
                 <div class="faq-card fade-in" data-aos="fade-up">
@@ -1015,29 +1015,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
                         <p class="intro">Décrivez votre situation, nous vous répondons rapidement.</p>
                         <input type="hidden" name="access_key" value="fc606df4-1172-423e-ae85-c38944f27a0e">
+                        <input type="hidden" name="subject" value="Nouveau message depuis le site – Atelier Bati Père & Fils">
+                        <input type="hidden" name="from_name" value="Site Atelier Bati Père & Fils">
+                        <input type="hidden" name="redirect" value={`${company.url}/pages/merci`}>
+                        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
                         <div>
-                            <label>Nom</label>
-                            <input type="text" name="nom" required>
+                            <label for="home-nom">Nom</label>
+                            <input type="text" id="home-nom" name="nom" autocomplete="family-name" required>
                         </div>
 
                         <div>
-                            <label>Prénom</label>
-                            <input type="text" name="prenom" required>
+                            <label for="home-prenom">Prénom</label>
+                            <input type="text" id="home-prenom" name="prenom" autocomplete="given-name" required>
                         </div>
 
                         <div class="full">
-                            <label>Email</label>
-                            <input type="email" name="email" required>
+                            <label for="home-email">Email</label>
+                            <input type="email" id="home-email" name="email" autocomplete="email" required>
                         </div>
 
                         <div class="full">
-                            <label>Téléphone</label>
-                            <input type="tel" name="telephone" required>
+                            <label for="home-tel">Téléphone</label>
+                            <input type="tel" id="home-tel" name="telephone" autocomplete="tel" required>
                         </div>
 
                         <div class="full">
-                            <label>Message</label>
-                            <textarea name="message" required></textarea>
+                            <label for="home-message">Message</label>
+                            <textarea id="home-message" name="message" required></textarea>
                         </div>
 
                         <button type="submit">Envoyer</button>

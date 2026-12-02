@@ -1,4 +1,8 @@
 ---
+import { company } from "../../data/company";
+import faqSource from "./devis.astro?raw";
+import { faqJsonLd } from "../../lib/faq-schema";
+const faqLd = faqJsonLd(faqSource);
 import { servicesFor } from "../../data/services";
 import { fromShort } from "../../data/pricing";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -15,6 +19,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   current="devis"
 >
   <Fragment slot="head">
+        {faqLd && <script type="application/ld+json" set:html={faqLd} />}
     <link rel="stylesheet" href="/css/devis.css" />
     <script is:inline src="/js/devis.js" defer></script>
     <link rel="stylesheet" href="/css/special.css" />
@@ -134,6 +139,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           name="access_key"
           value="e54bb663-6967-4263-84ec-2c7c8ce3a829"
         />
+        <input type="hidden" name="subject" value="Nouvelle demande de devis – Atelier Bati Père & Fils" />
+        <input type="hidden" name="from_name" value="Site Atelier Bati Père & Fils" />
+        <input type="hidden" name="redirect" value={`${company.url}/pages/merci`} />
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
         <!-- STEPS NAV -->
         <div class="steps-nav">
           <button type="button" class="step-btn active" data-step="1">
@@ -148,24 +157,24 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <div class="step-panel active" id="step1">
           <div class="form-row">
             <div class="field" id="f_nom">
-              <label>
+              <label for="d-nom">
                 Nom complet <span class="req">*</span>
               </label>
               <input
                 type="text"
-                name="nom_complet"
+                id="d-nom" name="nom_complet"
                 placeholder="Votre nom et prénom"
                 autocomplete="name"
               />
               <span class="err-msg">Ce champ est requis</span>
             </div>
             <div class="field" id="f_tel">
-              <label>
+              <label for="d-tel">
                 Téléphone <span class="req">*</span>
               </label>
               <input
                 type="tel"
-                name="telephone"
+                id="d-tel" name="telephone"
                 placeholder="06 XX XX XX XX"
                 autocomplete="tel"
               />
@@ -174,12 +183,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           </div>
           <div class="form-row single">
             <div class="field" id="f_email">
-              <label>
+              <label for="d-email">
                 Email <span class="req">*</span>
               </label>
               <input
                 type="email"
-                name="email"
+                id="d-email" name="email"
                 placeholder="votre@email.com"
                 autocomplete="email"
               />
@@ -188,10 +197,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           </div>
           <div class="form-row single">
             <div class="field">
-              <label>Adresse d'intervention</label>
+              <label for="d-adresse">Adresse d'intervention</label>
               <input
                 type="text"
-                name="adresse"
+                id="d-adresse" name="adresse"
                 placeholder="N° rue, ville, code postal"
                 autocomplete="street-address"
               />
@@ -210,7 +219,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <div class="step-panel active" id="step2">
           <div class="form-row single">
             <div class="field">
-              <label>
+              <label for="typeIntervention">
                 Type d'intervention <span class="req">*</span>
               </label>
               <select name="type_intervention" id="typeIntervention">
@@ -223,12 +232,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
           <div class="form-row">
             <div class="field">
-              <label>Date souhaitée</label>
+              <label for="dateTravaux">Date souhaitée</label>
               <input type="date" name="date_debut_travaux" id="dateTravaux" />
             </div>
             <div class="field">
-              <label>Créneau horaire</label>
-              <select name="creneau">
+              <label for="d-creneau">Créneau horaire</label>
+              <select id="d-creneau" name="creneau">
                 <option value="Matin (8h-12h)">Matin (8h-12h)</option>
                 <option value="Après-midi (12h-18h)">
                   Après-midi (12h-18h)
@@ -243,11 +252,11 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
           <div class="form-row single">
             <div class="field" id="f_desc">
-              <label>
+              <label for="d-desc">
                 Description des travaux <span class="req">*</span>
               </label>
               <textarea
-                name="description_travaux"
+                id="d-desc" name="description_travaux"
                 placeholder="Décrivez votre demande : type d'intervention, adresse, urgence…"
                 required
               ></textarea>
@@ -496,8 +505,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <div class="trust-item">
           <span class="trust-icon">⚡</span>
           <div class="trust-text">
-            <strong>Intervention en moins de 30 minutes</strong>
-            <span>À Paris et proche banlieue</span>
+            <strong>Arrivée en 30 min à 1 h</strong>
+            <span>Délai indicatif, Paris et Île-de-France</span>
           </div>
         </div>
 

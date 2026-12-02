@@ -39,7 +39,8 @@ import { company, adresseComplete } from "../../data/company";
       <strong>Siège social :</strong> {adresseComplete}, France
     </p>
     <p>
-      <strong>Immatriculation :</strong> RCS {company.rcsGreffe} {company.siren}{" "}
+      <strong>Immatriculation :</strong>{" "}
+      {company.rcsGreffe ? `RCS ${company.rcsGreffe}` : "SIREN"} {company.siren}{" "}
       – SIRET (siège) {company.siret}
     </p>
     {company.tva && (
