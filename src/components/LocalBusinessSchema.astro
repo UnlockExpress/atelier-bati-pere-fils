@@ -1,4 +1,5 @@
 ---
+import { getZones } from "../lib/landing";
 import { company } from "../data/company";
 
 /**
@@ -31,6 +32,7 @@ const data = {
   areaServed: [
     { "@type": "AdministrativeArea", name: "Paris" },
     { "@type": "AdministrativeArea", name: "Île-de-France" },
+    ...getZones().map((z) => ({ "@type": z.type === "ville" ? "City" : "AdministrativeArea", name: z.name })),
   ],
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",

@@ -236,7 +236,8 @@ a { color: inherit; text-decoration: none; }
 
 .hero-idf .container { position: relative; z-index: 1; }
 
-.hero-idf h1 {
+.hero-idf h1,
+.hero-idf h2 {
   font-size: clamp(1.7rem, 4vw, 2.9rem);
   font-weight: 400;
   color: var(--white);

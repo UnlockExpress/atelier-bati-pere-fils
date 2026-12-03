@@ -1772,3 +1772,8 @@ ul {
     grid-template-columns: 1fr;
   }
 }
+/* Liens internes vers les pages service et zone (cartes, listes de villes) */
+.service-card h3 a, .urgence-card h3 a, .tarif-card h3 a, .zone-card h3 a { color: inherit; text-decoration: none; }
+.service-card h3 a:hover, .urgence-card h3 a:hover, .tarif-card h3 a:hover, .zone-card h3 a:hover { text-decoration: underline; }
+.cities span a, .villes-bloc li a { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.cities span a:hover, .villes-bloc li a:hover { color: #1a3a6b; border-bottom-style: solid; }

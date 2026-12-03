@@ -109,7 +109,8 @@ body {
   text-transform: uppercase;
 }
 
-.blog-header h1 {
+.blog-header h1,
+.blog-header h2 {
   font-size: clamp(1.9rem, 4.5vw, 3rem);
   font-weight: 700;
   color: var(--dark);

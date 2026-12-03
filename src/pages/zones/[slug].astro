@@ -39,7 +39,12 @@ const schema = {
   <section class="landing-section">
     <h2>Notre intervention à {zone.name}</h2>
     {zone.local.map((p) => <p>{p}</p>)}
-    <ul class="landing-chips">{zone.areas.map((a) => <li>{a}</li>)}</ul>
+    <ul class="landing-chips">
+      {zone.areas.map((a) => {
+        const target = getZones().find((z) => z.slug !== zone.slug && z.name === a);
+        return <li>{target ? <a href={zonePath(target.slug)}>{a}</a> : a}</li>;
+      })}
+    </ul>
   </section>
 
   <section class="landing-section">

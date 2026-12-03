@@ -39,3 +39,14 @@
 .landing-final p { margin: 0 0 10px; color: #dbe5f7; }
 .landing-final .landing-cta { justify-content: center; }
 @media (max-width: 600px) { .landing { padding-top: 110px; } .landing-table { font-size: 13px; } }
+
+.landing-chips li a { padding: 0; background: none; }
+.landing-chips li:has(> a):hover { background: #dfe7f5; }
+
+/* Page entreprise */
+.landing-facts { display: grid; gap: 0; margin: 0 0 16px; border: 1px solid #dfe5ef; border-radius: 12px; overflow: hidden; }
+.landing-facts div { display: grid; grid-template-columns: minmax(150px, 34%) 1fr; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #eef1f6; }
+.landing-facts div:last-child { border-bottom: 0; }
+.landing-facts dt { color: #56627a; font-size: 14px; }
+.landing-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .landing-facts div { grid-template-columns: 1fr; gap: 2px; } }

@@ -8,6 +8,9 @@ import CookieSettingsButton from "./cookies/CookieSettingsButton.astro";
 
 const googleMapsAvis = reviewStats.mapsUrl;
 const services = servicesFor("inFooter");
+// Zones mises en avant dans le pied de page ; la liste complète (liens inclus) est sur /pages/intervention.
+const featured = ["paris-8", "paris-15", "paris-16", "paris-17", "paris-20", "montreuil", "neuilly-sur-marne", "saint-denis", "creteil", "vincennes", "seine-saint-denis-93", "val-de-marne-94"];
+const featuredZones = featured.map((slug) => getZones().find((z) => z.slug === slug)).filter((z) => z !== undefined);
 const zones = [
   "Paris (1er – 20e)",
   "92 – Hauts‑de‑Seine",
@@ -59,15 +62,19 @@ const zones = [
         {zones.map((z) => (
           <li>{z}</li>
         ))}
-        {getZones().map((z) => (
+        {featuredZones.map((z) => (
           <li><a href={zonePath(z.slug)}>Serrurier {z.name}</a></li>
         ))}
+        <li><a href="/pages/intervention"><strong>Toutes nos zones ➝</strong></a></li>
       </ul>
     </div>
 
     <div class="footer-col">
       <h3>Informations</h3>
       <ul>
+        <li>
+          <a href="/pages/entreprise">L'entreprise</a>
+        </li>
         <li>
           <a href="/pages/mention">Mentions légales</a>
         </li>

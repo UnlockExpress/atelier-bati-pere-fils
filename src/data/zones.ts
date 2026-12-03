@@ -5,6 +5,8 @@
  * réellement propre à la zone (quartiers, accès, interventions réalisées…). Sinon `published: false`.
  * Les avis affichés sur la page sont ceux de reviews.ts portant le même `zone`.
  */
+import { extraZones } from "./zones-extra";
+
 export type ZoneType = "arrondissement" | "ville" | "departement";
 
 export interface Zone {
@@ -29,7 +31,7 @@ export interface Zone {
 const delai =
   "En urgence, le délai d'arrivée est généralement de 30 minutes à 1 heure ; il est précisé lors de l'appel selon la localisation, la circulation et le nombre de demandes en cours.";
 
-export const zones: Zone[] = [
+const baseZones: Zone[] = [
   {
     slug: "paris-15",
     published: true,
@@ -47,7 +49,7 @@ export const zones: Zone[] = [
       `Nous intervenons dans les quatre quartiers du 15e arrondissement : Grenelle, Javel, Necker et Saint-Lambert. Le 15e est un arrondissement très résidentiel, avec de nombreux immeubles en copropriété : nous accompagnons aussi les syndics et agences pour les accès aux parties communes, les badges et les portes d'immeuble. ${delai}`,
       "Un dimanche, une porte claquée ou une clé égarée n'attendent pas : le service d'urgence fonctionne 24h/24 et 7j/7, jours fériés compris, avec une majoration pour la nuit, le week-end et les jours fériés annoncée avant le déplacement.",
     ],
-    nearby: ["paris-17", "neuilly-sur-marne"],
+    nearby: ["paris-17", "paris-16", "paris-8"],
   },
   {
     slug: "paris-17",
@@ -66,7 +68,7 @@ export const zones: Zone[] = [
       `Le 17e arrondissement compte quatre quartiers : Ternes, Plaine de Monceau, Batignolles et Épinettes. Nous intervenons dans chacun d'eux, y compris tard le soir. ${delai}`,
       "Dans les immeubles anciens comme dans les résidences plus récentes, nous privilégions la réparation lorsque c'est techniquement pertinent, et le remplacement du cylindre ou de la serrure lorsque le matériel est trop usé ou ne garantit plus la sécurité.",
     ],
-    nearby: ["paris-15", "seine-saint-denis-93"],
+    nearby: ["paris-8", "paris-15", "paris-16", "seine-saint-denis-93"],
   },
   {
     slug: "neuilly-sur-marne",
@@ -76,16 +78,16 @@ export const zones: Zone[] = [
     postalCodes: ["93330"],
     seoTitle: "Serrurier Neuilly-sur-Marne (93330) | Atelier Bati",
     description:
-      "Serrurier et vitrier à Neuilly-sur-Marne, siège d'Atelier Bati : ouverture de porte, changement de serrure, vitrerie, dépannage 24h/24 et 7j/7 en Seine-Saint-Denis.",
+      "Serrurier et vitrier à Neuilly-sur-Marne, où se trouve notre local : ouverture de porte, changement de serrure, vitrerie, dépannage 24h/24 et 7j/7.",
     h1: "Serrurier à Neuilly-sur-Marne (93330)",
     intro:
-      "Atelier Bati est implanté au 20 rue Gambetta à Neuilly-sur-Marne. Cette proximité nous sert de point d'ancrage pour intervenir rapidement dans l'Est francilien, tout en gardant la capacité de nous déplacer dans toute l'Île-de-France.",
+      "Notre local commercial et bureau est au 20 rue Gambetta à Neuilly-sur-Marne. Cette proximité nous sert de point d'ancrage pour intervenir rapidement dans l'Est francilien, tout en gardant la capacité de nous déplacer dans toute l'Île-de-France.",
     areas: ["Neuilly-sur-Marne", "Neuilly-Plaisance", "Noisy-le-Grand", "Gournay-sur-Marne", "Villemomble"],
     local: [
-      `Notre siège est à Neuilly-sur-Marne : nous connaissons bien les communes voisines de l'Est parisien. ${delai}`,
+      `Notre local est à Neuilly-sur-Marne : nous connaissons bien les communes voisines de l'Est parisien. ${delai}`,
       "Nous intervenons pour les particuliers, les copropriétés et les commerces : serrures, cylindres, vitrerie, volets roulants et sécurisation après effraction.",
     ],
-    nearby: ["seine-saint-denis-93", "paris-17"],
+    nearby: ["noisy-le-grand", "rosny-sous-bois", "seine-saint-denis-93"],
   },
   {
     slug: "seine-saint-denis-93",
@@ -95,15 +97,17 @@ export const zones: Zone[] = [
     postalCodes: ["93"],
     seoTitle: "Serrurier Seine-Saint-Denis (93) 24h/24 | Atelier Bati",
     description:
-      "Serrurier et vitrier en Seine-Saint-Denis (93) : Saint-Denis, Montreuil, Bobigny, Noisy-le-Grand, Neuilly-sur-Marne… dépannage 24h/24 et 7j/7, devis avant intervention.",
+      "Serrurier et vitrier en Seine-Saint-Denis (93) : Saint-Denis, Montreuil, Bobigny, Noisy-le-Grand… dépannage 24h/24 et 7j/7, devis avant intervention.",
     h1: "Serrurier en Seine-Saint-Denis (93) : dépannage 24h/24",
     intro:
-      "Basé à Neuilly-sur-Marne, Atelier Bati dépanne dans toute la Seine-Saint-Denis : ouverture de porte, changement de serrure, vitrerie et sécurisation après effraction.",
+      "Depuis son local de Neuilly-sur-Marne, Atelier Bati dépanne dans toute la Seine-Saint-Denis : ouverture de porte, changement de serrure, vitrerie et sécurisation après effraction.",
     areas: ["Saint-Denis", "Montreuil", "Bobigny", "Pantin", "Aubervilliers", "Bondy", "Drancy", "Noisy-le-Grand", "Neuilly-sur-Marne", "Livry-Gargan", "Rosny-sous-Bois"],
     local: [
-      `La Seine-Saint-Denis est le département de notre siège. ${delai}`,
+      `La Seine-Saint-Denis est le département de notre local de Neuilly-sur-Marne et de notre siège social de Montreuil. ${delai}`,
       "Pour les syndics et agences immobilières, nous proposons un interlocuteur technique unique, des interventions d'urgence et des interventions programmées sur rendez-vous.",
     ],
-    nearby: ["neuilly-sur-marne", "paris-17"],
+    nearby: ["neuilly-sur-marne", "montreuil", "bobigny", "saint-denis", "val-de-marne-94"],
   },
 ];
+
+export const zones: Zone[] = [...baseZones, ...extraZones];

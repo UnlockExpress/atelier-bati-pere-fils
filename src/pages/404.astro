@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { company } from "../data/company";
+import { getServicePages, getZones, servicePath, zonePath } from "../lib/landing";
+
+const services = getServicePages().slice(0, 6);
+const zones = getZones().filter((z) => ["paris-15", "paris-17", "montreuil", "neuilly-sur-marne"].includes(z.slug));
+---
+
+<BaseLayout
+  title="Page introuvable | Atelier Bati Père & Fils"
+  description="Cette page n'existe pas ou a été déplacée. Retrouvez nos services de serrurerie, nos tarifs et notre numéro d'urgence."
+  path="/404"
+  noindex
+>
+  <Fragment slot="head"><link rel="stylesheet" href="/css/style.css" /><link rel="stylesheet" href="/css/landing.css" /></Fragment>
+  <main class="landing">
+    <div class="landing-container">
+      <header class="landing-head">
+        <p class="landing-kicker">Erreur 404</p>
+        <h1>Cette page est introuvable</h1>
+        <p class="landing-lead">
+          Elle a peut-être été déplacée. En cas d'urgence (porte claquée, clé cassée), appelez-nous directement : nous répondons 24h/24 et 7j/7.
+        </p>
+        <div class="landing-cta">
+          <a class="btn-call" href={`tel:${company.telephoneLien}`}>Appeler {company.telephone}</a>
+          <a class="btn-devis" href="/">Retour à l'accueil</a>
+        </div>
+      </header>
+      <section class="landing-section">
+        <h2>Pages utiles</h2>
+        <ul class="landing-chips">
+          <li><a href="/pages/services">Tous nos services</a></li>
+          <li><a href="/pages/tarifs">Tarifs</a></li>
+          <li><a href="/pages/intervention">Zones d'intervention</a></li>
+          <li><a href="/pages/blog">Blog</a></li>
+          <li><a href="/pages/faq">FAQ</a></li>
+          {services.map((s) => <li><a href={servicePath(s.slug)}>{s.name}</a></li>)}
+          {zones.map((z) => <li><a href={zonePath(z.slug)}>Serrurier {z.name}</a></li>)}
+        </ul>
+      </section>
+    </div>
+  </main>
+</BaseLayout>

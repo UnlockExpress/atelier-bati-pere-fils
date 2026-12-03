@@ -5,6 +5,7 @@
  * Un texte propre à chaque page est indispensable (Google pénalise les pages quasi identiques).
  */
 import { fromPrice, euro, nightSurchargePercent } from "./pricing";
+import { extraServicePages } from "./service-pages-extra";
 
 export interface Step {
   title: string;
@@ -45,7 +46,7 @@ export interface ServicePage {
   related: string[];
 }
 
-export const servicePages: ServicePage[] = [
+const baseServicePages: ServicePage[] = [
   {
     slug: "ouverture-porte",
     published: true,
@@ -374,20 +375,20 @@ export const servicePages: ServicePage[] = [
     related: ["syndics-copropriete", "changement-serrure", "ouverture-porte"],
   },
   {
-    slug: "rideaux-metalliques-volets-roulants",
+    slug: "rideaux-metalliques",
     published: true,
-    name: "Rideaux métalliques et volets roulants",
-    seoTitle: "Dépannage rideau métallique et volet roulant IDF | Atelier Bati",
+    name: "Rideaux métalliques et grilles",
+    seoTitle: "Dépannage rideau métallique et grille IDF | Atelier Bati",
     description:
-      "Rideau métallique ou volet roulant bloqué, qui ne remonte plus ou endommagé : dépannage et sécurisation en Île-de-France, devis avant travaux.",
-    h1: "Rideaux métalliques et volets roulants : dépannage en Île-de-France",
+      "Rideau métallique ou grille bloqué, qui ne remonte plus ou endommagé : dépannage et sécurisation de commerces et locaux en Île-de-France, devis avant travaux.",
+    h1: "Rideaux métalliques et grilles : dépannage en Île-de-France",
     intro:
-      "Une panne de rideau métallique ou de volet roulant peut empêcher l'ouverture ou la fermeture d'un commerce, d'un local professionnel ou d'un logement, et fragiliser sa protection. Nous intervenons pour débloquer, réparer et sécuriser.",
+      "Une panne de rideau métallique peut empêcher l'ouverture ou la fermeture d'un commerce ou d'un local professionnel, et fragiliser sa protection. Nous intervenons pour débloquer, réparer et sécuriser rideaux, grilles et fermetures commerciales.",
     priceIds: [],
     problemsTitle: "Dans quels cas nous appeler",
     problems: [
       "Rideau métallique bloqué ou problème de fermeture",
-      "Volet roulant bloqué ou qui ne remonte plus",
+      "Grille de protection endommagée ou qui ne ferme plus",
       "Mécanisme défectueux",
       "Éléments endommagés",
       "Sécurisation après dégradation",
@@ -410,10 +411,12 @@ export const servicePages: ServicePage[] = [
         a: "Oui, une sécurisation provisoire peut être mise en place après une dégradation.",
       },
       {
-        q: "Intervenez-vous pour les commerces et les logements ?",
-        a: "Oui, pour les commerces et locaux professionnels comme pour les logements, ainsi que pour les syndics et agences.",
+        q: "Et pour un volet roulant de logement ?",
+        a: "Les volets roulants ont leur propre page : dépannage de sangle, tablier et moteur.",
       },
     ],
-    related: ["syndics-copropriete", "vitrerie-urgence", "ouverture-porte"],
+    related: ["volets-roulants", "metallerie-soudure", "syndics-copropriete", "vitrerie-urgence"],
   },
 ];
+
+export const servicePages: ServicePage[] = [...baseServicePages, ...extraServicePages];

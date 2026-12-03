@@ -1,11 +1,12 @@
 ---
 import LegalPage from "../../components/LegalPage.astro";
-import { company, adresseComplete } from "../../data/company";
+import { company } from "../../data/company";
+import { siegeComplete } from "../../data/about";
 ---
 
 <LegalPage
-  title="Conditions générales de vente | Atelier Bati Père & Fils, serrurier Paris"
-  description="Conditions générales de vente d'Atelier Bati Père & Fils : devis préalable, prix, paiement, droit de rétractation, garanties, responsabilité et médiation de la consommation."
+  title="Conditions générales de vente | Atelier Bati Père & Fils"
+  description="Conditions générales de vente d'Atelier Bati Père & Fils : devis préalable, prix, paiement, rétractation, garanties, responsabilité et médiation."
   path="/pages/cgv"
   heading="Conditions générales de vente"
   intro={`Les présentes conditions régissent les prestations de serrurerie, vitrerie et dépannage réalisées par ${company.nom}. Elles sont communiquées avant toute intervention et rappelées sur chaque devis.`}
@@ -45,7 +46,7 @@ import { company, adresseComplete } from "../../data/company";
     <p>
       <strong>{company.denomination}</strong>, {company.formeJuridique}{" "}
       {company.capital && <> au capital de {company.capital}</>}, siège social :{" "}
-      {adresseComplete}, France – {company.rcsGreffe ? `RCS ${company.rcsGreffe}` : 'SIREN'}{" "}
+      {siegeComplete}, France – {company.rcsGreffe ? `RCS ${company.rcsGreffe}` : 'SIREN'}{" "}
       {company.siren} –
       SIRET {company.siret}{" "}
       {company.tva && <> – TVA intracommunautaire {company.tva}</>}.

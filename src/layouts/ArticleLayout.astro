@@ -19,7 +19,9 @@ interface Props {
   /** Contenu HTML de l'article (introduction + sections), inséré tel quel. */
   html: string;
 }
-const { article, html } = Astro.props;
+const { article, html: rawHtml } = Astro.props;
+// Un seul <h1> par page : celui du titre. Les <h1> du corps des articles deviennent des <h2>.
+const html = rawHtml.replace(/<(\/?)h1\b/gi, "<$1h2");
 
 const blogUrl = `${company.url}/pages/blog`;
 const organization = { "@type": "Organization", name: company.nom, url: company.url };

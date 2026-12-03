@@ -54,7 +54,7 @@ Générés au build (`/sitemap.xml`, `/robots.txt`) : accueil, toute page de `sr
 ## Pages service et pages zone
 
 - **Services** : `src/data/service-pages.ts` → une page `/services/<slug>` par bloc `published: true`. Les prix viennent de `pricing.ts` (`priceIds`, `fromId`) ; les montants dans les textes FAQ utilisent `euro(fromPrice("id"))`.
-- Pages B2B déjà créées (à partir du mémoire technique) : `syndics-copropriete`, `agences-immobilieres`, `controle-acces-badges`, `rideaux-metalliques-volets-roulants`. `priceIds: []` affiche « Devis et tarifs » au lieu d'un tableau ; `problemsTitle` / `stepsTitle` personnalisent les titres de sections.
+- Pages B2B déjà créées (à partir du mémoire technique) : `syndics-copropriete`, `agences-immobilieres`, `controle-acces-badges`, `rideaux-metalliques`. `priceIds: []` affiche « Devis et tarifs » au lieu d'un tableau ; `problemsTitle` / `stepsTitle` personnalisent les titres de sections.
 - **Zones** : `src/data/zones.ts` → `/zones/<slug>`. Une zone n'est publiée que si `intro` et `local` contiennent du texte propre à la zone (le build échoue sinon). Un avis de `reviews.ts` avec `zone: "paris-17"` apparaît sur la page de cette zone.
 - Le sitemap, le pied de page (liens zones et services) et le JSON-LD (Service, FAQPage, fil d'Ariane) se mettent à jour seuls.
 - Pour ajouter une zone ou un service : copier un bloc, changer le `slug`, rédiger un contenu réellement différent des autres pages.
@@ -67,3 +67,14 @@ Générés au build (`/sitemap.xml`, `/robots.txt`) : accueil, toute page de `sr
 ## Formulaires
 
 Les formulaires (accueil, devis) envoient vers Web3Forms avec `subject`, `from_name`, un champ anti-spam `botcheck` et une redirection vers `/pages/merci` (page non indexée). Les deux formulaires utilisent des clés d'accès différentes : vérifier dans Web3Forms qu'elles pointent bien vers la bonne boîte mail.
+
+## Pages service, pages ville, page entreprise
+
+- **Services** : `src/data/service-pages.ts` (pages historiques) et `src/data/service-pages-extra.ts` (suite). 18 pages sous `/services/<slug>`. Chaque prestation de `src/data/services.ts` pointe vers sa page via `href` (pied de page, formulaires, cartes). Pour ajouter une page : copier un bloc de `service-pages-extra.ts`, mettre un `slug` unique, puis ajouter ou compléter `href` dans `services.ts`. Les prix viennent de `pricing.ts`.
+- **Villes et arrondissements** : `src/data/zones.ts` (Paris 15e, 17e, Neuilly-sur-Marne, 93) et `src/data/zones-extra.ts` (Paris 8e, 16e, 20e, 12 villes du 93 et du 94, département 94). Une zone est publiée seulement avec un texte local propre (`intro` + `local`) : ne pas dupliquer un texte d'une ville à l'autre, Google le pénalise. Les villes citées dans `/pages/intervention`, sur l'accueil, la page Services et dans les pages zone deviennent cliquables automatiquement dès qu'une page existe avec le même `name`.
+- **Entreprise** : `/pages/entreprise`, alimentée par `company.ts` et `src/data/about.ts` (siège social, assurance, marques, moyens). On n'y affirme que ce qu'on peut prouver.
+- **Prix dans la FAQ** : les réponses de `/pages/faq` contiennent des prix écrits en toutes lettres (ils sont envoyés tels quels à Google). Si `pricing.ts` change, relire ces réponses.
+
+## Titres h1
+
+Une seule balise `<h1>` par page. Dans le contenu des articles, tout `<h1>` est transformé en `<h2>` automatiquement.

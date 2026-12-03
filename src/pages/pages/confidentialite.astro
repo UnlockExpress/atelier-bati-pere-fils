@@ -1,11 +1,12 @@
 ---
 import LegalPage from "../../components/LegalPage.astro";
-import { company, adresseComplete } from "../../data/company";
+import { company } from "../../data/company";
+import { siegeComplete } from "../../data/about";
 ---
 
 <LegalPage
   title="Politique de confidentialité | Atelier Bati Père & Fils"
-  description="Comment Atelier Bati Père & Fils collecte et utilise vos données personnelles (formulaires, téléphone, WhatsApp), durées de conservation et exercice de vos droits RGPD."
+  description="Comment Atelier Bati Père & Fils collecte et utilise vos données personnelles (formulaires, téléphone, WhatsApp), durées de conservation et droits RGPD."
   path="/pages/confidentialite"
   heading="Politique de confidentialité"
   intro={`${company.nom} respecte votre vie privée. Cette page explique quelles données nous collectons lorsque vous utilisez ce site ou nous contactez, pourquoi, et comment exercer vos droits.`}
@@ -25,7 +26,7 @@ import { company, adresseComplete } from "../../data/company";
     <h2>1. Responsable du traitement</h2>
     <p>
       <strong>{company.denomination}</strong> ({company.formeCourte}), SIRET{" "}
-      {company.siret}, {adresseComplete}, France.
+      {company.siret}, {siegeComplete}, France.
     </p>
     <p>
       Contact pour toute question relative aux données personnelles :{" "}

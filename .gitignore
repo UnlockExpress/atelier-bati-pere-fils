@@ -89,6 +89,7 @@ $RECYCLE.BIN/
 priv/
 
 CNAME
+!public/CNAME
 *.pdf
 
 

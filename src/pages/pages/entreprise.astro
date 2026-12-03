@@ -1,0 +1,113 @@
+---
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import { company } from "../../data/company";
+import { about } from "../../data/about";
+import { reviewStats } from "../../data/reviews";
+import { getServicePages, servicePath } from "../../lib/landing";
+
+const services = getServicePages();
+const a = about.assurance;
+const schema = {
+  "@type": "AboutPage",
+  name: `L'entreprise ${company.nom}`,
+  url: `${company.url}/pages/entreprise`,
+  about: { "@id": `${company.url}/#entreprise` },
+};
+---
+
+<LandingLayout
+  title="L'entreprise Atelier Bati Père & Fils | Serrurier IDF"
+  description="Atelier Bati Père & Fils, entreprise de serrurerie, métallerie et fermeture en Île-de-France : expérience, moyens, assurance RC et décennale, méthode d'intervention."
+  path="/pages/entreprise"
+  h1="Atelier Bati Père & Fils, serrurerie et fermeture en Île-de-France"
+  kicker="L'entreprise"
+  breadcrumb={[{ name: "L'entreprise" }]}
+  schemas={[schema]}
+>
+  <p slot="intro" class="landing-lead">
+    Atelier Bati Père &amp; Fils intervient en serrurerie, métallerie, fermeture, contrôle d'accès et sécurisation, pour les particuliers, les commerces et les professionnels de l'immobilier : syndics, agences, gestionnaires de biens.
+  </p>
+
+  <section class="landing-section">
+    <h2>Qui sommes-nous ?</h2>
+    <p>
+      L'entreprise est dirigée par {company.president}, président. Il apporte {about.experience} dans les métiers de la serrurerie, de la métallerie, de la fermeture, du dépannage, du contrôle d'accès et de la sécurisation. Cette expérience s'est construite en partie en sous-traitance, avant et pendant le développement d'Atelier Bati, auprès de syndics, d'agences immobilières et de gestionnaires de biens, dans plusieurs communes d'Île-de-France.
+    </p>
+    <p>
+      Notre approche est simple : un syndic, une agence ou un particulier ne cherche pas seulement quelqu'un qui répare une serrure. Il veut un prestataire fiable, réactif, qui annonce le prix avant d'intervenir et qui rend compte de ce qu'il a fait.
+    </p>
+  </section>
+
+  <section class="landing-section">
+    <h2>L'équipe et l'organisation</h2>
+    <ul class="landing-list">
+      <li>Un interlocuteur unique : le dirigeant qualifie les demandes, organise les interventions et suit les devis.</li>
+      <li>Un réseau de {about.partenaires} (serrurerie, métallerie, soudure), mobilisables selon la localisation, la compétence requise, l'urgence et la disponibilité.</li>
+      <li>Un renfort possible lors des pics d'activité, des urgences simultanées ou des chantiers nécessitant plusieurs intervenants.</li>
+      <li>Un compte rendu d'intervention pour les syndics et agences.</li>
+    </ul>
+  </section>
+
+  <section class="landing-section">
+    <h2>Moyens et marques</h2>
+    <ul class="landing-list">
+      {about.moyens.map((m) => <li>{m}</li>)}
+    </ul>
+    <p>Nous travaillons notamment avec les marques suivantes :</p>
+    <ul class="landing-chips">{about.marques.map((m) => <li>{m}</li>)}</ul>
+  </section>
+
+  <section class="landing-section">
+    <h2>Assurance, garanties et certifications</h2>
+    <ul class="landing-list">
+      <li>
+        Assurance {a.garanties}, pour l'activité {a.activite.toLowerCase()}{a.assureur ? ` (assureur : ${a.assureur})` : ""}.
+        L'attestation d'assurance est transmise sur simple demande.
+      </li>
+      <li>Garantie de 2 ans, selon les conditions indiquées sur votre devis.</li>
+      <li>Cylindres, serrures et blindages certifiés A2P disponibles lorsque votre contrat d'assurance l'exige.</li>
+    </ul>
+    <p>
+      Nous ne revendiquons aucun agrément ni statut d'installateur officiel auprès des fabricants : nous posons leurs produits et nous les connaissons. Si nous en obtenons un, il sera indiqué ici.
+    </p>
+  </section>
+
+  <section class="landing-section">
+    <h2>Comment se passe une intervention</h2>
+    <ol class="landing-steps">
+      <li><strong>Votre demande</strong> : adresse, contact sur place, nature du problème, urgence.</li>
+      <li><strong>Qualification</strong> : nous évaluons la priorité et mobilisons l'intervenant le plus pertinent.</li>
+      <li><strong>Diagnostic et prix annoncé</strong> : tout travail supplémentaire vous est signalé avant exécution.</li>
+      <li><strong>Intervention et contrôle</strong> : nous vérifions le fonctionnement avec vous, puis nous transmettons un compte rendu si besoin.</li>
+    </ol>
+    <p>En urgence, le délai d'arrivée est généralement de 30 minutes à 1 heure ; il dépend de la localisation, de la circulation et du nombre de demandes en cours.</p>
+  </section>
+
+  <section class="landing-section">
+    <h2>Informations légales</h2>
+    <dl class="landing-facts">
+      <div><dt>Dénomination</dt><dd>{company.denomination}</dd></div>
+      <div><dt>Forme juridique</dt><dd>{company.formeJuridique}</dd></div>
+      {company.capital && <div><dt>Capital</dt><dd>{company.capital}</dd></div>}
+      <div><dt>SIREN</dt><dd>{company.siren}{company.rcsGreffe ? ` — RCS ${company.rcsGreffe}` : ""}</dd></div>
+      <div><dt>SIRET (siège)</dt><dd>{company.siret}</dd></div>
+      <div><dt>Code APE</dt><dd>{company.codeApe} — {company.libelleApe}</dd></div>
+      {about.siege.rue && <div><dt>Siège social</dt><dd>{about.siege.rue}, {about.siege.codePostal} {about.siege.ville}</dd></div>}
+      <div><dt>Local commercial et bureau</dt><dd>{company.adresse.rue}, {company.adresse.codePostal} {company.adresse.ville}</dd></div>
+      <div><dt>Zone d'intervention</dt><dd>Paris et toute l'Île-de-France</dd></div>
+      <div><dt>Contact</dt><dd><a href={`tel:${company.telephoneLien}`}>{company.telephone}</a> · <a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
+    </dl>
+    <p>Mentions complètes : <a href="/pages/mention">mentions légales</a>, <a href="/pages/cgv">conditions générales de vente</a>.</p>
+  </section>
+
+  <section class="landing-section">
+    <h2>Nos prestations</h2>
+    <ul class="landing-list">
+      {services.map((s) => <li><a href={servicePath(s.slug)}>{s.name}</a></li>)}
+    </ul>
+    <p>
+      Les clients nous notent {reviewStats.rating.toFixed(1)}/5 sur Google, à partir de plus de {reviewStats.count} avis.
+      <a href={reviewStats.mapsUrl} rel="noopener">Lire les avis</a>
+    </p>
+  </section>
+</LandingLayout>

@@ -30,7 +30,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     Service 24h/24 - 7j/7 - Intervention <strong>&lt; 30min</strong>
                 </div>
                 <h1>Atelier Bati Père <span class="highlight">& Fils</span><br>Paris Intramuros</h1>
-                <p class="highlight-p">Serrurier agréé assurance • Certifié A2P • Ouverture sans casse • Changement
+                <p class="highlight-p">Assuré RC Pro et décennale • Matériel A2P • Ouverture sans casse • Changement
                     serrure • Porte blindée
                 </p>
                 <p class="highlight-p">Service d'urgence professionnel pour tous vos problèmes de serrurerie et
@@ -47,7 +47,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     </div>
                     <div class="feature">
                         <span class="feature-dot"></span>
-                        Artisans certifiés
+                        Artisans assurés
                     </div>
                 </div>
             </div>
@@ -129,14 +129,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
                 <div class="stat-card">
                     <i class="fa-solid fa-star"></i>
-                    <h3>5.0★</h3>
-                    <p>28 avis Google</p>
+                    <h3>{reviewStats.rating.toFixed(1)}★</h3>
+                    <p>{reviewStats.count}+ avis Google</p>
                 </div>
 
                 <div class="stat-card">
                     <i class="fa-solid fa-shield"></i>
-                    <h3>100%</h3>
-                    <p>Assurances</p>
+                    <h3>RC Pro</h3>
+                    <p>+ garantie décennale</p>
                 </div>
             </div>
 
@@ -158,7 +158,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="service-img-overlay"></div>
                         <span class="service-img-badge">{fromShort("porte-claquee")}</span>
                     </div>
-                    <h3>Ouverture de Porte (à partir de {euro(fromPrice("porte-claquee"))})</h3>
+                    <h3><a href="/services/ouverture-porte">Ouverture de Porte</a> (à partir de {euro(fromPrice("porte-claquee"))})</h3>
                     <p>Porte claquée, fermée à clé , porte blindée .
                     </p>
                     <ul class="service-features">
@@ -173,8 +173,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="service-img-overlay"></div>
                         <span class="service-img-badge">{fromShort("cylindre-standard")}</span>
                     </div>
-                    <h3>Changement Serrure</h3>
-                    <p>Remplacement cylindre, serrure multipoints, haute sécurité agréée assurance. Devis gratuit.</p>
+                    <h3><a href="/services/changement-serrure">Changement Serrure</a></h3>
+                    <p>Remplacement cylindre, serrure multipoints, haute sécurité certifiée A2P. Devis gratuit.</p>
                     <ul class="service-features">
                         <li><i class="fas fa-certificate"></i> Marque Fichet, Vachette</li>
                         <li><i class="fas fa-shield-alt"></i> Certifiées A2P</li>
@@ -187,7 +187,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="service-img-overlay"></div>
                         <span class="service-img-badge">Sur devis</span>
                     </div>
-                    <h3>Porte Blindée</h3>
+                    <h3><a href="/services/blindage-porte">Porte Blindée</a></h3>
                     <p>Installation complète ou blindage porte existante. Résistance effraction certifiée A2P.</p>
                     <ul class="service-features">
                         <li><i class="fas fa-award"></i> Norme A2P BP1-BP3</li>
@@ -201,7 +201,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="service-img-overlay"></div>
                         <span class="service-img-badge">Sur devis</span>
                     </div>
-                    <h3>INSTALLATION DE POIGNÉES</h3>
+                    <h3><a href="/services/changement-serrure">INSTALLATION DE POIGNÉES</a></h3>
                     <p>Pose et réparation de poignées de portes, toutes finitions disponibles.. Devis gratuit.</p>
                     <ul class="service-features">
                         <li><i class="fas fa-certificate"></i> Marque Fichet, Vachette</li>
@@ -215,7 +215,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="service-img-overlay"></div>
                         <span class="service-img-badge">Sur devis</span>
                     </div>
-                    <h3>HAUTE SÉCURITÉ</h3>
+                    <h3><a href="/services/remplacement-cylindre">HAUTE SÉCURITÉ</a></h3>
                     <p>Solutions de sécurité renforcée : serrures multipoints, cylindres haute sécurité.. Devis gratuit.
                     </p>
                     <ul class="service-features">
@@ -231,7 +231,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="service-img-overlay"></div>
                         <span class="service-img-badge">Sur devis</span>
                     </div>
-                    <h3>RENFORCEMENT DE PORTES EXISTANTES</h3>
+                    <h3><a href="/services/porte-palliere">RENFORCEMENT DE PORTES EXISTANTES</a></h3>
                     <p>Amélioration de la sécurité de vos portes actuelles sans remplacement complet.. Devis gratuit.
                     </p>
                     <ul class="service-features">
@@ -246,7 +246,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="service-img-overlay"></div>
                         <span class="service-img-badge">Sur devis</span>
                     </div>
-                    <h3>DÉPANNAGE D'URGENCE RAPIDE</h3>
+                    <h3><a href="/services/serrure-bloquee-cle-cassee">DÉPANNAGE D'URGENCE RAPIDE</a></h3>
                     <p>intervention d'urgence 7j/7 pour tous vos problèmes de serrurerie. Devis gratuit.</p>
                     <ul class="service-features">
                         <li><i class="fas fa-certificate"></i> Marque Fichet, Vachette</li>
@@ -261,7 +261,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="service-img-overlay"></div>
                         <span class="service-img-badge">Sur devis</span>
                     </div>
-                    <h3>POSE / INSTALLATION DE RIDEAU MÉTALLIQUE</h3>
+                    <h3><a href="/services/rideaux-metalliques">POSE / INSTALLATION DE RIDEAU MÉTALLIQUE</a></h3>
                     <p>Installation et réparation de rideaux métalliques pour commerces et garages.. Devis gratuit.</p>
                     <ul class="service-features">
                         <li><i class="fas fa-certificate"></i> Marque Fichet, Vachette</li>
@@ -290,7 +290,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     </svg>
                 </span>
                 <h3>Intervention rapide</h3>
-                <p>Délai d'intervention moyen de 30 à 45 minutes* dans toute notre zone</p>
+                <p>Arrivée généralement en 30 min à 1 h dans toute notre zone</p>
             </div>
             <div class="reason">
                 <span class="icone">
@@ -314,8 +314,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         </path>
                     </svg>
                 </span>
-                <h3>Artisans certifiés</h3>
-                <p>Tous nos techniciens sont qualifiés et assurés</p>
+                <h3>Artisans assurés</h3>
+                <p>Intervenants qualifiés, couverts en RC Pro et garantie décennale</p>
             </div>
         </div>
 
@@ -347,7 +347,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
             <div class="tarifs-grid fade-in">
                 <div data-aos="zoom-in" class="tarif-card ouverture">
-                    <h3>Ouverture Porte</h3>
+                    <h3><a href="/services/ouverture-porte">Ouverture Porte</a></h3>
                     <div class="tarif-table">
                         <div class="tarif-row">
                             <span>Porte claquée</span>
@@ -364,7 +364,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     </div>
                 </div>
                 <div data-aos="zoom-in" class="tarif-card serrure">
-                    <h3>Changement Serrure</h3>
+                    <h3><a href="/services/changement-serrure">Changement Serrure</a></h3>
                     <div class="tarif-table">
                         <div class="tarif-row">
                             <span>Serrure simple</span>
@@ -381,7 +381,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     </div>
                 </div>
                 <div data-aos="zoom-in" class="tarif-card blindee">
-                    <h3>Porte Blindée</h3>
+                    <h3><a href="/services/blindage-porte">Porte Blindée</a></h3>
                     <div class="tarif-table">
                         <div class="tarif-row">
                             <span>Installation complète</span>
@@ -606,8 +606,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <span class="span"></span>
                     <hr>
                     <div class="faq-answer">
-                        <p>Un serrurier d’urgence peut généralement intervenir en <strong>20 à 45 minutes</strong> selon
-                            votre localisation et l’heure de la demande.</p>
+                        <p>Le délai indicatif d'arrivée est généralement de <strong>30 minutes à 1 heure</strong>, mais peut varier selon la localisation, les conditions de circulation, l'accessibilité du site et le nombre de demandes en cours.</p>
                     </div>
                 </div>
 
@@ -772,15 +771,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">75</span>
-                    <span class="time">⏱ 10–20 min</span>
+                    <span class="time">⏱ 30 min – 1 h</span>
                 </div>
                 <h3>Paris</h3>
                 <p class="count">20 arrondissements</p>
 
                 <div class="cities">
                     <span>📍 Paris 1er</span>
-                    <span>📍 Paris 8e</span>
-                    <span>📍 Paris 16e</span>
+                    <span>📍 <a href="/zones/paris-8">Paris 8e</a></span>
+                    <span>📍 <a href="/zones/paris-16">Paris 16e</a></span>
                 </div>
 
                 <a href="/pages/intervention" class="zone-link">Voir toutes les communes ➝</a>
@@ -789,7 +788,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">92</span>
-                    <span class="time">⏱ 15–25 min</span>
+                    <span class="time">⏱ 30 min – 1 h</span>
                 </div>
                 <h3>Hauts-de-Seine</h3>
                 <p class="count">36 communes</p>
@@ -806,15 +805,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">93</span>
-                    <span class="time">⏱ 20–30 min</span>
+                    <span class="time">⏱ 30 min – 1 h</span>
                 </div>
-                <h3>Seine-Saint-Denis</h3>
+                <h3><a href="/zones/seine-saint-denis-93">Seine-Saint-Denis</a></h3>
                 <p class="count">40 communes</p>
 
                 <div class="cities">
-                    <span>📍 Saint-Denis</span>
-                    <span>📍 Montreuil</span>
-                    <span>📍 Aubervilliers</span>
+                    <span>📍 <a href="/zones/saint-denis">Saint-Denis</a></span>
+                    <span>📍 <a href="/zones/montreuil">Montreuil</a></span>
+                    <span>📍 <a href="/zones/aubervilliers">Aubervilliers</a></span>
                 </div>
 
                 <a href="/pages/intervention" class="zone-link">Voir toutes les communes ➝</a>
@@ -823,14 +822,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">94</span>
-                    <span class="time">⏱ 20–30 min</span>
+                    <span class="time">⏱ 30 min – 1 h</span>
                 </div>
-                <h3>Val-de-Marne</h3>
+                <h3><a href="/zones/val-de-marne-94">Val-de-Marne</a></h3>
                 <p class="count">47 communes</p>
 
                 <div class="cities">
-                    <span>📍 Créteil</span>
-                    <span>📍 Vincennes</span>
+                    <span>📍 <a href="/zones/creteil">Créteil</a></span>
+                    <span>📍 <a href="/zones/vincennes">Vincennes</a></span>
                     <span>📍 Saint-Mandé</span>
                 </div>
 
@@ -840,7 +839,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">77</span>
-                    <span class="time">⏱ 30–45 min</span>
+                    <span class="time">⏱ 30 min – 1 h</span>
                 </div>
 
                 <h3>Seine-et-Marne</h3>
@@ -859,7 +858,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">78</span>
-                    <span class="time">⏱ 25–40 min</span>
+                    <span class="time">⏱ 30 min – 1 h</span>
                 </div>
 
                 <h3>Yvelines</h3>
@@ -878,7 +877,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">95</span>
-                    <span class="time">⏱ 25–40 min</span>
+                    <span class="time">⏱ 30 min – 1 h</span>
                 </div>
 
                 <h3>Val-d'Oise</h3>
@@ -897,7 +896,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">60</span>
-                    <span class="time">⏱ 35–50 min</span>
+                    <span class="time">⏱ 30 min – 1 h</span>
                 </div>
 
                 <h3>Oise</h3>

@@ -1,11 +1,12 @@
 ---
 import LegalPage from "../../components/LegalPage.astro";
 import { company, adresseComplete } from "../../data/company";
+import { siegeComplete } from "../../data/about";
 ---
 
 <LegalPage
-  title="Mentions légales | Atelier Bati Père & Fils, serrurier Paris et Île-de-France"
-  description="Mentions légales du site serrurerieatelierbati.fr : éditeur (SAS Atelier Bati Père & Fils, SIRET 101 316 909 00015), hébergeur, propriété intellectuelle et responsabilité."
+  title="Mentions légales | Atelier Bati Père & Fils"
+  description="Mentions légales du site serrurerieatelierbati.fr : éditeur (Atelier Bati Père & Fils, SIRET 101 316 909 00015), hébergeur, propriété intellectuelle."
   path="/pages/mention"
   heading="Mentions légales"
   intro={`Informations légales relatives au site ${company.domaine}, édité par ${company.nom}, serrurier et vitrier intervenant à Paris et en Île-de-France.`}
@@ -36,8 +37,13 @@ import { company, adresseComplete } from "../../data/company";
       </p>
     )}
     <p>
-      <strong>Siège social :</strong> {adresseComplete}, France
+      <strong>Siège social :</strong> {siegeComplete}, France
     </p>
+    {siegeComplete !== adresseComplete && (
+      <p>
+        <strong>Local commercial et bureau :</strong> {adresseComplete}, France
+      </p>
+    )}
     <p>
       <strong>Immatriculation :</strong>{" "}
       {company.rcsGreffe ? `RCS ${company.rcsGreffe}` : "SIREN"} {company.siren}{" "}
