@@ -1,4 +1,0 @@
-1. Dézipper overlay.zip à la racine du repo (branche migration/astro) en écrasant.
-2. git rm -r public/articles public/favicon/favicon.ico public/favicon/text.txt
-3. package.json : ajouter dans "scripts" : "article:new": "node scripts/new-article.mjs"
-4. npm run build  (116 pages attendues)
