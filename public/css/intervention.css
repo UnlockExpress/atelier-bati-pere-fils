@@ -52,7 +52,7 @@ html {
 
 body {
   background: var(--bg);
-  font-family: var(--roboto);
+  font-family: var(--font-body);
   color: var(--text);
   line-height: 1.7;
   overflow-x: hidden;
@@ -172,88 +172,6 @@ img {
   background: rgba(16, 185, 129, .08);
   transform: translateY(-2px);
 }
-
-/* Image carte */
-/* --- SECTION GALERIE --- */
-.gallery-section {
-  max-width: 900px; /* Empêche la galerie de prendre toute la page */
-  margin: 0 auto;
-  padding: 40px 20px;
-}
-
-.gallery-section h2 {
-  text-align: center;
-  margin-bottom: 20px;
-  font-size: 1.8rem;
-  font-weight: 600;
-}
-
-/* --- LAYOUT PRINCIPAL --- */
-.gallery {
-  display: grid;
-  grid-template-columns: 1fr 0.8fr; 
-  gap: 24px; 
-  align-items: start;
-}
-
-/* --- IMAGE PRINCIPALE (GAUCHE) --- */
-.front-image img {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  display: block;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
-}
-
-/* --- COLONNE DROITE --- */
-.side-images {
-  display: flex;
-  flex-direction: column;
-  gap: 2px; 
-}
-
-/* --- IMAGES SECONDAIRES (DROITE) --- */
-.side-images img {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  background: #f7f7f7;
-  padding: 10px; /* Ajoute un vrai espace autour */
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-}
-.gallery img {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.gallery img:hover {
-  transform: scale(1.03);
-  box-shadow: 0 10px 22px rgba(0,0,0,0.18);
-}
-
-
-/* --- RESPONSIVE TABLETTES --- */
-@media (max-width: 900px) {
-  .gallery {
-    grid-template-columns: 1fr; /* Une seule colonne */
-  }
-
-  .side-images {
-    flex-direction: row;
-    gap: 16px;
-  }
-
-  .side-images img {
-    flex: 1;
-  }
-}
-
-/* --- RESPONSIVE MOBILES --- */
-@media (max-width: 600px) {
-  .side-images {
-    flex-direction: column;
-  }
-}
-
 
 /* ============================================================
    2. NOUS TROUVER — map Google

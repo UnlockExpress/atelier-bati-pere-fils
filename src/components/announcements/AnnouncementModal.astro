@@ -106,7 +106,7 @@ import AnnouncementBanner from "./AnnouncementBanner.astro";
 
     function displayAnnouncement(): void {
       try {
-        if (sessionStorage.getItem(SESSION_KEY)) return;
+        if (!modal || sessionStorage.getItem(SESSION_KEY)) return;
 
         const selected = selectAnnouncement();
 

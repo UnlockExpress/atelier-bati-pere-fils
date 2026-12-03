@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { company } from "../../data/company";
+import { galleryItems, galleryCategories } from "../../data/gallery";
+
+const telHref = `tel:${company.telephoneLien}`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ImageGallery",
+  name: `Galerie ${company.nom}`,
+  url: `${company.url}/pages/galerie`,
+  inLanguage: "fr-FR",
+  image: galleryItems.map((i) => ({
+    "@type": "ImageObject",
+    contentUrl: new URL(i.src, company.url).href,
+    name: i.title,
+    description: i.alt,
+  })),
+};
+const cats = Object.entries(galleryCategories);
+---
+
+<BaseLayout
+  title="Galerie photos serrurerie et blindage | Atelier Bati"
+  description="Galerie d'images d'Atelier Bati Père & Fils : ouverture de porte, serrures, portes blindées, rideaux métalliques et zones d'intervention à Paris et en Île-de-France."
+  path="/pages/galerie"
+  current="galerie"
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/css/galerie.css" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
+    <script is:inline src="/js/galerie.js" defer></script>
+  </Fragment>
+
+  <main class="galerie-page">
+    <nav class="galerie-fil" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Galerie</span>
+    </nav>
+
+    <header class="galerie-head">
+      <h1>Galerie : nos prestations en images</h1>
+      <p>
+        Ouverture de porte, serrures haute sécurité, blindage, rideaux métalliques : parcourez nos réalisations et
+        cliquez sur une image pour l'agrandir. Chaque photo renvoie vers la prestation correspondante, avec ses tarifs.
+      </p>
+    </header>
+
+    <div class="galerie-filtres" role="group" aria-label="Filtrer la galerie par thème" hidden data-filtres>
+      <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Tout ({galleryItems.length})</button>
+      {cats.map(([key, label]) => (
+        <button type="button" class="chip" data-filter={key} aria-pressed="false">
+          {label} ({galleryItems.filter((i) => i.category === key).length})
+        </button>
+      ))}
+    </div>
+
+    <ul class="galerie-grid" data-grid>
+      {galleryItems.map((item, n) => (
+        <li class="galerie-item" data-cat={item.category}>
+          <figure>
+            <a class="galerie-zoom" href={item.src} data-lightbox data-title={item.title} data-link={item.href} data-link-label={item.linkLabel} aria-label={`Agrandir : ${item.title}`}>
+              <img
+                src={item.src}
+                width={item.width}
+                height={item.height}
+                alt={item.alt}
+                loading={n < 4 ? "eager" : "lazy"}
+                decoding="async"
+              />
+            </a>
+            <figcaption>
+              <strong>{item.title}</strong>
+              <a href={item.href}>{item.linkLabel} →</a>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <p class="galerie-vide" data-empty hidden>Aucune image dans cette catégorie.</p>
+
+    <section class="galerie-cta" aria-labelledby="galerie-cta-title">
+      <h2 id="galerie-cta-title">Un projet ou une urgence ?</h2>
+      <p>Prix annoncé avant toute intervention. Arrivée généralement en 30 min à 1 h, 24h/24 et 7j/7 en Île-de-France.</p>
+      <p class="galerie-cta-btns">
+        <a class="btn-call" href={telHref}>Appeler {company.telephone}</a>
+        <a class="btn-devis" href="/pages/devis">Demander un devis gratuit</a>
+      </p>
+    </section>
+  </main>
+
+  <dialog class="lightbox" data-lightbox-dialog aria-label="Image agrandie">
+    <button type="button" class="lb-close" data-lb-close aria-label="Fermer">×</button>
+    <button type="button" class="lb-nav lb-prev" data-lb-prev aria-label="Image précédente">‹</button>
+    <figure>
+      <img alt="" data-lb-img />
+      <figcaption><strong data-lb-title></strong> <a data-lb-link href="/"></a></figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-next" data-lb-next aria-label="Image suivante">›</button>
+  </dialog>
+</BaseLayout>

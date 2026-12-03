@@ -33,7 +33,7 @@ export const GET: APIRoute = () => {
     if (EXCLUDED.has(path)) continue;
     const priority = ["services", "tarifs", "intervention", "devis"].includes(name)
       ? 0.9
-      : name === "blog"
+      : name === "blog" || name === "galerie"
         ? 0.8
         : ["mention", "cgv", "confidentialite"].includes(name)
           ? 0.3

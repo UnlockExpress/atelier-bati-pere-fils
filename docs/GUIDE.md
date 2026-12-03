@@ -78,3 +78,21 @@ Les formulaires (accueil, devis) envoient vers Web3Forms avec `subject`, `from_n
 ## Titres h1
 
 Une seule balise `<h1>` par page. Dans le contenu des articles, tout `<h1>` est transformé en `<h2>` automatiquement.
+
+
+## Polices (variables CSS)
+Les polices sont hébergées dans `public/font/` et déclarées dans `public/font/stylesheet.css` :
+
+| Variable | Police | Usage |
+|---|---|---|
+| `--font-display` | Sniglet | titres h1 / h2 |
+| `--font-heading` | Arima | h3 à h6, menu, boutons, étiquettes |
+| `--font-body` | PT Sans Caption | texte courant |
+
+Pour changer une police : remplacer les fichiers woff2, adapter le `@font-face` dans `stylesheet.css` et la valeur de la variable. Les règles globales (tailles, focus visible, lien d'évitement) sont dans `public/css/typography.css`.
+
+## Articles : mise en forme automatique
+Un article reste un simple fichier HTML dans `src/content/articles/` (+ une entrée dans `src/data/articles.ts`). À la construction, `src/lib/article-enhance.ts` ajoute seul : un seul h1, des h2/h3 propres avec ancres, un sommaire, des tableaux accessibles, des images en chargement différé, des liens internes vers les prestations et villes (règles dans `src/data/article-links.ts`). Le style est dans `public/css/article-body.css`. Écrire le contenu avec des `<h2>` pour les sections et des `<h3>` pour les sous-parties.
+
+## Galerie
+`src/data/gallery.ts` liste les images de `/pages/galerie` (et l'aperçu de l'accueil et de `/pages/intervention`). Pour ajouter une image : copier le fichier dans `public/img/`, puis ajouter un bloc (src, largeur/hauteur réelles, texte alternatif, légende, catégorie, page liée). Éviter les accents dans les noms de fichiers.

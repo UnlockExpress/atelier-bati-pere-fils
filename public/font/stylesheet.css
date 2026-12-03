@@ -1,30 +1,79 @@
+/*
+ * Polices du site (hébergées ici, aucun appel externe).
+ *   --font-display : titres h1 / h2, grands chiffres      → Sniglet
+ *   --font-heading : h3-h4, menu, boutons, libellés       → Arima
+ *   --font-body    : texte courant                        → PT Sans Caption
+ */
 :root {
-    --oldRegular : 'Parnelle'; 
-    --header-font : 'Parnelle';
-    --roboto : 'Inter';
+  --font-display: 'Sniglet', 'Arima', system-ui, sans-serif;
+  --font-heading: 'Arima', 'PT Sans Caption', system-ui, sans-serif;
+  --font-body: 'PT Sans Caption', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
-
 
 html, body {
-    overflow-x: hidden;
+  overflow-x: hidden;
 }
 
-
 @font-face {
-    font-family: 'Inter';
-    src: url('Inter-Regular.woff2') format('woff2'),
-        url('Inter-Regular.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
+  font-family: 'Sniglet';
+  src: url('sniglet-v18-latin_latin-ext-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
+@font-face {
+  font-family: 'Sniglet';
+  src: url('sniglet-v18-latin_latin-ext-800.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
-    font-family: 'Parnelle';
-    src: url('Parnelle-Regular.woff2') format('woff2'),
-        url('Parnelle-Regular.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
+  font-family: 'PT Sans Caption';
+  src: url('pt-sans-caption-v20-latin_latin-ext-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PT Sans Caption';
+  src: url('pt-sans-caption-v20-latin_latin-ext-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arima';
+  src: url('arima-v7-latin_latin-ext-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arima';
+  src: url('arima-v7-latin_latin-ext-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arima';
+  src: url('arima-v7-latin_latin-ext-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arima';
+  src: url('arima-v7-latin_latin-ext-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }

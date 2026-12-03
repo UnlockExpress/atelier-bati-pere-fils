@@ -258,9 +258,9 @@ export const articles: Article[] = [
   },
   {
     slug: "porte-claquee-intervention30minutes",
-    title: "Porte claquée à Paris : comment obtenir une intervention en moins de 30 minutes ?",
+    title: "Porte claquée à Paris : comment obtenir une intervention rapide ?",
     seoTitle: "Porte claquée à Paris : intervention rapide, sans casse",
-    cardTitle: "Porte claquée : intervention en 30 minutes",
+    cardTitle: "Porte claquée : intervention rapide",
     breadcrumb: "Porte claquée : intervention rapide",
     description: "Porte claquée à Paris ou en Île-de-France : bons réflexes, techniques d'ouverture sans casse et comment obtenir une intervention rapide d'un serrurier.",
     excerpt: "Porte claquée ? Nous intervenons rapidement partout à Paris et en Île-de-France. Ouverture sans casse.",

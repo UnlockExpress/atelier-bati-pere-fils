@@ -7,6 +7,7 @@ import { fromShort, fromPrice, euro } from "../data/pricing";
 import { web3formsKeyAccueil } from "../lib/web3forms";
 import GoogleMap from "../components/maps/GoogleMap.astro";
 import { map } from "../data/maps";
+import { galleryPreview } from "../data/gallery";
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -18,6 +19,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
   <Fragment slot="head">
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/galerie.css">
     <script is:inline src="/js/faqAccordion.js" defer></script>
   </Fragment>
 
@@ -28,14 +30,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="hero-text fade-in">
                 <div class="badge">
                     <i class="fas fa-bolt"></i>
-                    Service 24h/24 - 7j/7 - Intervention <strong>&lt; 30min</strong>
+                    Service 24h/24 - 7j/7 - Arrivée en <strong>30 min à 1 h</strong>
                 </div>
                 <h1>Atelier Bati Père <span class="highlight">& Fils</span><br>Paris Intramuros</h1>
                 <p class="highlight-p">Assuré RC Pro et décennale • Matériel A2P • Ouverture sans casse • Changement
                     serrure • Porte blindée
                 </p>
                 <p class="highlight-p">Service d'urgence professionnel pour tous vos problèmes de serrurerie et
-                    vitrerie. <strong>Intervention rapide garantie.</strong></p>
+                    vitrerie. <strong>Prix annoncé avant toute intervention.</strong></p>
 
                 <div class="features-grid">
                     <div class="feature">
@@ -74,7 +76,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="hero-card devis-card">
                     <div class="devis-card-header">
                         <strong>Devis gratuit</strong>
-                        <p>Décrivez votre problème, réponse en 15 min</p>
+                        <p>Décrivez votre problème, réponse rapide, sans engagement</p>
                     </div>
                     <a href="/pages/devis" class="hero-btn hero-btn-devis">
                         Demander un devis
@@ -163,7 +165,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <p>Porte claquée, fermée à clé , porte blindée .
                     </p>
                     <ul class="service-features">
-                        <li><i class="fas fa-check"></i> 30min max</li>
+                        <li><i class="fas fa-check"></i> Arrivée 30 min – 1 h</li>
                         <li><i class="fas fa-shield-alt"></i> Sans trace</li>
                         <li><i class="fas fa-clock"></i> 24h/24 7j/7</li>
                     </ul>
@@ -931,6 +933,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     </section>
 
+    <!-- GALERIE (aperçu) -->
+    <section class="gallery-section" aria-labelledby="galerie-home">
+        <h2 id="galerie-home">Nos prestations en images</h2>
+        <p class="gallery-intro">Ouverture de porte, blindage, rideaux métalliques : découvrez notre galerie.</p>
+        <ul class="gallery-mosaic">
+            {galleryPreview.map((g) => (
+                <li>
+                    <a href="/pages/galerie" aria-label={`Voir la galerie : ${g.title}`}>
+                        <img src={g.src} width={g.width} height={g.height} alt={g.alt} loading="lazy" decoding="async" />
+                        <span>{g.title}</span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+        <a class="gallery-more" href="/pages/galerie">Voir toute la galerie →</a>
+    </section>
+
     <!--Nous trouver-->
     <section class="contact-section">
 
@@ -999,7 +1018,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
                     <div class="guarantees">
                         <div class="guarantee">
-                            <i class="fas fa-stopwatch"></i> 30min max
+                            <i class="fas fa-stopwatch"></i> Arrivée 30 min – 1 h
                         </div>
                         <div class="guarantee">
                             <i class="fas fa-file-invoice-dollar"></i> Devis gratuit

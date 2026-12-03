@@ -1,5 +1,5 @@
 /* Pages service et zone (modèle commun) */
-.landing { font-family: var(--roboto, system-ui, -apple-system, "Segoe UI", sans-serif); background: #f6f7f9; color: #1c2230; padding: 130px 0 60px; }
+.landing { font-family: var(--font-body); background: #f6f7f9; color: #1c2230; padding: 130px 0 60px; }
 .landing-container { width: min(980px, 100% - 32px); margin: 0 auto; }
 .landing-crumbs { font-size: 13px; color: #6b7280; margin-bottom: 18px; }
 .landing-crumbs a { color: #2453a3; text-decoration: none; }

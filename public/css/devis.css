@@ -60,7 +60,7 @@ body {
   color: var(--navy);
   min-height: 100vh;
   overflow-x: hidden;
-  font-family: var(--roboto);
+  font-family: var(--font-body);
 }
 
 ul {
@@ -202,7 +202,7 @@ a {
   transition: transform var(--transition), box-shadow var(--transition);
   border: 1px solid var(--gray-100);
   text-decoration: none;
-  color: var(--roboto);
+  color: inherit;
 }
 
 .contact-card:hover {

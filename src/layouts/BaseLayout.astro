@@ -13,7 +13,7 @@ interface Props {
   description: string;
   /** Chemin de la page (ex. "/pages/mention"), pour la balise canonical */
   path: string;
-  current?: "services" | "tarifs" | "intervention" | "devis" | "faq" | "blog";
+  current?: "services" | "tarifs" | "intervention" | "galerie" | "devis" | "faq" | "blog";
   home?: boolean;
   ogImage?: string;
   noindex?: boolean;
@@ -56,7 +56,10 @@ const canonical = new URL(path, company.url).href;
     <meta property="og:image" content={ogImage} />
 
     <Favicons />
+    <link rel="preload" href="/font/pt-sans-caption-v20-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/font/sniglet-v18-latin_latin-ext-800.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/font/stylesheet.css" />
+    <link rel="stylesheet" href="/css/typography.css" />
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
       rel="stylesheet"
@@ -72,7 +75,9 @@ const canonical = new URL(path, company.url).href;
   </head>
 
   <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
     <SiteHeader current={current} home={home} />
+    <span id="contenu" tabindex="-1"></span>
     <slot />
     <SiteFooter />
     <CookieBanner />

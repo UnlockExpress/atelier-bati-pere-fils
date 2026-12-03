@@ -52,7 +52,7 @@ html {
 
 body {
   background: var(--bg);
-  font-family: var(--roboto);
+  font-family: var(--font-body);
   color: var(--text);
   line-height: 1.7;
   overflow-x: hidden;

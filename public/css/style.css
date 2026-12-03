@@ -45,7 +45,7 @@ html {
 }
 
 body {
-  font-family: var(--roboto);
+  font-family: var(--font-body);
   background: var(--white);
   color: var(--dark);
   line-height: 1.65;
@@ -171,9 +171,9 @@ ul {
 }
 
 .hero-text h1 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 900;
-  line-height: 1.08;
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  font-weight: 800;
+  line-height: 1.12;
   margin-bottom: 1.2rem;
   background: linear-gradient(135deg, var(--gold-light) 30%, var(--white) 100%);
   -webkit-background-clip: text;

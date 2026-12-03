@@ -4,7 +4,7 @@ import { company } from "../data/company";
 
 interface Props {
   /** Page courante, pour surligner le lien du menu */
-  current?: "services" | "entreprise" | "tarifs" | "intervention" | "devis" | "faq" | "blog";
+  current?: "services" | "entreprise" | "tarifs" | "intervention" | "galerie" | "devis" | "faq" | "blog";
   /** true sur l'accueil : les ancres #why-us / #avis restent locales */
   home?: boolean;
 }
@@ -53,6 +53,11 @@ const googleMapsAvis = reviewStats.mapsUrl;
       <li>
         <a href="/pages/intervention" class={cls("intervention")}>
           <i class="fa-solid fa-screwdriver-wrench"></i> Interventions
+        </a>
+      </li>
+      <li>
+        <a href="/pages/galerie" class={cls("galerie")}>
+          <i class="fa-regular fa-images"></i> Galerie
         </a>
       </li>
       <li>

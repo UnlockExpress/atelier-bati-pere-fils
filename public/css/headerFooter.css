@@ -43,7 +43,7 @@
   padding: .85rem 1.5rem;
   z-index: 1000;
   transition: var(--transition);
-  font-family: var(--header-font) !important;
+  font-family: var(--font-heading) !important;
 }
 
 .header.scrolled {
@@ -291,7 +291,7 @@
 .topbar {
   background: var(--navy);
   padding: .9rem 0;
-  font-family: var(--roboto);
+  font-family: var(--font-body);
 }
 
 .topbar-container {
@@ -362,7 +362,7 @@
 .footer {
   background: var(--black);
   color: rgba(255, 255, 255, .78);
-  font-family: var(--header-font) !important;
+  font-family: var(--font-heading) !important;
   padding: 4rem clamp(1rem, 4vw, 2.5rem) 2rem;
 }
 

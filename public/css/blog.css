@@ -58,7 +58,7 @@ ul {
 }
 
 body {
-  font-family: var(--roboto);
+  font-family: var(--font-body);
   background: var(--bg-page);
   color: var(--text-primary);
   line-height: 1.6;

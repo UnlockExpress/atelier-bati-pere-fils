@@ -3,6 +3,7 @@ import { fromShort } from "../../data/pricing";
 import GoogleMap from "../../components/maps/GoogleMap.astro";
 import { map } from "../../data/maps";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { galleryPreview } from "../../data/gallery";
 ---
 
 <BaseLayout
@@ -17,6 +18,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 >
     <Fragment slot="head">
         <link rel="stylesheet" href="/css/intervention.css" />
+        <link rel="stylesheet" href="/css/galerie.css" />
         <link
             rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
@@ -404,22 +406,20 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         </div>
     </section>
 
-    <section class="gallery-section" data-aos="fade-up">
-        <h2>Galerie d'images</h2>
-
-        <div class="gallery">
-            <div class="front-image">
-                <img loading="lazy" src="/façade.avif" alt="" />
-            </div>
-            <div class="side-images">
-                <img
-                    loading="lazy"
-                    src="/img/carte-ile-de-france-oise.webp"
-                    alt=""
-                />
-                <img loading="lazy" src="/brand-logo.avif" alt="" />
-            </div>
-        </div>
+    <section class="gallery-section" aria-labelledby="galerie-titre">
+        <h2 id="galerie-titre">Galerie : nos prestations en images</h2>
+        <p class="gallery-intro">Serrurerie, blindage, rideaux métalliques : un aperçu de notre travail.</p>
+        <ul class="gallery-mosaic">
+            {galleryPreview.map((g) => (
+                <li>
+                    <a href="/pages/galerie" aria-label={`Voir la galerie : ${g.title}`}>
+                        <img src={g.src} width={g.width} height={g.height} alt={g.alt} loading="lazy" decoding="async" />
+                        <span>{g.title}</span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+        <a class="gallery-more" href="/pages/galerie">Voir toute la galerie →</a>
     </section>
 
     <!--footer-->

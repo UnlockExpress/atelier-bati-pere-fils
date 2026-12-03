@@ -44,7 +44,7 @@ html { scroll-behavior: smooth; font-size: 16px; }
 ul { list-style: none; }
 
 body {
-  font-family: var(--roboto);
+  font-family: var(--font-body);
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
