@@ -6,6 +6,7 @@ const faqLd = faqJsonLd(faqSource);
 import { servicesFor } from "../../data/services";
 import { fromShort } from "../../data/pricing";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { web3formsKeyDevis } from "../../lib/web3forms";
 ---
 
 <BaseLayout
@@ -136,7 +137,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <input
           type="hidden"
           name="access_key"
-          value="e54bb663-6967-4263-84ec-2c7c8ce3a829"
+          value={web3formsKeyDevis}
         />
         <input type="hidden" name="subject" value="Nouvelle demande de devis – Atelier Bati Père & Fils" />
         <input type="hidden" name="from_name" value="Site Atelier Bati Père & Fils" />
@@ -215,7 +216,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         </div>
 
         <!-- STEP 2 – INTERVENTION -->
-        <div class="step-panel active" id="step2">
+        <div class="step-panel" id="step2">
           <div class="form-row single">
             <div class="field">
               <label for="typeIntervention">

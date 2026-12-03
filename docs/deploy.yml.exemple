@@ -23,7 +23,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ secrets.PUBLIC_WEB3FORMS_ACCESS_KEY }}
+          PUBLIC_WEB3FORMS_KEY_ACCUEIL: ${{ secrets.PUBLIC_WEB3FORMS_KEY_ACCUEIL }}
+          PUBLIC_WEB3FORMS_KEY_DEVIS: ${{ secrets.PUBLIC_WEB3FORMS_KEY_DEVIS }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -54,10 +54,22 @@ document.querySelectorAll('.step-btn').forEach(function (btn) {
 
 function prepareSubmit(e) {
   e.preventDefault()
-  // Entrée dans un champ de l'étape 1 déclenchait l'envoi sans validation : on revalide tout
+  // Étape 1 : « Entrée » ou « Suivant » vérifie d'abord les champs, puis ouvre l'étape 2 (aucun envoi)
+  if (currentStep === 1) {
+    if (validateStep(1)) goStep(2)
+    return
+  }
   if (!validateStep(1)) { goStep(1); return }
   if (!validateField('f_desc', 'description_travaux', function (v) { return v.trim().length >= 10 })) {
     goStep(2); return
   }
   devisForm.submit()
 }
+
+// « Entrée » dans un champ de l'étape 1 = bouton « Suivant » (vérification, puis étape 2)
+document.getElementById('step1').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'BUTTON') {
+    e.preventDefault()
+    goStep(2)
+  }
+})

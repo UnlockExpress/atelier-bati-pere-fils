@@ -4,6 +4,7 @@ import ReviewCard from "../components/ReviewCard.astro";
 import { reviews, reviewStats, homeLimit } from "../data/reviews";
 const reviewStatsDate = reviewStats.updated.split("-").reverse().join("/");
 import { fromShort, fromPrice, euro } from "../data/pricing";
+import { web3formsKeyAccueil } from "../lib/web3forms";
 import GoogleMap from "../components/maps/GoogleMap.astro";
 import { map } from "../data/maps";
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -90,7 +91,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
 
-    <!--unlock stats-->
+    <!-- chiffres clés -->
     <section class="unlock-stats" data-aos="zoom-in">
         <div class="container">
             <div class="top-icons">
@@ -1013,7 +1014,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <h3 data-aos="fade-up">Me laisser un message ?</h3>
                     <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
                         <p class="intro">Décrivez votre situation, nous vous répondons rapidement.</p>
-                        <input type="hidden" name="access_key" value="fc606df4-1172-423e-ae85-c38944f27a0e">
+                        <input type="hidden" name="access_key" value={web3formsKeyAccueil}>
                         <input type="hidden" name="subject" value="Nouveau message depuis le site – Atelier Bati Père & Fils">
                         <input type="hidden" name="from_name" value="Site Atelier Bati Père & Fils">
                         <input type="hidden" name="redirect" value={`${company.url}/pages/merci`}>

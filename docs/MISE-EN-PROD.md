@@ -20,9 +20,9 @@ Vérifier aussi : `dateCreation` (16/02/2026 = début d'activité, immatriculati
 
 - Assureur : le mémoire technique cite ERGO France (attestation du 17/04/2026 au 31/12/2026), un ancien document cite AXA. `about.ts` affiche ERGO France ; vider `assureur` si doute. L'attestation expire le 31/12/2026 : à renouveler.
 - Annonces de démonstration (`demo-image`, `demo-html`) : à supprimer dans `src/data/announcements.ts`.
-- Clé Web3Forms : variable `PUBLIC_WEB3FORMS_ACCESS_KEY` dans `.env` (modèle : `.env.example`), puis tester un envoi réel et la redirection vers `/pages/merci`.
+- Clés Web3Forms : deux variables dans `.env` (modèle : `.env.example`) — `PUBLIC_WEB3FORMS_KEY_ACCUEIL` (formulaire de l'accueil) et `PUBLIC_WEB3FORMS_KEY_DEVIS` (page Devis). Sur GitHub : Settings → Secrets and variables → Actions → mêmes noms. Puis tester un envoi réel et la redirection vers `/pages/merci`.
 - Image de partage : remplacer `brand-logo.avif` (non lue par Facebook, WhatsApp) par un JPG/PNG 1200×630 et la passer en `ogImage` par défaut dans `BaseLayout.astro`.
-- Compte Snapchat `unlock-express` en pied de page et en-tête : vérifier qu'il appartient à l'entreprise, sinon le retirer.
+- Les liens Snapchat de l'ancien nom (Unlock Express) ont été retirés de l'en-tête et du pied de page.
 
 ## 3. Déploiement GitHub Pages (Astro)
 

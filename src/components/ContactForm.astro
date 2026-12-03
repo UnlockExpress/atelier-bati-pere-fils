@@ -9,14 +9,14 @@ interface Props {
 }
 
 const {
-  accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY,
+  accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY_ACCUEIL,
   redirect,
   title = "Demandez votre devis gratuit",
   description = "Décrivez votre besoin. Notre équipe vous recontactera dans les meilleurs délais.",
 } = Astro.props;
 
 if (!accessKey) {
-  throw new Error("ContactForm : clé Web3Forms manquante (prop accessKey ou variable PUBLIC_WEB3FORMS_ACCESS_KEY).");
+  throw new Error("ContactForm : clé Web3Forms manquante (prop accessKey ou variable PUBLIC_WEB3FORMS_KEY_ACCUEIL).");
 }
 ---
 
