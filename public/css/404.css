@@ -10,7 +10,7 @@
 .nf-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 28px; }
 .nf-cta a { padding: 14px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
 .nf-cta a:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, .15); }
-.nf-call { background: #e63946; color: #fff; }
+.nf-call { background: #D32F3F; color: #fff; }
 .nf-home { background: #fff; color: #1a3a6b; border: 2px solid #1a3a6b; }
 .nf-search { display: flex; max-width: 520px; margin: 0 auto 36px; background: #fff; border: 1px solid #d5dcea; border-radius: 999px; padding: 4px; box-shadow: 0 6px 20px rgba(15, 23, 42, .06); }
 .nf-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 10px 18px; font: inherit; }

@@ -101,7 +101,7 @@ const jsonLdScripts = jsonLd.map((data) => JSON.stringify(data).replace(/</g, "\
     {jsonLdScripts.map((json) => <script type="application/ld+json" is:inline set:html={json} />)}
   </Fragment>
 
-  <div class="container">
+  <div class="container" id="main" role="main">
     <nav class="fil-nav" aria-label="Fil d'Ariane">
       <ul>
         <li class="fil-arianne">

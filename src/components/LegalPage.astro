@@ -30,6 +30,7 @@ const { title, description, path, heading, intro, sommaire = [] } = Astro.props;
     <link rel="stylesheet" href="/css/special.css" />
   </Fragment>
 
+  <main id="main" class="mentions-legales">
   <section class="hero">
     <div class="hero-badge">Disponible 24h/24 – 7j/7</div>
     <h1>
@@ -55,7 +56,7 @@ const { title, description, path, heading, intro, sommaire = [] } = Astro.props;
     </div>
   </section>
 
-  <main class="mentions-legales">
+
     <div class="ml-header" data-aos="zoom-in">
       <h2>{heading}</h2>
       <p class="ml-intro">{intro}</p>

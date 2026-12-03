@@ -9,8 +9,8 @@
 .landing-lead { margin: 0 0 20px; font-size: 17px; line-height: 1.65; color: #374151; }
 .landing-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
 .landing-cta a { display: inline-block; padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; }
-.landing-cta .btn-call { background: #e63946; color: #fff; }
-.landing-cta .btn-wa { background: #16a34a; color: #fff; }
+.landing-cta .btn-call { background: #D32F3F; color: #fff; }
+.landing-cta .btn-wa { background: #15803D; color: #fff; }
 .landing-cta .btn-devis { background: #fff; color: #1a3a6b; border: 2px solid #1a3a6b; }
 .landing-section { margin: 34px 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px 22px; }
 .landing-section h2 { margin: 0 0 14px; font-size: 22px; color: #0d0f14; }
@@ -50,3 +50,46 @@
 .landing-facts dt { color: #56627a; font-size: 14px; }
 .landing-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 @media (max-width: 560px) { .landing-facts div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* ============ Refonte visuelle (priorité sur les règles ci-dessus) ============ */
+.landing { background: linear-gradient(180deg, #eef2f9 0, #f6f7f9 380px); }
+.landing h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.12; letter-spacing: -.01em; }
+.landing-kicker { display: inline-block; padding: 5px 12px; background: #fff7d6; border-radius: 999px; color: #7a5b00; letter-spacing: .05em; }
+.landing-cta a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; font-family: var(--font-heading); transition: transform .2s, box-shadow .2s, background .2s; }
+.landing-cta a:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, .18); }
+.landing-cta a:focus-visible { outline: 3px solid #F5C518; outline-offset: 2px; }
+.landing-section { box-shadow: 0 4px 22px rgba(15, 23, 42, .05); border-radius: 18px; padding: clamp(20px, 3vw, 32px); }
+.landing-section h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); padding-bottom: 12px; margin-bottom: 18px; border-bottom: 3px solid #F5C518; display: inline-block; }
+.landing-list { list-style: none; padding: 0; display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.landing-list li { position: relative; padding: 4px 0 4px 30px; line-height: 1.55; }
+.landing-list li::before { content: "✓"; position: absolute; left: 0; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #e8f7ee; color: #15803d; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.landing-table { display: block; overflow-x: auto; }
+.landing-table th { background: #1A3A6B; color: #fff; }
+.landing-table tr:nth-child(even) td { background: #f8fafc; }
+
+/* FAQ : accordéon en cartes */
+.landing-section[aria-labelledby="faq-title"] { background: transparent; border: 0; box-shadow: none; padding: 0; }
+.landing-section[aria-labelledby="faq-title"] h2 { display: block; border: 0; text-align: center; padding: 0; margin-bottom: 22px; }
+.landing-faq {
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 0; margin: 0 0 12px; overflow: hidden;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, .05); transition: box-shadow .25s, border-color .25s;
+}
+.landing-faq:hover { box-shadow: 0 8px 24px rgba(15, 23, 42, .1); }
+.landing-faq[open] { border-color: #F5C518; box-shadow: 0 8px 28px rgba(245, 197, 24, .18); }
+.landing-faq summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px;
+  padding: 16px 22px; cursor: pointer; font-family: var(--font-heading); font-weight: 700; font-size: 1.02rem; line-height: 1.4; color: #0f172a;
+}
+.landing-faq summary::-webkit-details-marker { display: none; }
+.landing-faq summary::after {
+  content: ""; flex: none; width: 34px; height: 34px; border-radius: 50%; background: #eef2f9 no-repeat center / 14px
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A3A6B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  transition: transform .25s, background-color .25s;
+}
+.landing-faq[open] summary::after { transform: rotate(180deg); background-color: #fff3c4; }
+.landing-faq summary:hover { color: #1A3A6B; }
+.landing-faq summary:focus-visible { outline: 3px solid #F5C518; outline-offset: -3px; border-radius: 16px; }
+.landing-faq p { margin: 0; padding: 0 22px 20px; line-height: 1.7; color: #475569; animation: faqIn .25s ease both; }
+@keyframes faqIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.landing-final { background: linear-gradient(135deg, #0f172a, #1A3A6B); border-top: 4px solid #F5C518; border-radius: 20px; }
+@media (prefers-reduced-motion: reduce) { .landing-faq p { animation: none; } .landing-cta a, .landing-faq, .landing-faq summary::after { transition: none; } }

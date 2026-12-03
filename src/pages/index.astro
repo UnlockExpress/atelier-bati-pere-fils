@@ -12,8 +12,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title={"Serrurier Paris Urgence 24/7 | atelier Bati père & fils Île-de-France"}
-  description={"Serrurier à Paris et en Île-de-France 24/7. Intervention rapide, ouverture de porte, dépannage urgent. Devis gratuit avec atelier Bati père & fils."}
+  title={"Serrurier Paris urgence 24h/24 | Atelier Bati Père & Fils"}
+  description={"Serrurier à Paris et en Île-de-France 24/7. Intervention rapide, ouverture de porte, dépannage urgent. Devis gratuit avec Atelier Bati Père & Fils."}
   path="/"
   home
 >
@@ -24,6 +24,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </Fragment>
 
     <!-- Hero Section -->
+    <main id="main">
     <section class="hero">
         <div class="hero-bg"></div>
         <div class="hero-content">
@@ -64,10 +65,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <!-- <i class="fas fa-phone-alt urgence-icon"></i>
                         <strong>Urgence Absolue</strong> -->
                     </div>
-                    <a href="tel:0759656065" class="hero-btn hero-btn-primary">
+                    <a href={`tel:${company.telephoneLien}`} class="hero-btn hero-btn-primary">
                         <i class="fas fa-phone"></i> Appeler — Urgence 24/7
                     </a>
-                    <a href="https://wa.me/33759656065" target="_blank" class="hero-btn hero-btn-outline">
+                    <a href={company.whatsapp} target="_blank" class="hero-btn hero-btn-outline">
                         <i class="fab fa-whatsapp"></i> WhatsApp
                     </a>
                 </div>
@@ -126,19 +127,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="bottom-stats">
                 <div class="stat-card">
                     <i class="fa-solid fa-clock"></i>
-                    <h3>24/7</h3>
+                    <p class="stat-big">24/7</p>
                     <p>Disponible</p>
                 </div>
 
                 <div class="stat-card">
                     <i class="fa-solid fa-star"></i>
-                    <h3>{reviewStats.rating.toFixed(1)}★</h3>
+                    <p class="stat-big">{reviewStats.rating.toFixed(1)}★</p>
                     <p>{reviewStats.count}+ avis Google</p>
                 </div>
 
                 <div class="stat-card">
                     <i class="fa-solid fa-shield"></i>
-                    <h3>RC Pro</h3>
+                    <p class="stat-big">RC Pro</p>
                     <p>+ garantie décennale</p>
                 </div>
             </div>
@@ -207,9 +208,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <h3><a href="/services/changement-serrure">INSTALLATION DE POIGNÉES</a></h3>
                     <p>Pose et réparation de poignées de portes, toutes finitions disponibles.. Devis gratuit.</p>
                     <ul class="service-features">
-                        <li><i class="fas fa-certificate"></i> Marque Fichet, Vachette</li>
-                        <li><i class="fas fa-shield-alt"></i> Certifiées A2P</li>
-                        <li><i class="fas fa-file-invoice"></i> Factures assurances</li>
+                        <li><i class="fas fa-door-open"></i> Béquilles et poignées</li>
+                        <li><i class="fas fa-tools"></i> Pose soignée</li>
+                        <li><i class="fas fa-file-invoice"></i> Devis gratuit</li>
                     </ul>
                 </div>
                 <div class="service-card fade-in" data-aos="zoom-in">
@@ -222,9 +223,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <p>Solutions de sécurité renforcée : serrures multipoints, cylindres haute sécurité.. Devis gratuit.
                     </p>
                     <ul class="service-features">
-                        <li><i class="fas fa-certificate"></i> Marque Fichet, Vachette</li>
-                        <li><i class="fas fa-shield-alt"></i> Certifiées A2P</li>
-                        <li><i class="fas fa-file-invoice"></i> Factures assurances</li>
+                        <li><i class="fas fa-lock"></i> Serrures multipoints</li>
+                        <li><i class="fas fa-shield-alt"></i> Produits certifiés A2P</li>
+                        <li><i class="fas fa-file-invoice"></i> Facture pour l'assurance</li>
                     </ul>
                 </div>
                 <div class="service-card fade-in" data-aos="zoom-in">
@@ -238,9 +239,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <p>Amélioration de la sécurité de vos portes actuelles sans remplacement complet.. Devis gratuit.
                     </p>
                     <ul class="service-features">
-                        <li><i class="fas fa-certificate"></i> Marque Fichet, Vachette</li>
-                        <li><i class="fas fa-shield-alt"></i> Certifiées A2P</li>
-                        <li><i class="fas fa-file-invoice"></i> Factures assurances</li>
+                        <li><i class="fas fa-shield-alt"></i> Plaque et cornières anti-pince</li>
+                        <li><i class="fas fa-door-closed"></i> Sans changer la porte</li>
+                        <li><i class="fas fa-file-invoice"></i> Devis gratuit</li>
                     </ul>
                 </div>
                 <div class="service-card fade-in" data-aos="zoom-in">
@@ -252,9 +253,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <h3><a href="/services/serrure-bloquee-cle-cassee">DÉPANNAGE D'URGENCE RAPIDE</a></h3>
                     <p>intervention d'urgence 7j/7 pour tous vos problèmes de serrurerie. Devis gratuit.</p>
                     <ul class="service-features">
-                        <li><i class="fas fa-certificate"></i> Marque Fichet, Vachette</li>
-                        <li><i class="fas fa-shield-alt"></i> Certifiées A2P</li>
-                        <li><i class="fas fa-file-invoice"></i> Factures assurances</li>
+                        <li><i class="fas fa-clock"></i> Arrivée 30 min – 1 h</li>
+                        <li><i class="fas fa-clock"></i> 24h/24 7j/7</li>
+                        <li><i class="fas fa-file-invoice"></i> Prix annoncé avant</li>
                     </ul>
                 </div>
                 <div class="service-card fade-in" data-aos="zoom-in">
@@ -267,9 +268,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <h3><a href="/services/rideaux-metalliques">POSE / INSTALLATION DE RIDEAU MÉTALLIQUE</a></h3>
                     <p>Installation et réparation de rideaux métalliques pour commerces et garages.. Devis gratuit.</p>
                     <ul class="service-features">
-                        <li><i class="fas fa-certificate"></i> Marque Fichet, Vachette</li>
-                        <li><i class="fas fa-shield-alt"></i> Certifiées A2P</li>
-                        <li><i class="fas fa-file-invoice"></i> Factures assurances</li>
+                        <li><i class="fas fa-store"></i> Commerces et garages</li>
+                        <li><i class="fas fa-tools"></i> Pose et dépannage</li>
+                        <li><i class="fas fa-file-invoice"></i> Devis gratuit</li>
+                    </ul>
+                </div>
+                <div class="service-card fade-in" data-aos="zoom-in">
+                    <div class="service-img">
+                        <img loading="lazy" src="/img/articles/7-techniques-effraction-plus-utilisees.webp" alt="Sécurisation d'une porte après une effraction" width="1600" height="900">
+                        <div class="service-img-overlay"></div>
+                        <span class="service-img-badge">{fromShort("fermeture-provisoire")}</span>
+                    </div>
+                    <h3><a href="/services/apres-effraction">Après effraction</a></h3>
+                    <p>Mise en sécurité immédiate de votre porte ou fenêtre, fermeture provisoire, puis remise en état durable.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-lock"></i> Sécurisation immédiate</li>
+                        <li><i class="fas fa-file-invoice"></i> Facture pour l'assurance</li>
+                        <li><i class="fas fa-clock"></i> 24h/24 7j/7</li>
                     </ul>
                 </div>
             </div>
@@ -927,7 +942,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </p>
 
             <div class="urgent-buttons">
-                <a href="tel:+33759656065" class="btn-orange"><i class="fa-solid fa-phone"></i> Appeler maintenant</a>
+                <a href={`tel:${company.telephoneLien}`} class="btn-orange"><i class="fa-solid fa-phone"></i> Appeler maintenant</a>
             </div>
         </div>
 
@@ -961,11 +976,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </p>
 
             <div class="contact-buttons">
-                <a href="tel:0759656065" class="btn-phone">
-                    <i class="fa-solid fa-phone"></i> 07 59 65 60 65
+                <a href={`tel:${company.telephoneLien}`} class="btn-phone">
+                    <i class="fa-solid fa-phone"></i> {company.telephone}
                 </a>
 
-                <a href="https://wa.me/33759656065" target="_blank" class="btn-whatsapp">
+                <a href={company.whatsapp} target="_blank" class="btn-whatsapp">
                     <i class="fa-brands fa-whatsapp"></i> WhatsApp
                 </a>
 
@@ -978,7 +993,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="contact-right">
             <h3><i class="fa-solid fa-location-dot"></i> Nous trouver</h3>
             <p class="address">
-                20 rue Gambetta, 93330 Neuilly sur Marne, France – Intervention dans toute l’Île-de-France
+                {company.adresse.rue}, {company.adresse.codePostal} {company.adresse.ville}, France – Intervention dans toute l’Île-de-France
             </p>
 
             <div class="map-container">
@@ -1012,7 +1027,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
                         <div class='info-div telephone'>
                             <h3><i class="fas fa-phone"></i> Téléphone</h3>
-                            <p class="phone-big">07 59 65 60 65</p>
+                            <p class="phone-big">{company.telephone}</p>
                         </div>
                     </div>
 
@@ -1080,4 +1095,5 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     
 
+    </main>
 </BaseLayout>

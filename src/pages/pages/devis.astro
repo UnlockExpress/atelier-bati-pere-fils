@@ -1,4 +1,5 @@
 ---
+import ZoneChips from "../../components/ZoneChips.astro";
 import { company } from "../../data/company";
 import faqSource from "./devis.astro?raw";
 import { faqJsonLd } from "../../lib/faq-schema";
@@ -11,7 +12,7 @@ import { web3formsKeyDevis } from "../../lib/web3forms";
 
 <BaseLayout
   title={
-    "Devis Serrurier Paris Gratuit | Atelier Bati Père & Fils Île-de-France"
+    "Devis serrurier gratuit Paris | Atelier Bati Père & Fils"
   }
   description={
     "Demandez votre devis serrurier gratuit à Paris. Réponse rapide, intervention en Île-de-France avec Atelier Bati Père & Fils."
@@ -28,6 +29,7 @@ import { web3formsKeyDevis } from "../../lib/web3forms";
   </Fragment>
 
   <!-- HERO -->
+<main id="main">
   <section class="hero">
     <div class="hero-badge">Disponible 24h/24 – 7j/7</div>
     <h1>
@@ -44,11 +46,11 @@ import { web3formsKeyDevis } from "../../lib/web3forms";
     <aside class="sidebar">
       <div class="sidebar-title">Informations de Contact</div>
 
-      <a href="tel:0759656065" class="contact-card featured">
+      <a href={`tel:${company.telephoneLien}`} class="contact-card featured">
         <div class="card-icon">📞</div>
         <div>
           <div class="card-label">Urgence 24h/24</div>
-          <div class="card-value">07 59 65 60 65</div>
+          <div class="card-value">{company.telephone}</div>
           <div class="card-sub">Intervention d'urgence</div>
         </div>
       </a>
@@ -58,7 +60,7 @@ import { web3formsKeyDevis } from "../../lib/web3forms";
         <div>
           <div class="card-label">Email</div>
           <div class="card-value" style="font-size:13px">
-            atelierbati10@gmail.com
+            {company.email}
           </div>
           <div class="card-sub">Réponse sous 30 min*</div>
         </div>
@@ -390,8 +392,6 @@ import { web3formsKeyDevis } from "../../lib/web3forms";
       </div>
     </div>
   </section>
-
-  <main>
     <section>
       <h2 class="section-title">
         <span class="section-icon">🔑</span>
@@ -401,7 +401,7 @@ import { web3formsKeyDevis } from "../../lib/web3forms";
         <div class="service-card">
           <span class="service-card-icon">🚪</span>
           <div>
-            <a href="#">Ouverture de porte</a>
+            <a href="/services/ouverture-porte">Ouverture de porte</a>
             <p class="price">{fromShort("porte-claquee")}</p>
           </div>
         </div>
@@ -409,7 +409,7 @@ import { web3formsKeyDevis } from "../../lib/web3forms";
         <div class="service-card">
           <span class="service-card-icon">🔒</span>
           <div>
-            <a href="#">Changement de serrure</a>
+            <a href="/services/changement-serrure">Changement de serrure</a>
             <p class="price">{fromShort("cylindre-standard")}</p>
           </div>
         </div>
@@ -417,28 +417,28 @@ import { web3formsKeyDevis } from "../../lib/web3forms";
         <div class="service-card">
           <span class="service-card-icon">🛡️</span>
           <div>
-            <a href="#">Blindage de porte</a>
+            <a href="/services/blindage-porte">Blindage de porte</a>
           </div>
         </div>
 
         <div class="service-card">
           <span class="service-card-icon">⚙️</span>
           <div>
-            <a href="#">Remplacement de cylindre</a>
+            <a href="/services/remplacement-cylindre">Remplacement de cylindre</a>
           </div>
         </div>
 
         <div class="service-card">
           <span class="service-card-icon">🔧</span>
           <div>
-            <a href="#">Réparation de serrure</a>
+            <a href="/services/serrure-bloquee-cle-cassee">Réparation de serrure</a>
           </div>
         </div>
 
         <div class="service-card">
           <span class="service-card-icon">🏃</span>
           <div>
-            <a href="#">Porte claquée</a>
+            <a href="/services/ouverture-porte">Porte claquée</a>
             <p class="price">Intervention rapide</p>
           </div>
         </div>
@@ -446,7 +446,7 @@ import { web3formsKeyDevis } from "../../lib/web3forms";
         <div class="service-card">
           <span class="service-card-icon">🪟</span>
           <div>
-            <a href="#">Vitrier urgence</a>
+            <a href="/services/vitrerie-urgence">Vitrier urgence</a>
             <p class="price">Remplacement vitre</p>
           </div>
         </div>
@@ -466,24 +466,13 @@ import { web3formsKeyDevis } from "../../lib/web3forms";
         Zones d'intervention
       </h2>
       <p class="zones-intro">
-        Nous intervenons dans tout Paris (1<sup>er</sup> au 20<sup>e</sup>{" "}
+        Nous intervenons dans tout <a href="/zones/paris-15">Paris</a> (1<sup>er</sup> au 20<sup>e</sup>{" "}
         arrondissement) et en Île-de-France : Boulogne-Billancourt, Versailles,
-        Nanterre, Saint-Denis, Créteil, Montreuil, Argenteuil, Courbevoie,
-        Levallois-Perret, Neuilly-sur-Seine, Issy-les-Moulineaux, Vincennes,
+        Nanterre, <a href="/zones/saint-denis">Saint-Denis</a>, <a href="/zones/creteil">Créteil</a>, <a href="/zones/montreuil">Montreuil</a>, Argenteuil, Courbevoie,
+        Levallois-Perret, Neuilly-sur-Seine, Issy-les-Moulineaux, <a href="/zones/vincennes">Vincennes</a>,
         Sarcelles, Évry, Cergy, et plus de 80 communes.
       </p>
-      <div class="zones-links">
-        <span>Serrurier Paris 15</span>
-        <span>Serrurier Paris 8</span>
-        <span>Serrurier Paris 16</span>
-        <span>Serrurier Paris 17</span>
-        <span>Serrurier Versailles</span>
-        <span>Serrurier Nanterre</span>
-        <span>Serrurier Boulogne-Billancourt</span>
-        <a href="./intervention" class="all">
-          → Toutes nos zones d'intervention
-        </a>
-      </div>
+      <ZoneChips />
     </section>
 
     <section>
@@ -563,5 +552,5 @@ import { web3formsKeyDevis } from "../../lib/web3forms";
       <span class="sep">|</span>
       <a href="./blog">Blog serrurerie</a>
     </div>
-  </main>
+</main>
 </BaseLayout>

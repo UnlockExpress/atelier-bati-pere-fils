@@ -1,4 +1,6 @@
 ---
+import ZoneChips from "../../components/ZoneChips.astro";
+import { company } from "../../data/company";
 import { fromTTC } from "../../data/pricing";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
@@ -30,6 +32,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
   <!--HERO-->
   <!-- HERO -->
+<main id="main">
   <section class="hero">
     <div class="hero-badge">Disponible 24h/24 – 7j/7</div>
     <h1>
@@ -45,11 +48,11 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     </p>
 
     <div class="contact-btn">
-      <a href="tel:0759656065">
+      <a href={`tel:${company.telephoneLien}`}>
         <i class="fa-solid fa-phone"></i>
         Appel Urgence
       </a>
-      <a href="https://wa.me/33759656065">
+      <a href={company.whatsapp}>
         <i class="fa-brands fa-whatsapp"></i>
         WhatsApp
       </a>
@@ -78,10 +81,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <span class="price">{fromTTC("porte-claquee")}</span>
 
           <div class="actions">
-            <a href="tel:0759656065" class="btn call">
+            <a href={`tel:${company.telephoneLien}`} class="btn call">
               <i class="fa-solid fa-phone"></i> Appeler
             </a>
-            <a href="https://wa.me/33759656065" class="btn whatsapp">
+            <a href={company.whatsapp} class="btn whatsapp">
               <i class="fa-brands fa-whatsapp"></i> WhatsApp
             </a>
           </div>
@@ -96,10 +99,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <span class="price">sur devis</span>
 
           <div class="actions">
-            <a href="tel:0759656065" class="btn call">
+            <a href={`tel:${company.telephoneLien}`} class="btn call">
               <i class="fa-solid fa-phone"></i> Appeler
             </a>
-            <a href="https://wa.me/33759656065" class="btn whatsapp">
+            <a href={company.whatsapp} class="btn whatsapp">
               <i class="fa-brands fa-whatsapp"></i> WhatsApp
             </a>
           </div>
@@ -114,10 +117,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <span class="price">{fromTTC("pack-securite")}</span>
 
           <div class="actions">
-            <a href="tel:0759656065" class="btn call">
+            <a href={`tel:${company.telephoneLien}`} class="btn call">
               <i class="fa-solid fa-phone"></i> Appeler
             </a>
-            <a href="https://wa.me/33759656065" class="btn whatsapp">
+            <a href={company.whatsapp} class="btn whatsapp">
               <i class="fa-brands fa-whatsapp"></i> WhatsApp
             </a>
           </div>
@@ -132,10 +135,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <span class="price">{fromTTC("cornieres")}</span>
 
           <div class="actions">
-            <a href="tel:0759656065" class="btn call">
+            <a href={`tel:${company.telephoneLien}`} class="btn call">
               <i class="fa-solid fa-phone"></i> Appeler
             </a>
-            <a href="https://wa.me/33759656065" class="btn whatsapp">
+            <a href={company.whatsapp} class="btn whatsapp">
               <i class="fa-brands fa-whatsapp"></i> WhatsApp
             </a>
           </div>
@@ -150,10 +153,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <span class="price">Devis gratuit</span>
 
           <div class="actions">
-            <a href="tel:0759656065" class="btn call">
+            <a href={`tel:${company.telephoneLien}`} class="btn call">
               <i class="fa-solid fa-phone"></i> Appeler
             </a>
-            <a href="https://wa.me/33759656065" class="btn whatsapp">
+            <a href={company.whatsapp} class="btn whatsapp">
               <i class="fa-brands fa-whatsapp"></i> WhatsApp
             </a>
           </div>
@@ -168,10 +171,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <span class="price">{fromTTC("simple-vitrage")}</span>
 
           <div class="actions">
-            <a href="tel:0759656065" class="btn call">
+            <a href={`tel:${company.telephoneLien}`} class="btn call">
               <i class="fa-solid fa-phone"></i> Appeler
             </a>
-            <a href="https://wa.me/33759656065" class="btn whatsapp">
+            <a href={company.whatsapp} class="btn whatsapp">
               <i class="fa-brands fa-whatsapp"></i> WhatsApp
             </a>
           </div>
@@ -186,10 +189,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <span class="price">{fromTTC("multipoints-3")}</span>
 
           <div class="actions">
-            <a href="tel:0759656065" class="btn call">
+            <a href={`tel:${company.telephoneLien}`} class="btn call">
               <i class="fa-solid fa-phone"></i> Appeler
             </a>
-            <a href="https://wa.me/33759656065" class="btn whatsapp">
+            <a href={company.whatsapp} class="btn whatsapp">
               <i class="fa-brands fa-whatsapp"></i> WhatsApp
             </a>
           </div>
@@ -204,10 +207,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <span class="price">{fromTTC("reparation-serrure")}</span>
 
           <div class="actions">
-            <a href="tel:0759656065" class="btn call">
+            <a href={`tel:${company.telephoneLien}`} class="btn call">
               <i class="fa-solid fa-phone"></i> Appeler
             </a>
-            <a href="https://wa.me/33759656065" class="btn whatsapp">
+            <a href={company.whatsapp} class="btn whatsapp">
               <i class="fa-brands fa-whatsapp"></i> WhatsApp
             </a>
           </div>
@@ -231,7 +234,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   <!--urgence-services-->
   <section class="urgence-services">
     <div class="container">
-      <h2>
+      <h2 aria-hidden="true">
         <i class="red-i fa-solid fa-key"></i>
       </h2>
       <h2>Services d'urgence 24h/24</h2>
@@ -252,7 +255,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           </p>
           <span class="price">{fromTTC("porte-claquee")}</span>
 
-          <a href="tel:0759656065" class="btn-call">
+          <a href={`tel:${company.telephoneLien}`} class="btn-call">
             <i class="fa-solid fa-phone"></i> Appeler
           </a>
         </div>
@@ -269,7 +272,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           </p>
           <span class="price">{fromTTC("porte-claquee")}</span>
 
-          <a href="tel:0759656065" class="btn-call">
+          <a href={`tel:${company.telephoneLien}`} class="btn-call">
             <i class="fa-solid fa-phone"></i> Appeler
           </a>
         </div>
@@ -285,7 +288,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           </p>
           <span class="price">{fromTTC("cylindre-standard")}</span>
 
-          <a href="tel:0759656065" class="btn-call">
+          <a href={`tel:${company.telephoneLien}`} class="btn-call">
             <i class="fa-solid fa-phone"></i> Appeler
           </a>
         </div>
@@ -302,7 +305,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           </p>
           <span class="price">{fromTTC("fermeture-provisoire")}</span>
 
-          <a href="tel:0759656065" class="btn-call">
+          <a href={`tel:${company.telephoneLien}`} class="btn-call">
             <i class="fa-solid fa-phone"></i> Appeler
           </a>
         </div>
@@ -315,7 +318,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <p>Service disponible 24h/24, 7j/7 dans toute l’Île-de-France</p>
 
     <div class="footer-urgence-btns">
-      <a href="tel:0759656065" class="btn-urgence-call">
+      <a href={`tel:${company.telephoneLien}`} class="btn-urgence-call">
         <i class="fa-solid fa-phone"></i> Appelez-nous maintenant
       </a>
 
@@ -328,7 +331,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   <!--SERVICES STANDARDS-->
   <section class="services-standards">
     <div class="container">
-      <h2>
+      <h2 aria-hidden="true">
         <i class="grey-i fa-solid fa-gear"></i>
       </h2>
       <h2>Services Standards</h2>
@@ -493,31 +496,19 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   </section>
 
   <!--MAIN-->
-  <main>
     <section>
       <h2 class="section-title">
         <span class="section-icon">📍</span>
         Zones d'intervention
       </h2>
       <p class="zones-intro">
-        Nous intervenons dans tout Paris (1<sup>er</sup> au 20<sup>e</sup>{" "}
+        Nous intervenons dans tout <a href="/zones/paris-15">Paris</a> (1<sup>er</sup> au 20<sup>e</sup>{" "}
         arrondissement) et en Île-de-France : Boulogne-Billancourt, Versailles,
-        Nanterre, Saint-Denis, Créteil, Montreuil, Argenteuil, Courbevoie,
-        Levallois-Perret, Neuilly-sur-Seine, Issy-les-Moulineaux, Vincennes,
+        Nanterre, <a href="/zones/saint-denis">Saint-Denis</a>, <a href="/zones/creteil">Créteil</a>, <a href="/zones/montreuil">Montreuil</a>, Argenteuil, Courbevoie,
+        Levallois-Perret, Neuilly-sur-Seine, Issy-les-Moulineaux, <a href="/zones/vincennes">Vincennes</a>,
         Sarcelles, Évry, Cergy, et plus de 80 communes.
       </p>
-      <div class="zones-links">
-        <span>Serrurier Paris 15</span>
-        <span>Serrurier Paris 8</span>
-        <span>Serrurier Paris 16</span>
-        <span>Serrurier Paris 17</span>
-        <span>Serrurier Versailles</span>
-        <span>Serrurier Nanterre</span>
-        <span>Serrurier Boulogne-Billancourt</span>
-        <a href="./intervention" class="all">
-          → Toutes nos zones d'intervention
-        </a>
-      </div>
+      <ZoneChips />
     </section>
 
     <section>
@@ -593,5 +584,5 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <span class="sep">|</span>
       <a href="./blog">Blog serrurerie</a>
     </div>
-  </main>
+</main>
 </BaseLayout>

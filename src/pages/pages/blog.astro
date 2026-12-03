@@ -1,4 +1,6 @@
 ---
+import ZoneChips from "../../components/ZoneChips.astro";
+import { company } from "../../data/company";
 import { fromShort } from "../../data/pricing";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
@@ -30,7 +32,7 @@ const filters = [
 
 <BaseLayout
     title={
-        "Blog Serrurerie Paris | Conseils & Astuces – Atelier Bati Père & Fils"
+        "Blog serrurerie Paris : conseils | Atelier Bati Père & Fils"
     }
     description={
         "Conseils en serrurerie, sécurité et dépannage à Paris. Astuces pratiques par Atelier Bati Père & Fils en Île-de-France."
@@ -47,6 +49,7 @@ const filters = [
 
     <!--HERO-->
     <!-- HERO -->
+<main id="main">
     <section class="hero">
         <div class="hero-badge">Disponible 24h/24 – 7j/7</div>
         <h1>
@@ -58,11 +61,11 @@ const filters = [
         </p>
 
         <div class="contact-btn">
-            <a href="tel:0759656065">
+            <a href={`tel:${company.telephoneLien}`}>
                 <i class="fa-solid fa-phone"></i>
                 Appel Urgence
             </a>
-            <a href="https://wa.me/33759656065">
+            <a href={company.whatsapp}>
                 <i class="fa-brands fa-whatsapp"></i>
                 WhatsApp
             </a>
@@ -78,7 +81,7 @@ const filters = [
         <hr />
         <div class="blog-header-top">
             <span class="urgence-icon">📞</span>
-            <span class="urgence-text">Urgence 24h/24 : 07 59 65 60 65</span>
+            <span class="urgence-text">Urgence 24h/24 : {company.telephone}</span>
         </div>
         <hr />
         <h2>Actualités & conseils</h2>
@@ -267,7 +270,6 @@ const filters = [
     </section>
 
     <!--MAIN-->
-    <main>
         <section>
             <h2 class="section-title">
                 <span class="section-icon">🔑</span>
@@ -277,7 +279,7 @@ const filters = [
                 <div class="service-card">
                     <span class="service-card-icon">🚪</span>
                     <div>
-                        <a href="#">Ouverture de porte</a>
+                        <a href="/services/ouverture-porte">Ouverture de porte</a>
                         <p class="price">{fromShort("porte-claquee")}</p>
                     </div>
                 </div>
@@ -285,7 +287,7 @@ const filters = [
                 <div class="service-card">
                     <span class="service-card-icon">🔒</span>
                     <div>
-                        <a href="#">Changement de serrure</a>
+                        <a href="/services/changement-serrure">Changement de serrure</a>
                         <p class="price">{fromShort("cylindre-standard")}</p>
                     </div>
                 </div>
@@ -293,28 +295,28 @@ const filters = [
                 <div class="service-card">
                     <span class="service-card-icon">🛡️</span>
                     <div>
-                        <a href="#">Blindage de porte</a>
+                        <a href="/services/blindage-porte">Blindage de porte</a>
                     </div>
                 </div>
 
                 <div class="service-card">
                     <span class="service-card-icon">⚙️</span>
                     <div>
-                        <a href="#">Remplacement de cylindre</a>
+                        <a href="/services/remplacement-cylindre">Remplacement de cylindre</a>
                     </div>
                 </div>
 
                 <div class="service-card">
                     <span class="service-card-icon">🔧</span>
                     <div>
-                        <a href="#">Réparation de serrure</a>
+                        <a href="/services/serrure-bloquee-cle-cassee">Réparation de serrure</a>
                     </div>
                 </div>
 
                 <div class="service-card">
                     <span class="service-card-icon">🏃</span>
                     <div>
-                        <a href="#">Porte claquée</a>
+                        <a href="/services/ouverture-porte">Porte claquée</a>
                         <p class="price">Intervention rapide</p>
                     </div>
                 </div>
@@ -322,7 +324,7 @@ const filters = [
                 <div class="service-card">
                     <span class="service-card-icon">🪟</span>
                     <div>
-                        <a href="#">Vitrier urgence</a>
+                        <a href="/services/vitrerie-urgence">Vitrier urgence</a>
                         <p class="price">Remplacement vitre</p>
                     </div>
                 </div>
@@ -342,25 +344,14 @@ const filters = [
                 Zones d'intervention
             </h2>
             <p class="zones-intro">
-                Nous intervenons dans tout Paris (1<sup>er</sup> au 20
+                Nous intervenons dans tout <a href="/zones/paris-15">Paris</a> (1<sup>er</sup> au 20
                 <sup>e</sup> arrondissement) et en Île-de-France :
-                Boulogne-Billancourt, Versailles, Nanterre, Saint-Denis,
-                Créteil, Montreuil, Argenteuil, Courbevoie, Levallois-Perret,
-                Neuilly-sur-Seine, Issy-les-Moulineaux, Vincennes, Sarcelles,
+                Boulogne-Billancourt, Versailles, Nanterre, <a href="/zones/saint-denis">Saint-Denis</a>,
+                <a href="/zones/creteil">Créteil</a>, <a href="/zones/montreuil">Montreuil</a>, Argenteuil, Courbevoie, Levallois-Perret,
+                Neuilly-sur-Seine, Issy-les-Moulineaux, <a href="/zones/vincennes">Vincennes</a>, Sarcelles,
                 Évry, Cergy, et plus de 80 communes.
             </p>
-            <div class="zones-links">
-                <span>Serrurier Paris 15</span>
-                <span>Serrurier Paris 8</span>
-                <span>Serrurier Paris 16</span>
-                <span>Serrurier Paris 17</span>
-                <span>Serrurier Versailles</span>
-                <span>Serrurier Nanterre</span>
-                <span>Serrurier Boulogne-Billancourt</span>
-                <a href="./intervention.html" class="all">
-                    → Toutes nos zones d'intervention
-                </a>
-            </div>
+            <ZoneChips />
         </section>
 
         <section>
@@ -436,5 +427,5 @@ const filters = [
             <span class="sep">|</span>
             <a href="./blog.html">Blog serrurerie</a>
         </div>
-    </main>
+</main>
 </BaseLayout>

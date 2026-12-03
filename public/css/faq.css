@@ -2,8 +2,8 @@
 :root {
   --gold: #F5C518;
   --gold-light: #FFD94A;
-  --gold-dark: #C9A000;
-  --red: #E63946;
+  --gold-dark: #8A6A00;
+  --red: #D32F3F;
   --navy: #1A3A6B;
   --navy-light: #2453A3;
   --black: #0D0F14;
@@ -13,8 +13,8 @@
   --silver: #9CA3AF;
   --off-white: #F7F8FA;
   --white: #FFFFFF;
-  --green: #10B981;
-  --accent: hsl(217, 91%, 60%);
+  --green: #0B7A55;
+  --accent: hsl(221, 83%, 42%);
   --success: hsl(142, 76%, 36%);
 
 

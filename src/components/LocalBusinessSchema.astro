@@ -1,6 +1,7 @@
 ---
 import { getZones } from "../lib/landing";
 import { company } from "../data/company";
+import { social } from "../data/social";
 
 /**
  * Données structurées LocalBusiness (Locksmith) — page d'accueil.
@@ -13,6 +14,8 @@ const data = {
   name: company.nom,
   legalName: company.denomination,
   url: company.url,
+  sameAs: [social.snapchat, social.googleMaps].filter(Boolean),
+  ...(social.googleMaps ? { hasMap: social.googleMaps } : {}),
   image: `${company.url}/brand-logo.avif`,
   logo: `${company.url}/brand-logo.avif`,
   telephone: `+33${company.telephoneLien.replace(/^0/, "")}`,

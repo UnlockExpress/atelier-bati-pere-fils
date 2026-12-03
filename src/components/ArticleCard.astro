@@ -19,7 +19,7 @@ const dataCategory = [...(article.isNew ? ["nouveau"] : []), ...article.categori
 ---
 
 <a href={articlePath(article.slug)} class="blog-card" data-category={dataCategory} data-search-title={searchTitle} data-search-body={searchBody}>
-  <img loading="lazy" src={article.image} alt="" />
+  <img loading="lazy" decoding="async" src={article.image} alt="" width="640" height="360" />
   <div class="blog-tags">
     {
       article.isNew && (

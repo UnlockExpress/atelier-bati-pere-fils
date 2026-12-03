@@ -31,6 +31,25 @@ const {
   ogType = "website",
 } = Astro.props;
 const canonical = new URL(path, company.url).href;
+
+/** Fil d'Ariane structuré (Google) ajouté automatiquement aux pages /pages/* indexables. */
+const crumbLabels: Record<string, string> = {
+  services: "Services", tarifs: "Tarifs", intervention: "Zones d'intervention", galerie: "Galerie", devis: "Devis",
+  faq: "FAQ", blog: "Blog", entreprise: "L'entreprise", mention: "Mentions légales", cgv: "Conditions générales de vente",
+  confidentialite: "Politique de confidentialité",
+};
+const crumbKey = path.replace(/^\/pages\//, "");
+const breadcrumbLd =
+  !noindex && path.startsWith("/pages/") && crumbLabels[crumbKey]
+    ? JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: `${company.url}/` },
+          { "@type": "ListItem", position: 2, name: crumbLabels[crumbKey], item: canonical },
+        ],
+      }).replace(/</g, "\\u003c")
+    : null;
 ---
 
 <!doctype html>
@@ -55,9 +74,10 @@ const canonical = new URL(path, company.url).href;
     <meta property="og:site_name" content={company.nom} />
     <meta property="og:image" content={ogImage} />
 
+    {breadcrumbLd && <script type="application/ld+json" is:inline set:html={breadcrumbLd} />}
     <Favicons />
     <link rel="preload" href="/font/pt-sans-caption-v20-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/font/sniglet-v18-latin_latin-ext-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/font/sniglet-v18-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/font/stylesheet.css" />
     <link rel="stylesheet" href="/css/typography.css" />
     <link

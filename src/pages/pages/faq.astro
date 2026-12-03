@@ -1,4 +1,5 @@
 ---
+import { company } from "../../data/company";
 import faqSource from "./faq.astro?raw";
 import { faqJsonLd } from "../../lib/faq-schema";
 const faqLd = faqJsonLd(faqSource);
@@ -7,7 +8,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 <BaseLayout
     title={
-        "FAQ Serrurier Paris | Questions & Réponses – Atelier Bati Père & Fils"
+        "FAQ serrurier Paris : prix, délais | Atelier Bati Père & Fils"
     }
     description={
         "Toutes les réponses à vos questions sur la serrurerie à Paris : tarifs, délais, interventions en Île-de-France avec Atelier Bati Père & Fils."
@@ -33,6 +34,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
     <!--HERO-->
     <!-- HERO -->
+    <main id="main">
     <section class="hero">
         <div class="hero-badge">? FAQ Serrurerie</div>
         <h1>
@@ -45,11 +47,11 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         </p>
 
         <div class="contact-btn">
-            <a href="tel:0759656065">
+            <a href={`tel:${company.telephoneLien}`}>
                 <i class="fa-solid fa-phone"></i>
                 Appel Urgence
             </a>
-            <a href="https://wa.me/33759656065">
+            <a href={company.whatsapp}>
                 <i class="fa-brands fa-whatsapp"></i>
                 WhatsApp
             </a>
@@ -72,7 +74,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         </div>
         <div class="faq-container">
             <div class="faq-links" data-aos="fade-right">
-                <a onclick="faqDisplay('#home')" href="#home" class="active">
+                <a onclick="faqDisplay('#home')" href="#home" class="active" aria-label="Accueil de la FAQ">
                     <i class="fa-solid fa-home"> </i>{" "}
                 </a>
                 <a
@@ -798,4 +800,5 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             </div>
         </div>
     </section>
+    </main>
 </BaseLayout>

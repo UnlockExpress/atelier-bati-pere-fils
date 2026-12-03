@@ -14,18 +14,11 @@ html, body {
   overflow-x: hidden;
 }
 
+/* Sniglet n'existe qu'en graisse 400 ici : la même police sert pour toutes les graisses demandées (pas de gras synthétique, pas de débordement). */
 @font-face {
   font-family: 'Sniglet';
   src: url('sniglet-v18-latin_latin-ext-regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sniglet';
-  src: url('sniglet-v18-latin_latin-ext-800.woff2') format('woff2');
-  font-weight: 800;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }

@@ -27,3 +27,35 @@ img { max-width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Liens utilitaires communs (zones, cartes de services) */
+.zones-intro a { color: var(--primary-light, #2563eb); text-decoration: underline; text-underline-offset: 3px; }
+.zones-links a:not(.all):hover { border-color: var(--accent, #2563eb); color: var(--accent, #2563eb); background: hsl(217, 91%, 97%); }
+.service-card { position: relative; }
+.service-card > div > a::after { content: ""; position: absolute; inset: 0; }
+.service-card:focus-within { outline: 3px solid #F5C518; outline-offset: 2px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.footer-social a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; justify-content: center; }
+
+/* Accueil : grille des services 3 × 3 (2 colonnes tablette, 1 colonne mobile) */
+.services .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 960px) { .services .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .services .services-grid { grid-template-columns: 1fr; } }
+
+/* Contrastes (WCAG AA) */
+.nav-links li a.active { color: #6b5200; background: #fff3c4; }
+.rights { color: #9aa0ab !important; }
+.footer-reviews { color: #b4bac4 !important; }
+.stat-card p.stat-big { font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; color: var(--dark, #0f172a); margin-top: 0; }
+.nav-links li a.active, .nav-links a.active { color: #6b5200 !important; }
+.tarif-info > strong { color: #6b5200; }
+.contact-card:not(.featured) .card-label, .contact-card:not(.featured) .card-sub { color: #475569 !important; }
+.subtitle { color: #4b5563; }
+button[data-step="2"] { color: #475569; }
+.tarif-info > strong { color: #6b5200 !important; }
+.contact-card:not(.featured) .card-label, .contact-card:not(.featured) .card-sub { color: #475569 !important; opacity: 1 !important; }
+.subtitle { color: #4b5563 !important; }
+.hint { color: #64748b !important; }
+.zones-intro, .zones-intro sup { color: #475569 !important; }
+.filter-count { color: #374151 !important; opacity: 1 !important; }
+.skip-link:not(:focus) { opacity: 0; pointer-events: none; }

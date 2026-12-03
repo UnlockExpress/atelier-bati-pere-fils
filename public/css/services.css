@@ -3,8 +3,8 @@
 :root {
   --gold:        #F5C518;
   --gold-light:  #FFD94A;
-  --gold-dark:   #C9A000;
-  --red:         #E63946;
+  --gold-dark:   #8A6A00;
+  --red:         #D32F3F;
   --red-dark:    #B52D38;
   --navy:        #1A3A6B;
   --navy-light:  #2453A3;
@@ -15,7 +15,7 @@
   --silver:      #9CA3AF;
   --off-white:   #F7F8FA;
   --white:       #FFFFFF;
-  --green:       #10B981;
+  --green:       #0B7A55;
 
   /* Tokens page claire */
   --bg:          #FFFFFF;

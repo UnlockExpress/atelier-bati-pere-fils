@@ -37,6 +37,8 @@ export interface Review extends RawReview {
 }
 
 /** Date de copie des avis dont la date est un texte « il y a … » (copiés le 1er décembre 2026). */
+import { social } from "./social";
+
 export const reviewsCapturedAt = "2026-12-01";
 
 export const reviewStats = {
@@ -45,8 +47,7 @@ export const reviewStats = {
   count: 100,
   /** Date de la dernière vérification de ces chiffres (AAAA-MM-JJ). */
   updated: "2026-12-01",
-  mapsUrl:
-    "https://www.google.com/maps/place/Serrurerie+Atelier+Bati/@48.8564143,2.5317103,16z/data=!4m18!1m9!3m8!1s0x47e61309d038da1f:0xe76c97e9ec1fe1c9!2sSerrurerie+Atelier+Bati!8m2!3d48.8570284!4d2.5327511!9m1!1b1!16s%2Fg%2F11zfj8_x6w",
+  mapsUrl: social.googleMaps,
 };
 
 export const homeLimit = 6;

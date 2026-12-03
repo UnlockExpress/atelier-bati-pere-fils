@@ -7,6 +7,7 @@ import { servicesFor } from "../data/services";
 import CookieSettingsButton from "./cookies/CookieSettingsButton.astro";
 
 const googleMapsAvis = reviewStats.mapsUrl;
+import { social } from "../data/social";
 const services = servicesFor("inFooter");
 // Zones mises en avant dans le pied de page ; la liste complète (liens inclus) est sur /pages/intervention.
 const featured = ["paris-8", "paris-15", "paris-16", "paris-17", "paris-20", "montreuil", "neuilly-sur-marne", "saint-denis", "creteil", "vincennes", "seine-saint-denis-93", "val-de-marne-94"];
@@ -21,7 +22,7 @@ const zones = [
 ---
 
 <!-- Avant footer -->
-<div class="topbar" data-aos="fade-up">
+<aside class="topbar" data-aos="fade-up" aria-label="Contact rapide">
   <div class="topbar-container">
     <span class="badge-free">GRATUIT</span>
     <span class="badge-urgence">
@@ -34,12 +35,12 @@ const zones = [
       <i class="fa-brands fa-whatsapp"></i> WhatsApp
     </a>
   </div>
-</div>
+</aside>
 
 <footer class="footer">
   <div class="footer-top">
     <div class="footer-col">
-      <h3>{company.nom}</h3>
+      <h2 class="footer-title">{company.nom}</h2>
       <p>
         Spécialiste du dépannage d'urgence en serrurerie et vitrerie.
         <br />
@@ -48,7 +49,7 @@ const zones = [
     </div>
 
     <div class="footer-col">
-      <h3>Nos Services</h3>
+      <h2 class="footer-title">Nos Services</h2>
       <ul>
         {services.map((s) => (
           <li>{s.href ? <a href={s.href}>{s.name}</a> : s.name}</li>
@@ -57,7 +58,7 @@ const zones = [
     </div>
 
     <div class="footer-col">
-      <h3>Zones d’intervention</h3>
+      <h2 class="footer-title">Zones d’intervention</h2>
       <ul>
         {zones.map((z) => (
           <li>{z}</li>
@@ -70,7 +71,7 @@ const zones = [
     </div>
 
     <div class="footer-col">
-      <h3>Informations</h3>
+      <h2 class="footer-title">Informations</h2>
       <ul>
         <li>
           <a href="/pages/entreprise">L'entreprise</a>
@@ -101,8 +102,19 @@ const zones = [
   <div class="footer-bottom">
     <div class="footer-social">
       <a href={`mailto:${company.email}`}>
-        <i class="envelope fa-solid fa-envelope"></i>
+        <i class="envelope fa-solid fa-envelope" aria-hidden="true"></i>
+        <span class="sr-only">E-mail</span>
       </a>
+      {social.snapchat && (
+        <a href={social.snapchat} target="_blank" rel="noopener noreferrer" aria-label="Snapchat Atelier Bati">
+          <i class="fa-brands fa-snapchat" aria-hidden="true"></i>
+        </a>
+      )}
+      {social.googleMaps && (
+        <a href={social.googleMaps} target="_blank" rel="noopener noreferrer" aria-label="Fiche Google Maps et avis">
+          <i class="fa-brands fa-google" aria-hidden="true"></i>
+        </a>
+      )}
     </div>
     <div class="rights">
       © 2026 {company.nom} – {company.formeCourte} – SIRET {company.siret}. Tous
@@ -119,11 +131,11 @@ const zones = [
 </footer>
 
 <!-- Bouton de navigation -->
-<div class="nav-buttons">
-  <button id="scroll-down" class="nav-btn down">
+<nav class="nav-buttons" aria-label="Défilement de la page">
+  <button id="scroll-down" class="nav-btn down" type="button" aria-label="Aller en bas de la page">
     <i class="fa-solid fa-chevron-down"></i>
   </button>
-  <button id="scroll-up" class="nav-btn up">
+  <button id="scroll-up" class="nav-btn up" type="button" aria-label="Revenir en haut de la page">
     <i class="fa-solid fa-chevron-up"></i>
   </button>
-</div>
+</nav>

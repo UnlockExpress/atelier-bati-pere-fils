@@ -1,4 +1,5 @@
 ---
+import { company } from "../../data/company";
 import { fromShort } from "../../data/pricing";
 import GoogleMap from "../../components/maps/GoogleMap.astro";
 import { map } from "../../data/maps";
@@ -34,6 +35,7 @@ import { galleryPreview } from "../../data/gallery";
 
     <!--HERO-->
     <!-- HERO -->
+<main id="main">
     <section class="hero">
         <div class="hero-badge">Disponible 24h/24 – 7j/7</div>
         <h1>
@@ -45,11 +47,11 @@ import { galleryPreview } from "../../data/gallery";
         </p>
 
         <div class="contact-btn">
-            <a href="tel:0759656065">
+            <a href={`tel:${company.telephoneLien}`}>
                 <i class="fa-solid fa-phone"></i>
                 Appel Urgence
             </a>
-            <a href="https://wa.me/33759656065">
+            <a href={company.whatsapp}>
                 <i class="fa-brands fa-whatsapp"></i>
                 WhatsApp
             </a>
@@ -70,11 +72,11 @@ import { galleryPreview } from "../../data/gallery";
         </p>
 
         <div class="zones-buttons">
-            <a href="tel:0759656065" class="btn-phone">
-                <i class="fa-solid fa-phone"></i> 07 59 65 60 65
+            <a href={`tel:${company.telephoneLien}`} class="btn-phone">
+                <i class="fa-solid fa-phone"></i> {company.telephone}
             </a>
 
-            <a href="https://wa.me/33759656065" class="btn-whatsapp">
+            <a href={company.whatsapp} class="btn-whatsapp">
                 <i class="fa-brands fa-whatsapp"></i> WhatsApp
             </a>
         </div>
@@ -107,36 +109,36 @@ import { galleryPreview } from "../../data/gallery";
                     <span>(20 villes)</span>
                 </h3>
                 <ul>
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Paris 10e</li>
                         <li>Paris 14e</li>
                         <li>Paris 18e</li>
                         <li>Paris 2e</li>
                         <li>Paris 6e</li>
-                    </div>
-                    <div>
+                    </ul></li>
+                    <li class="v-col"><ul>
                         <li>Paris 11e</li>
                         <li><a href="/zones/paris-15">Paris 15e</a></li>
                         <li>Paris 19e</li>
                         <li>Paris 3e</li>
                         <li>Paris 7e</li>
-                    </div>
-                    <div>
+                    </ul></li>
+                    <li class="v-col"><ul>
                         <li>Paris 12e</li>
                         <li><a href="/zones/paris-16">Paris 16e</a></li>
                         <li>Paris 1er</li>
                         <li>Paris 4e</li>
 
                         <li><a href="/zones/paris-8">Paris 8e</a></li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Paris 13e</li>
                         <li><a href="/zones/paris-17">Paris 17e</a></li>
                         <li><a href="/zones/paris-20">Paris 20e</a></li>
                         <li>Paris 5e</li>
                         <li>Paris 9e</li>
-                    </div>
+                    </ul></li>
                 </ul>
             </div>
 
@@ -147,15 +149,15 @@ import { galleryPreview } from "../../data/gallery";
                     <span>(3 villes)</span>
                 </h3>
                 <ul>
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Saint-Germain-en-Laye</li>
-                    </div>
-                    <div>
+                    </ul></li>
+                    <li class="v-col"><ul>
                         <li>Sartrouville</li>
-                    </div>
-                    <div>
+                    </ul></li>
+                    <li class="v-col"><ul>
                         <li>Versailles</li>
-                    </div>
+                    </ul></li>
                 </ul>
             </div>
 
@@ -166,27 +168,27 @@ import { galleryPreview } from "../../data/gallery";
                     <span>(10 villes)</span>
                 </h3>
                 <ul>
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Athis-Mons</li>
                         <li>Palaiseau</li>
                         <li>Yerres</li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Brunoy</li>
                         <li>Corbeil-Essonnes</li>
                         <li>Massy</li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Sainte-Geneviève-des-Bois</li>
                         <li>Savigny-sur-Orge</li>
                         <li>Viry-Châtillon</li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Évry-Courcouronnes</li>
-                    </div>
+                    </ul></li>
                 </ul>
             </div>
 
@@ -197,7 +199,7 @@ import { galleryPreview } from "../../data/gallery";
                     <span>(31 villes)</span>
                 </h3>
                 <ul>
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Antony</li>
                         <li>Asnières-sur-Seine</li>
                         <li>Bagneux</li>
@@ -207,9 +209,9 @@ import { galleryPreview } from "../../data/gallery";
                         <li>Nanterre</li>
                         <li>Neuilly-sur-Seine</li>
                         <li>Vanves</li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Châtillon</li>
                         <li>Villeneuve-la-Garenne</li>
                         <li>Clamart</li>
@@ -218,9 +220,9 @@ import { galleryPreview } from "../../data/gallery";
                         <li>Courbevoie</li>
                         <li>Puteaux</li>
                         <li>Rueil-Malmaison</li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Fontenay-aux-Roses</li>
                         <li>Garches</li>
                         <li>Gennevilliers</li>
@@ -228,9 +230,9 @@ import { galleryPreview } from "../../data/gallery";
                         <li>Saint-Cloud</li>
                         <li>Sceaux</li>
                         <li>La Garenne-Colombes</li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Le Plessis-Robinson</li>
                         <li>Levallois-Perret</li>
                         <li>Malakoff</li>
@@ -238,7 +240,7 @@ import { galleryPreview } from "../../data/gallery";
                         <li>Montrouge</li>
                         <li>Sèvres</li>
                         <li>Suresnes</li>
-                    </div>
+                    </ul></li>
                 </ul>
             </div>
 
@@ -249,7 +251,7 @@ import { galleryPreview } from "../../data/gallery";
                     <a href="/zones/seine-saint-denis-93">Seine-Saint-Denis</a> <span>(10 villes)</span>
                 </h3>
                 <ul>
-                    <div>
+                    <li class="v-col"><ul>
                         <li><a href="/zones/aubervilliers">Aubervilliers</a></li>
                         <li>Aulnay-sous-Bois</li>
                         <li>Bagnolet</li>
@@ -260,9 +262,9 @@ import { galleryPreview } from "../../data/gallery";
                         <li>Clichy-sous-Bois</li>
                         <li>Coubron</li>
                         <li>La Courneuve</li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li><a href="/zones/drancy">Drancy</a></li>
                         <li>Dugny</li>
                         <li>Épinay-sur-Seine</li>
@@ -273,9 +275,9 @@ import { galleryPreview } from "../../data/gallery";
                         <li>Livry-Gargan</li>
                         <li>Montfermeil</li>
                         <li><a href="/zones/montreuil">Montreuil</a></li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Neuilly-Plaisance</li>
                         <li><a href="/zones/neuilly-sur-marne">Neuilly-sur-Marne</a></li>
                         <li><a href="/zones/noisy-le-grand">Noisy-le-Grand</a></li>
@@ -286,9 +288,9 @@ import { galleryPreview } from "../../data/gallery";
                         <li>Le Raincy</li>
                         <li>Romainville</li>
                         <li><a href="/zones/rosny-sous-bois">Rosny-sous-Bois</a></li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li><a href="/zones/saint-denis">Saint-Denis</a></li>
                         <li>Saint-Ouen-sur-Seine</li>
                         <li>Sevran</li>
@@ -298,7 +300,7 @@ import { galleryPreview } from "../../data/gallery";
                         <li>Villemomble</li>
                         <li>Villepinte</li>
                         <li>Villetaneuse</li>
-                    </div>
+                    </ul></li>
                 </ul>
             </div>
 
@@ -309,7 +311,7 @@ import { galleryPreview } from "../../data/gallery";
                     <span>(20 villes)</span>
                 </h3>
                 <ul>
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Ablon-sur-Seine</li>
                         <li>Alfortville</li>
                         <li>Arcueil</li>
@@ -322,9 +324,9 @@ import { galleryPreview } from "../../data/gallery";
                         <li>Chennevières-sur-Marne</li>
                         <li>Chevilly-Larue</li>
                         <li>Choisy-le-Roi</li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li><a href="/zones/creteil">Créteil</a></li>
                         <li><a href="/zones/fontenay-sous-bois">Fontenay-sous-Bois</a></li>
                         <li>Fresnes</li>
@@ -336,9 +338,9 @@ import { galleryPreview } from "../../data/gallery";
                         <li>Le Kremlin-Bicêtre</li>
                         <li>Le Perreux-sur-Marne</li>
                         <li>Le Plessis-Trévise</li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Limeil-Brévannes</li>
                         <li><a href="/zones/maisons-alfort">Maisons-Alfort</a></li>
                         <li>Mandres-les-Roses</li>
@@ -351,9 +353,9 @@ import { galleryPreview } from "../../data/gallery";
                         <li>Rungis</li>
                         <li>Saint-Mandé</li>
                         <li><a href="/zones/saint-maur-des-fosses">Saint-Maur-des-Fossés</a></li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Saint-Maurice</li>
                         <li>Santeny</li>
                         <li>Sucy-en-Brie</li>
@@ -366,7 +368,7 @@ import { galleryPreview } from "../../data/gallery";
                         <li>Villiers-sur-Marne</li>
                         <li><a href="/zones/vincennes">Vincennes</a></li>
                         <li><a href="/zones/vitry-sur-seine">Vitry-sur-Seine</a></li>
-                    </div>
+                    </ul></li>
                 </ul>
             </div>
 
@@ -377,30 +379,30 @@ import { galleryPreview } from "../../data/gallery";
                     <span>(13 villes)</span>
                 </h3>
                 <ul>
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Argenteuil</li>
                         <li>Bezons</li>
                         <li>Cergy</li>
                         <li>Pontoise</li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Ermont</li>
                         <li>Franconville</li>
                         <li>Garges-lès-Gonesse</li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Gonesse</li>
                         <li>Goussainville</li>
                         <li>Herblay-sur-Seine</li>
-                    </div>
+                    </ul></li>
 
-                    <div>
+                    <li class="v-col"><ul>
                         <li>Sarcelles</li>
                         <li>Taverny</li>
                         <li>Villiers-le-Bel</li>
-                    </div>
+                    </ul></li>
                 </ul>
             </div>
         </div>
@@ -428,7 +430,7 @@ import { galleryPreview } from "../../data/gallery";
         <p>Service disponible 24h/24, 7j/7 dans toute l’Île-de-France</p>
 
         <div class="footer-urgence-btns">
-            <a href="tel:0759656065" class="btn-urgence-call">
+            <a href={`tel:${company.telephoneLien}`} class="btn-urgence-call">
                 <i class="fa-solid fa-phone"></i> Appelez-nous maintenant
             </a>
 
@@ -439,7 +441,6 @@ import { galleryPreview } from "../../data/gallery";
     </div>
 
     <!--MAIN-->
-    <main>
         <section>
             <h2 class="section-title">
                 <span class="section-icon">🔑</span>
@@ -449,7 +450,7 @@ import { galleryPreview } from "../../data/gallery";
                 <div class="service-card">
                     <span class="service-card-icon">🚪</span>
                     <div>
-                        <a href="#">Ouverture de porte</a>
+                        <a href="/services/ouverture-porte">Ouverture de porte</a>
                         <p class="price">{fromShort("porte-claquee")}</p>
                     </div>
                 </div>
@@ -457,7 +458,7 @@ import { galleryPreview } from "../../data/gallery";
                 <div class="service-card">
                     <span class="service-card-icon">🔒</span>
                     <div>
-                        <a href="#">Changement de serrure</a>
+                        <a href="/services/changement-serrure">Changement de serrure</a>
                         <p class="price">{fromShort("cylindre-standard")}</p>
                     </div>
                 </div>
@@ -465,28 +466,28 @@ import { galleryPreview } from "../../data/gallery";
                 <div class="service-card">
                     <span class="service-card-icon">🛡️</span>
                     <div>
-                        <a href="#">Blindage de porte</a>
+                        <a href="/services/blindage-porte">Blindage de porte</a>
                     </div>
                 </div>
 
                 <div class="service-card">
                     <span class="service-card-icon">⚙️</span>
                     <div>
-                        <a href="#">Remplacement de cylindre</a>
+                        <a href="/services/remplacement-cylindre">Remplacement de cylindre</a>
                     </div>
                 </div>
 
                 <div class="service-card">
                     <span class="service-card-icon">🔧</span>
                     <div>
-                        <a href="#">Réparation de serrure</a>
+                        <a href="/services/serrure-bloquee-cle-cassee">Réparation de serrure</a>
                     </div>
                 </div>
 
                 <div class="service-card">
                     <span class="service-card-icon">🏃</span>
                     <div>
-                        <a href="#">Porte claquée</a>
+                        <a href="/services/ouverture-porte">Porte claquée</a>
                         <p class="price">Intervention rapide</p>
                     </div>
                 </div>
@@ -494,7 +495,7 @@ import { galleryPreview } from "../../data/gallery";
                 <div class="service-card">
                     <span class="service-card-icon">🪟</span>
                     <div>
-                        <a href="#">Vitrier urgence</a>
+                        <a href="/services/vitrerie-urgence">Vitrier urgence</a>
                         <p class="price">Remplacement vitre</p>
                     </div>
                 </div>
@@ -581,5 +582,5 @@ import { galleryPreview } from "../../data/gallery";
             <span class="sep">|</span>
             <a href="./blog">Blog serrurerie</a>
         </div>
-    </main>
+</main>
 </BaseLayout>

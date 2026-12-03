@@ -2,8 +2,8 @@
 :root {
   --gold: #F5C518;
   --gold-light: #FFD94A;
-  --gold-dark: #C9A000;
-  --red: #E63946;
+  --gold-dark: #8A6A00;
+  --red: #D32F3F;
   --red-dark: #B52D38;
   --navy: #1A3A6B;
   --navy-light: #2453A3;
@@ -14,7 +14,7 @@
   --silver: #9CA3AF;
   --off-white: #F7F8FA;
   --white: #FFFFFF;
-  --green: #10B981;
+  --green: #0B7A55;
 
   --bg: #FFFFFF;
   --bg-alt: #F7F8FA;
@@ -340,11 +340,16 @@ img {
   flex-wrap: wrap;
 }
 
-.villes-bloc ul div {
+.villes-bloc ul > li.v-col {
+  display: flex;
+  flex: 1 1 100px;
+  padding: 0;
+}
+
+.villes-bloc ul > li.v-col > ul {
   display: flex;
   flex-direction: column;
   gap: .28rem;
-  flex: 1 1 100px;
 }
 
 .villes-bloc ul li {

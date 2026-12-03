@@ -1,28 +1,21 @@
 # Mise en production
 
-## 1. À corriger dans `src/data/company.ts` (fichier propre à l'entreprise, jamais écrasé par les envois)
+## 1. À vérifier dans `src/data/company.ts` (fichier propre à l'entreprise, jamais écrasé par les envois)
 
-Valeurs tirées de l'extrait Kbis du 26/07/2026 :
+Reporter fidèlement les informations de l'extrait Kbis (document à garder hors du dépôt) :
 
-```ts
-formeJuridique: 'SAS, société par actions simplifiée à associé unique',
-formeCourte: 'SASU',
-capital: '100 €',
-rcsGreffe: 'Bobigny',
-// adresse = le local commercial / bureau (20 rue Gambetta, Neuilly-sur-Marne) : on la garde pour le site et Google.
-// Le siège social (86 rue Voltaire, 93100 Montreuil) se règle dans src/data/about.ts (champ `siege`).
-```
-
-À compléter plus tard (champs vides = non affichés) : `mediateur` (médiateur de la consommation, obligatoire pour la vente aux consommateurs), `assurance`.
-Vérifier aussi : `dateCreation` (16/02/2026 = début d'activité, immatriculation au RCS le 20/02/2026) et `miseAJourLegale`.
+- `formeJuridique` / `formeCourte`, `capital`, `rcsGreffe`, `siren`, `siret`, `tva` ;
+- `adresse` : le local commercial affiché sur le site et sur Google ; le siège social, s'il est différent, se règle dans `src/data/about.ts` (champ `siege`) ;
+- `mediateur` (médiateur de la consommation, obligatoire pour la vente aux consommateurs) et `assurance` : à compléter ; un champ vide n'est pas affiché ;
+- `dateCreation` et `miseAJourLegale`.
 
 ## 2. Contenu à valider avant publication
 
-- Assureur : le mémoire technique cite ERGO France (attestation du 17/04/2026 au 31/12/2026), un ancien document cite AXA. `about.ts` affiche ERGO France ; vider `assureur` si doute. L'attestation expire le 31/12/2026 : à renouveler.
+- Assurance : vérifier le nom de l'assureur dans `about.ts` (vider `assureur` en cas de doute) et la date de fin de l'attestation en cours.
 - Annonces de démonstration (`demo-image`, `demo-html`) : à supprimer dans `src/data/announcements.ts`.
-- Clés Web3Forms : deux variables dans `.env` (modèle : `.env.example`) — `PUBLIC_WEB3FORMS_KEY_ACCUEIL` (formulaire de l'accueil) et `PUBLIC_WEB3FORMS_KEY_DEVIS` (page Devis). Sur GitHub : Settings → Secrets and variables → Actions → mêmes noms. Puis tester un envoi réel et la redirection vers `/pages/merci`.
-- Image de partage : remplacer `brand-logo.avif` (non lue par Facebook, WhatsApp) par un JPG/PNG 1200×630 et la passer en `ogImage` par défaut dans `BaseLayout.astro`.
-- Les liens Snapchat de l'ancien nom (Unlock Express) ont été retirés de l'en-tête et du pied de page.
+- Clés Web3Forms : voir le README (deux variables d'environnement). Tester un envoi réel pour chaque formulaire et la redirection vers `/pages/merci`.
+- Image de partage : un JPG/PNG de 1200×630 pour Facebook et WhatsApp (valeur `ogImage` par défaut dans `BaseLayout.astro`).
+- Réseaux et avis : `src/data/social.ts` (Snapchat, fiche Google Maps).
 
 ## 3. Déploiement GitHub Pages (Astro)
 
@@ -37,6 +30,6 @@ Vérifier aussi : `dateCreation` (16/02/2026 = début d'activité, immatriculati
 
 - Google Search Console : ajouter la propriété, envoyer `https://serrurerieatelierbati.fr/sitemap.xml`, demander l'indexation de l'accueil, de `/pages/entreprise` et d'une page service.
 - Test des résultats enrichis (LocalBusiness, FAQ, fil d'Ariane) sur l'accueil, une page service et une page ville.
-- PageSpeed sur l'accueil et un article (polices et icônes à héberger : voir la liste personnelle).
-- Fiche Google Business : même adresse que celle du site (20 rue Gambetta), mêmes horaires, lien vers le site.
+- PageSpeed sur l'accueil et un article (polices déjà hébergées ; les icônes Font Awesome sont encore chargées depuis un CDN).
+- Fiche Google Business : même adresse que celle du site, mêmes horaires, lien vers le site.
 - Vérifier que `/404` s'affiche pour une adresse inexistante.

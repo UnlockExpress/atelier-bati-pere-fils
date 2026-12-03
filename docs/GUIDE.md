@@ -12,6 +12,9 @@ Tout se fait dans des fichiers de données. Après chaque modification : `npm ru
 | infos légales, téléphone, adresse | `src/data/company.ts` |
 | textes du bandeau cookies | `src/data/cookie-config.ts` |
 | la carte Google | `src/data/maps.ts` |
+| Snapchat, lien des avis Google Maps | `src/data/social.ts` |
+| les images de la galerie | `src/data/gallery.ts` |
+| siège, assurance, marques (page entreprise) | `src/data/about.ts` |
 
 ## Articles
 
@@ -85,7 +88,7 @@ Les polices sont hébergées dans `public/font/` et déclarées dans `public/fon
 
 | Variable | Police | Usage |
 |---|---|---|
-| `--font-display` | Sniglet | titres h1 / h2 |
+| `--font-display` | Sniglet (une seule graisse, 400, utilisée pour toutes les demandes de gras) | titres h1 / h2 |
 | `--font-heading` | Arima | h3 à h6, menu, boutons, étiquettes |
 | `--font-body` | PT Sans Caption | texte courant |
 
@@ -96,3 +99,26 @@ Un article reste un simple fichier HTML dans `src/content/articles/` (+ une entr
 
 ## Galerie
 `src/data/gallery.ts` liste les images de `/pages/galerie` (et l'aperçu de l'accueil et de `/pages/intervention`). Pour ajouter une image : copier le fichier dans `public/img/`, puis ajouter un bloc (src, largeur/hauteur réelles, texte alternatif, légende, catégorie, page liée). Éviter les accents dans les noms de fichiers.
+
+
+## Réseaux sociaux et avis Google
+`src/data/social.ts` contient le lien Snapchat et celui de la fiche Google Maps. Ils alimentent le pied de page (icônes), les boutons « Voir / Laisser un avis », la page entreprise et les données structurées (`sameAs`). Vider une valeur la masque partout.
+
+## Zones et services cliquables
+- Les pastilles « Zones d'intervention » (Tarifs, Devis, Blog, Services) viennent du composant `src/components/ZoneChips.astro` : la liste `featured` donne les `slug` affichés ; ils doivent exister dans `src/data/zones*.ts`.
+- Les cartes « Nos services de serrurerie » renvoient vers `/services/<slug>` : toute la carte est cliquable.
+- Une ville citée dans un texte devient un lien en l'entourant de `<a href="/zones/<slug>">`.
+
+## Règles de design (uniformité)
+- Couleurs : modifier les variables `:root` (en-tête de `public/css/style.css`). Les couleurs d'action (rouge, vert, or foncé) ont été choisies pour respecter le contraste AA : ne pas les éclaircir.
+- Boutons : hauteur minimale 48 px (cible tactile), libellés « Appeler… », « WhatsApp », « Devis gratuit » identiques sur toutes les pages.
+- Titres : un seul h1 par page, puis h2, h3 sans saut de niveau. Sniglet pour h1/h2, Arima pour le reste.
+- Contenu principal dans une balise `<main>` ; icônes décoratives avec `aria-hidden="true"` ; images avec `alt`, `width` et `height`.
+- Les règles communes (typographie, focus visible, lien d'évitement, contrastes) sont dans `public/css/typography.css`.
+
+## Contrôles qualité
+```bash
+npm run build                      # doit finir sans erreur
+npm run preview                    # contrôle visuel : ordinateur et mobile (390 px)
+```
+Pour un audit d'accessibilité automatique : installer `axe-core` et l'exécuter dans le navigateur sur chaque page (aucune violation « serious » ou « critical » ne doit rester).

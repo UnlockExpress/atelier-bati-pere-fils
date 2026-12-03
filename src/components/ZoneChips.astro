@@ -1,0 +1,20 @@
+---
+/**
+ * Pastilles de zones d'intervention cliquables (une par page /zones/<slug> publiée).
+ * Ajouter une zone dans src/data/zones*.ts suffit : les slugs listés dans `featured` sont affichés ici.
+ */
+import { zones } from "../data/zones";
+
+const featured = [
+  "paris-8", "paris-15", "paris-16", "paris-17", "paris-20", "montreuil", "saint-denis",
+  "creteil", "vincennes", "neuilly-sur-marne", "seine-saint-denis-93", "val-de-marne-94",
+];
+const items = featured
+  .map((slug) => zones.find((z) => z.slug === slug && z.published))
+  .filter((z): z is NonNullable<typeof z> => Boolean(z));
+---
+
+<div class="zones-links">
+  {items.map((z) => <a href={`/zones/${z.slug}`}>Serrurier {z.name}</a>)}
+  <a href="/pages/intervention" class="all">→ Toutes nos zones d'intervention</a>
+</div>

@@ -5,7 +5,7 @@
   --primary: hsl(231, 48%, 20%);
   --primary-glow: hsl(231, 48%, 30%);
   --secondary: hsl(210, 16%, 30%);
-  --accent: hsl(217, 91%, 60%);
+  --accent: hsl(221, 83%, 42%);
   --card: hsl(0, 0%, 100%);
   --muted: hsl(210, 40%, 98%);
   --muted-foreground: hsl(210, 16%, 46%);
@@ -33,7 +33,7 @@
   --gray-300: #94a3b8;
   --gray-500: #64748b;
   --gray-700: #334155;
-  --success: #10b981;
+  --success: #0B7A55;
   --error: #ef4444;
   --radius: 12px;
   --radius-lg: 20px;
