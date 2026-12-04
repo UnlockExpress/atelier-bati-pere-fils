@@ -1,7 +1,7 @@
 
 import { company } from "./company";
 
-export type AnnouncementLayout = "image" | "html" | "banner";
+export type AnnouncementLayout = "image" | "html" | "banner" | "flyer";
 
 export type AnnouncementType = "info" | "promotion" | "urgence";
 
@@ -13,7 +13,8 @@ export interface AnnouncementCTA {
 export interface Announcement {
   id: string;
   title: string;
-  message: string;
+  /** Facultatif pour le layout « flyer » (image seule). */
+  message?: string;
   type: AnnouncementType;
   layout: AnnouncementLayout;
 
@@ -39,7 +40,8 @@ export interface Announcement {
  * SUPPRIMER : retirer le bloc.   DÉSACTIVER : `enabled: false`.
  * PLANIFIER : `startDate` / `endDate` au format "AAAA-MM-JJ" (ou null).
  * ORDRE     : aucune priorité — rotation automatique (nouvelle session = annonce suivante ; 1er passage = au hasard).
- * LAYOUT    : "banner" (fond coloré), "html" (fond clair), "image" (image en haut ; fichier dans public/img/announcements/).
+ * LAYOUT    : "banner" (fond coloré), "html" (fond clair), "image" (image en haut + texte ; fichier dans public/img/announcements/),
+ *              "flyer" (IMAGE SEULE, sans texte : affiche/flyer ; `title` = texte alternatif ; `cta` facultatif rend l'image cliquable).
  */
 export const announcements: Announcement[] = [
   {
@@ -65,6 +67,9 @@ export const announcements: Announcement[] = [
       href: "/pages/devis",
     },
   },
+  // Exemple « flyer » (image seule) — décommenter, déposer l'image dans public/img/announcements/ :
+  // { id: "flyer-hiver", title: "Offre d'hiver – serrurerie", type: "promotion", layout: "flyer", enabled: true,
+  //   image: "/img/announcements/flyer-hiver.webp", imageAlt: "Flyer : offre d'hiver", cta: { label: "Demander un devis", href: "/pages/devis" } },
   // ── DÉMOS pour tester les mises en page : à supprimer ou passer en `enabled: false` avant la mise en ligne ──
   {
     id: "demo-image",

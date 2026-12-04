@@ -1,19 +1,19 @@
 ---
 /** Carte d'un article sur la page blog. Le HTML reste celui qu'attendent blog.css et blog.js. */
 import type { Article } from "../lib/article-types";
-import { categories } from "../data/categories";
+import { categories, type CategoryId } from "../data/categories";
 import { articlePath } from "../lib/articles";
 
 interface Props {
   article: Article;
 }
 const { article } = Astro.props;
-const mainCategory = article.categories[0];
+const mainCategory: CategoryId = article.categories[0];
 // Texte interrogé par la barre de recherche du blog (minuscules, sans accents) :
 // titre (pondéré dans blog.js), extrait, description, catégories.
 const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const searchTitle = norm([article.title, article.cardTitle ?? ""].join(" "));
-const searchBody = norm([article.excerpt, article.description, article.breadcrumb, ...article.categories.map((c) => categories[c].label)].join(" "));
+const searchBody = norm([article.excerpt, article.description, article.breadcrumb, ...article.categories.map((c: CategoryId) => categories[c].label)].join(" "));
 // data-category : « nouveau » (si besoin) + toutes les catégories → utilisé par les filtres de blog.js
 const dataCategory = [...(article.isNew ? ["nouveau"] : []), ...article.categories].join(" ");
 ---

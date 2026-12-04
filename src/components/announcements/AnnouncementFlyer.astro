@@ -1,0 +1,31 @@
+---
+/**
+ * Annonce « flyer » : l'image seule, sans texte ni bouton (affiche, flyer, promo déjà mise en page).
+ * `title` sert de texte alternatif (accessibilité / SEO). Si `cta` est renseigné, toute l'image devient cliquable.
+ */
+import type { Announcement } from "../../data/announcements";
+
+interface Props {
+  announcement: Announcement;
+}
+const { announcement } = Astro.props;
+const alt = announcement.imageAlt || announcement.title;
+---
+
+<article class="announcement-flyer">
+  {announcement.image && (
+    announcement.cta ? (
+      <a href={announcement.cta.href} aria-label={announcement.cta.label || alt}>
+        <img src={announcement.image} alt={alt} loading="lazy" decoding="async" />
+      </a>
+    ) : (
+      <img src={announcement.image} alt={alt} loading="lazy" decoding="async" />
+    )
+  )}
+</article>
+
+<style>
+  .announcement-flyer { background: #fff; }
+  .announcement-flyer a { display: block; }
+  .announcement-flyer img { display: block; width: 100%; height: auto; max-height: 88vh; object-fit: contain; }
+</style>

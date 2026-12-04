@@ -5,6 +5,7 @@ import { announcements } from "../../data/announcements";
 import AnnouncementImage from "./AnnouncementImage.astro";
 import AnnouncementHtml from "./AnnouncementHtml.astro";
 import AnnouncementBanner from "./AnnouncementBanner.astro";
+import AnnouncementFlyer from "./AnnouncementFlyer.astro";
 ---
 
 <dialog
@@ -37,6 +38,10 @@ import AnnouncementBanner from "./AnnouncementBanner.astro";
 
         {announcement.layout === "html" && (
           <AnnouncementHtml announcement={announcement} />
+        )}
+
+        {announcement.layout === "flyer" && (
+          <AnnouncementFlyer announcement={announcement} />
         )}
 
         {announcement.layout === "banner" && (

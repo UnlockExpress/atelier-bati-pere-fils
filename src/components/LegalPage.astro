@@ -19,18 +19,18 @@ const { title, description, path, heading, intro, sommaire = [] } = Astro.props;
     <link rel="stylesheet" href="/css/mention.css" />
     <link
       rel="stylesheet"
-      href="/vendor/aos/aos.css"
+      href="/libs/aos/aos.css"
     />
     <script
       is:inline
-      src="/vendor/aos/aos.js"
+      src="/libs/aos/aos.js"
       defer
     ></script>
     <script is:inline src="/js/dataAOS.js" defer></script>
     <link rel="stylesheet" href="/css/special.css" />
   </Fragment>
 
-  <main id="main" class="mentions-legales">
+  <div id="main" role="main">
   <section class="hero">
     <div class="hero-badge">Disponible 24h/24 – 7j/7</div>
     <h1>
@@ -56,7 +56,7 @@ const { title, description, path, heading, intro, sommaire = [] } = Astro.props;
     </div>
   </section>
 
-
+  <div class="main-inner mentions-legales">
     <div class="ml-header" data-aos="zoom-in">
       <h2>{heading}</h2>
       <p class="ml-intro">{intro}</p>
@@ -64,7 +64,7 @@ const { title, description, path, heading, intro, sommaire = [] } = Astro.props;
 
     {sommaire.length > 0 && (
       <nav class="ml-sommaire" aria-label="Sommaire">
-        {sommaire.map((s) => (
+        {sommaire.map((s: { id: string; label: string }) => (
           <a href={`#${s.id}`}>{s.label}</a>
         ))}
       </nav>
@@ -73,5 +73,6 @@ const { title, description, path, heading, intro, sommaire = [] } = Astro.props;
     <slot />
 
     <p class="ml-maj">Dernière mise à jour : {company.miseAJourLegale}</p>
-  </main>
+    </div>
+  </div>
 </BaseLayout>
