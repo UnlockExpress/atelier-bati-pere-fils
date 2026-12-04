@@ -236,31 +236,32 @@ div.contact-btn {
 }
 
 /* ── Hamburger (mobile) ────────────────────────────────────── */
-.menu {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+/* Bouton « Rubriques de la FAQ » (mobile uniquement) */
+.menu.faq-menu {
+  display: none;
+  align-items: center;
+  gap: .55rem;
+  width: auto;
+  min-height: 44px; /* cible tactile minimale */
+  margin: 0 0 .75rem;
+  padding: .45rem .85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  font: 700 .85rem/1 var(--font-heading);
   cursor: pointer;
-  width: 32px;
-  padding: .4rem 0;
-  margin-bottom: 1rem;
 }
-.faq-menu .hamburger {
-  max-height: 4px;
-  background-color: #2453A3 !important;
+.faq-menu-bars {
+  width: 16px;
+  height: 12px;
+  background:
+    linear-gradient(currentColor 0 0) 0 0 / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) 0 50% / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) 0 100% / 100% 2px no-repeat;
 }
-
-.hamburger {
-  display: block;
-  height: 2px;
-  background: var(--dark);
-  border-radius: 2px;
-  transition: var(--transition);
-}
-
-.menu:hover .hamburger {
-  background: var(--navy-light);
-}
+.menu.faq-menu[aria-expanded="true"] { background: var(--navy); color: #fff; }
+.menu.faq-menu:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 /* ── Sidebar navigation ────────────────────────────────────── */
 .faq-links {
@@ -473,8 +474,8 @@ div.contact-btn {
 }
 
 @media (max-width: 768px) {
-  .menu {
-    display: flex;
+  .menu.faq-menu {
+    display: inline-flex;
   }
 
   .faq-container {

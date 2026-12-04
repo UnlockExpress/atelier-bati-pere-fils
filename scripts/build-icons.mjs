@@ -9,7 +9,7 @@ const roots = ["src", "public/js", "public/css"]; const files = [];
 (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else if (/\.(astro|ts|js|html|css)$/.test(f.name) && !p.endsWith("icons.css")) files.push(p); } })(roots[0]);
 for (const r of roots.slice(1)) (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else if (/\.(js|css|html)$/.test(f.name) && !p.endsWith("icons.css")) files.push(p); } })(r);
 const used = new Map(); // "style:name"
-const util = new Set(["fa-solid", "fa-regular", "fa-brands", "fa-fw", "fa-rotate-180", "fa-spin", "fa-lg", "fa-xs", "fa-sm", "fa-2x", "fa-3x"]);
+const util = new Set(["fa-solid","fa-regular","fa-brands","fa-fw","fa-rotate-180","fa-spin","fa-lg","fa-xs","fa-sm","fa-2x","fa-3x"]);
 for (const f of files) for (const m of fs.readFileSync(f, "utf8").matchAll(/class(?:Name)?=["'`]([^"'`]*\bfa[a-z]?\b[^"'`]*|[^"'`]*\bfa-[^"'`]*)["'`]/g)) {
   const toks = m[1].split(/\s+/); const style = toks.some((t) => t === "fa-brands" || t === "fab") ? "brands" : toks.some((t) => t === "fa-regular" || t === "far") ? "regular" : "solid";
   for (const t of toks) if (t.startsWith("fa-") && !util.has(t) && !/^fa-(\d|[2-9]x|spin|pulse|flip)/.test(t)) used.set(style + ":" + t.slice(3), 1);

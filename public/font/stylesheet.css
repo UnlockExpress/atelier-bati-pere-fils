@@ -17,7 +17,7 @@ html, body {
 /* Sniglet n'existe qu'en graisse 400 ici : la même police sert pour toutes les graisses demandées (pas de gras synthétique, pas de débordement). */
 @font-face {
   font-family: 'Sniglet';
-  src: url('sniglet-v18-latin_latin-ext-regular.woff2') format('woff2');
+  src: url('/font/sniglet-v18-latin_latin-ext-regular.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -25,7 +25,7 @@ html, body {
 
 @font-face {
   font-family: 'PT Sans Caption';
-  src: url('pt-sans-caption-v20-latin_latin-ext-regular.woff2') format('woff2');
+  src: url('/font/pt-sans-caption-v20-latin_latin-ext-regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -33,7 +33,7 @@ html, body {
 
 @font-face {
   font-family: 'PT Sans Caption';
-  src: url('pt-sans-caption-v20-latin_latin-ext-700.woff2') format('woff2');
+  src: url('/font/pt-sans-caption-v20-latin_latin-ext-700.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -41,7 +41,7 @@ html, body {
 
 @font-face {
   font-family: 'Arima';
-  src: url('arima-v7-latin_latin-ext-regular.woff2') format('woff2');
+  src: url('/font/arima-v7-latin_latin-ext-regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -49,7 +49,7 @@ html, body {
 
 @font-face {
   font-family: 'Arima';
-  src: url('arima-v7-latin_latin-ext-500.woff2') format('woff2');
+  src: url('/font/arima-v7-latin_latin-ext-500.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -57,7 +57,7 @@ html, body {
 
 @font-face {
   font-family: 'Arima';
-  src: url('arima-v7-latin_latin-ext-600.woff2') format('woff2');
+  src: url('/font/arima-v7-latin_latin-ext-600.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -65,7 +65,7 @@ html, body {
 
 @font-face {
   font-family: 'Arima';
-  src: url('arima-v7-latin_latin-ext-700.woff2') format('woff2');
+  src: url('/font/arima-v7-latin_latin-ext-700.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;

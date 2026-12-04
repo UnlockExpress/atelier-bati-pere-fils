@@ -10,4 +10,6 @@ export const delais = {
   reponseDevis: "48 h",
   reponseDevisPhrase: "Réponse sous 48 h",
   reponseDevisCourt: "Réponse < 48 h",
+  /** Mention de bas de page. */
+  mentionEstimatif: "Disponibilité et délai estimatifs, précisés lors de votre demande selon le secteur et la circulation.",
 };

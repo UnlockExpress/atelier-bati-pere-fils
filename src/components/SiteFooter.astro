@@ -1,24 +1,30 @@
 ---
 import { reviewStats } from "../data/reviews";
 import { company } from "../data/company";
-
-import { getZones, zonePath } from "../lib/landing";
+import { social } from "../data/social";
+import { delais } from "../data/delais";
+import { getZone, zonePath } from "../lib/landing";
+import { getArticles, articlePath } from "../lib/articles";
 import { servicesFor } from "../data/services";
 import CookieSettingsButton from "./cookies/CookieSettingsButton.astro";
 
 const googleMapsAvis = reviewStats.mapsUrl;
-import { social } from "../data/social";
 const services = servicesFor("inFooter");
-// Zones mises en avant dans le pied de page ; la liste complète (liens inclus) est sur /pages/intervention.
-const featured = ["paris-8", "paris-15", "paris-16", "paris-17", "paris-20", "montreuil", "neuilly-sur-marne", "saint-denis", "creteil", "vincennes", "seine-saint-denis-93", "val-de-marne-94"];
-const featuredZones = featured.map((slug) => getZones().find((z) => z.slug === slug)).filter((z) => z !== undefined);
-const zones = [
-  "Paris (1er – 20e)",
-  "92 – Hauts‑de‑Seine",
-  "93 – Seine‑St‑Denis",
-  "94 – Val‑de‑Marne",
-  "91 / 78 / 95",
-];
+const articles = getArticles().slice(0, 6);
+
+// Zones du pied de page (accordéon par département). La liste complète est sur /pages/intervention.
+// Les slugs absents sont ignorés ; ajouter une ville = ajouter son slug ici.
+const groups = [
+  { titre: "Paris intra-muros (1er – 20e)", all: { slug: "", label: "Toutes les zones" }, slugs: ["paris-8", "paris-15", "paris-16", "paris-17", "paris-20"] },
+  { titre: "92 – Hauts-de-Seine", all: { slug: "hauts-de-seine-92", label: "Tout le 92" }, slugs: ["boulogne-billancourt", "nanterre", "neuilly-sur-seine", "levallois-perret", "courbevoie", "issy-les-moulineaux", "asnieres-sur-seine", "colombes", "rueil-malmaison"] },
+  { titre: "93 – Seine-Saint-Denis", all: { slug: "seine-saint-denis-93", label: "Tout le 93" }, slugs: ["montreuil", "saint-denis", "bobigny", "pantin", "bondy", "noisy-le-grand", "neuilly-sur-marne", "rosny-sous-bois", "aubervilliers", "drancy"] },
+  { titre: "94 – Val-de-Marne", all: { slug: "val-de-marne-94", label: "Tout le 94" }, slugs: ["creteil", "vincennes", "saint-maur-des-fosses", "champigny-sur-marne", "vitry-sur-seine", "ivry-sur-seine", "maisons-alfort", "fontenay-sous-bois"] },
+  { titre: "78 / 91 / 95 et plus", all: { slug: "", label: "Toutes les zones" }, slugs: ["versailles", "argenteuil", "cergy", "yvelines-78", "val-d-oise-95"] },
+].map((g) => ({
+  ...g,
+  zones: g.slugs.map((slug) => getZone(slug)).filter((z) => z !== undefined),
+  allHref: g.all.slug ? zonePath(g.all.slug) : "/pages/intervention",
+}));
 ---
 
 <!-- Avant footer -->
@@ -38,95 +44,82 @@ const zones = [
 </aside>
 
 <footer class="footer">
-  <div class="footer-top">
-    <div class="footer-col">
-      <h2 class="footer-title">{company.nom}</h2>
-      <p>
-        Spécialiste du dépannage d'urgence en serrurerie et vitrerie.
-        <br />
-        Service professionnel 24h/24 et 7j/7 à Paris et Île‑de‑France.
-      </p>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <h2 class="footer-title"><i class="fa-solid fa-key" aria-hidden="true"></i> {company.nom}</h2>
+        <p>
+          Spécialiste du dépannage d'urgence en serrurerie et vitrerie. Service professionnel 24h/24 et 7j/7 à Paris
+          et en Île-de-France.
+        </p>
+        <ul class="footer-badges">
+          <li><i class="fa-solid fa-shield" aria-hidden="true"></i> Assuré RC Pro</li>
+          <li><i class="fa-solid fa-euro" aria-hidden="true"></i> Devis avant intervention</li>
+        </ul>
+      </div>
+
+      <nav class="footer-col" aria-label="Nos services">
+        <h2 class="footer-title"><i class="fa-solid fa-gear" aria-hidden="true"></i> Nos services</h2>
+        <ul class="footer-links footer-links-2">
+          {services.map((s) => (
+            <li>{s.href ? <a href={s.href}>{s.name}</a> : s.name}</li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Zones d'intervention">
+        <h2 class="footer-title"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Zones d'intervention</h2>
+        <div class="footer-zones">
+          {groups.map((g) => (
+            <details class="footer-zone" open={false}>
+              <summary>{g.titre}</summary>
+              <ul class="footer-links">
+                {g.zones.map((z) => (
+                  <li><a href={zonePath(z.slug)}>{z.name}</a></li>
+                ))}
+                <li><a class="footer-all" href={g.allHref}>{g.all.label} →</a></li>
+              </ul>
+            </details>
+          ))}
+        </div>
+        <a class="footer-pill" href="/pages/intervention"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Toutes nos zones</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Conseils et actualités">
+        <h2 class="footer-title"><i class="fa-regular fa-newspaper" aria-hidden="true"></i> Conseils &amp; actualités</h2>
+        <ul class="footer-links">
+          {articles.map((a) => (
+            <li><a href={articlePath(a.slug)}>{a.cardTitle ?? a.title}</a></li>
+          ))}
+          <li><a class="footer-all" href="/pages/blog">Tous les articles →</a></li>
+        </ul>
+      </nav>
     </div>
 
-    <div class="footer-col">
-      <h2 class="footer-title">Nos Services</h2>
-      <ul>
-        {services.map((s) => (
-          <li>{s.href ? <a href={s.href}>{s.name}</a> : s.name}</li>
-        ))}
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h2 class="footer-title">Zones d’intervention</h2>
-      <ul>
-        {zones.map((z) => (
-          <li>{z}</li>
-        ))}
-        {featuredZones.map((z) => (
-          <li><a href={zonePath(z.slug)}>Serrurier {z.name}</a></li>
-        ))}
-        <li><a href="/pages/intervention"><strong>Toutes nos zones ➝</strong></a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h2 class="footer-title">Informations</h2>
-      <ul>
-        <li>
-          <a href="/pages/entreprise">L'entreprise</a>
-        </li>
-        <li>
-          <a href="/pages/galerie">Galerie photos</a>
-        </li>
-        <li>
-          <a href="/pages/mention">Mentions légales</a>
-        </li>
-        <li>
-          <a href="/pages/confidentialite">Politique de confidentialité</a>
-        </li>
-        <li>
-          <a href="/pages/cgv">Conditions générales de vente</a>
-        </li>
-        <li>
-          <a href="/#contact">Contact</a>
-        </li>
-        <li>
-          <CookieSettingsButton label="Gérer mes cookies" />
-        </li>
-        <li>Disponible 7j/7 - 24h/24</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
     <div class="footer-social">
-      <a href={`mailto:${company.email}`}>
-        <i class="envelope fa-solid fa-envelope" aria-hidden="true"></i>
-        <span class="sr-only">E-mail</span>
-      </a>
+      <a class="footer-pill" href={`tel:${company.telephoneLien}`}><i class="fa-solid fa-phone" aria-hidden="true"></i> {company.telephone}</a>
+      <a class="footer-pill" href={`mailto:${company.email}`}><i class="fa-solid fa-envelope" aria-hidden="true"></i> E-mail</a>
       {social.snapchat && (
-        <a href={social.snapchat} target="_blank" rel="noopener noreferrer" aria-label="Snapchat Atelier Bati">
-          <i class="fa-brands fa-snapchat" aria-hidden="true"></i>
-        </a>
+        <a class="footer-pill" href={social.snapchat} target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-snapchat" aria-hidden="true"></i> Snapchat</a>
       )}
-      {social.googleMaps && (
-        <a href={social.googleMaps} target="_blank" rel="noopener noreferrer" aria-label="Fiche Google Maps et avis">
-          <i class="fa-brands fa-google" aria-hidden="true"></i>
-        </a>
-      )}
+      <a class="footer-pill" href={googleMapsAvis} target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-star" aria-hidden="true"></i> Voir les avis · 5.0/5</a>
+      <a class="footer-pill" href={googleMapsAvis} target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-comment" aria-hidden="true"></i> Laisser un avis</a>
     </div>
-    <div class="rights">
-      © 2026 {company.nom} – {company.formeCourte} – SIRET {company.siret}. Tous
-      droits réservés.
+
+    <div class="footer-legal">
+      <p class="rights">
+        © {new Date().getFullYear()} {company.nom} – {company.formeCourte} – SIRET {company.siret}. Tous droits réservés.
+      </p>
+      <ul class="footer-legal-links">
+        <li><a href="/pages/entreprise">L'entreprise</a></li>
+        <li><a href="/pages/galerie">Galerie</a></li>
+        <li><a href="/pages/mention">Mentions légales</a></li>
+        <li><a href="/pages/confidentialite">Confidentialité</a></li>
+        <li><a href="/pages/cgv">CGV</a></li>
+        <li><CookieSettingsButton label="Cookies" /></li>
+      </ul>
     </div>
-    <div class="footer-reviews">
-      <strong>
-        <span class="stars">★★★★★</span>5.0/5
-      </strong>{" "}
-      —<a href={googleMapsAvis}>Voir les avis</a> •{" "}
-      <a href={googleMapsAvis}>Laisser un avis</a>
-    </div>
+    <p class="footer-note">{delais.mentionEstimatif}</p>
   </div>
 </footer>
 

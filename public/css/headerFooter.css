@@ -357,102 +357,6 @@
 }
 
 /* =============================================
-   FOOTER
-   ============================================= */
-.footer {
-  background: var(--black);
-  color: rgba(255, 255, 255, .78);
-  font-family: var(--font-heading) !important;
-  padding: 4rem clamp(1rem, 4vw, 2.5rem) 2rem;
-}
-
-.footer-top {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 2.5rem;
-  margin-bottom: 2.5rem;
-  padding-bottom: 2.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, .08);
-}
-
-.footer-col h3,
-.footer-col h2.footer-title {
-  color: var(--gold);
-  font-size: .97rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-}
-
-.footer-col p {
-  font-size: .86rem;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, .55);
-}
-
-.footer-col ul li {
-  margin-bottom: .38rem;
-}
-
-.footer-col ul li,
-.footer-col ul li a {
-  font-size: .86rem;
-  color: rgba(255, 255, 255, .55);
-}
-
-.footer-col ul li a:hover {
-  color: var(--gold);
-}
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.footer-social a {
-  font-size: 1.25rem;
-  margin-right: .7rem;
-  color: rgba(255, 255, 255, .55);
-  transition: var(--transition);
-}
-
-.footer-social a:hover {
-  color: var(--gold);
-}
-
-i.snap {
-  color: #FFFC00;
-}
-
-.envelope {
-  color: var(--gold);
-}
-
-.rights {
-  font-size: .8rem;
-  color: rgba(255, 255, 255, .35);
-}
-
-.footer-reviews {
-  font-size: .83rem;
-  color: rgba(255, 255, 255, .55);
-}
-
-.footer-reviews .stars {
-  color: #F59E0B;
-}
-
-.footer-reviews a {
-  color: var(--gold);
-}
-
-.footer-reviews a:hover {
-  text-decoration: underline;
-}
-
-/* =============================================
    NAV FLOTTANTS
    ============================================= */
 .nav-buttons {
@@ -506,30 +410,9 @@ i.snap {
 /* =============================================
    RESPONSIVE
    ============================================= */
-@media (max-width:1100px) {
-  .footer-top {
-    grid-template-columns: 1fr 1fr;
-  }
-}
 
-
-@media (max-width:768px) {
-  .footer-top {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    text-align: center;
-  }
-}
 
 @media (max-width:480px) {
-  .footer-top {
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-
   .badge {
     font-size: .7rem !important;
   }

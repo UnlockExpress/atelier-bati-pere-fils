@@ -26,7 +26,7 @@ const {
   path,
   current,
   home = false,
-  ogImage = `${company.url}/brand-logo.png`,
+  ogImage = `${company.url}/brand-logo.avif`,
   noindex = false,
   ogType = "website",
 } = Astro.props;
@@ -88,6 +88,7 @@ const breadcrumbLd =
 
     <!-- headerFooter.css reste en dernier : il surcharge les CSS de page, comme avant la migration -->
     <link rel="stylesheet" href="/css/headerFooter.css" />
+    <link rel="stylesheet" href="/css/footer.css" />
     <script is:inline src="/js/headerFooter.js" defer></script>
   </head>
 

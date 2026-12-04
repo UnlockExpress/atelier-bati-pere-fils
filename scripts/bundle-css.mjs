@@ -1,4 +1,4 @@
-// Après `astro build` : fusionne, par page, les feuilles de style locales (/css/*.css, /font/stylesheet.css)
+// Après `astro build` : fusionne, par page, les feuilles de style locales (/css/, /font/, /vendor/aos/, /_astro/)
 // en UN seul fichier minifié (ordre de chargement conservé = cascade identique).
 // Les pages qui chargent le même ensemble partagent le même fichier (mis en cache par le navigateur).
 import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto";
@@ -6,7 +6,7 @@ import { bundle } from "lightningcss";
 const dist = path.resolve("dist");
 const htmlFiles = []; (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (p.endsWith(".html")) htmlFiles.push(p); } })(dist);
 const linkRe = /<link\b[^>]*>/g;
-const isLocalSheet = (tag) => /rel=["']?stylesheet/.test(tag) && /href=["'](\/(?:css\/[^"']+|font\/stylesheet)\.css)["']/.test(tag);
+const isLocalSheet = (tag) => /rel=["']?stylesheet/.test(tag) && /href=["']\/(?:css\/[^"']+|font\/stylesheet|vendor\/aos\/aos|_astro\/[^"']+)\.css["']/.test(tag);
 const hrefOf = (tag) => /href=["']([^"']+)["']/.exec(tag)[1];
 const cache = new Map(); let before = 0, after = 0, pages = 0;
 for (const f of htmlFiles) {

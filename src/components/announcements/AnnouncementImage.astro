@@ -17,13 +17,13 @@ const { announcement } = Astro.props;
         href={announcement.cta.href}
         aria-label={announcement.cta.label}
       >
-        <img
+        <img loading="lazy" decoding="async"
           src={announcement.image}
           alt={announcement.imageAlt ?? announcement.title}
         />
       </a>
     ) : (
-      <img
+      <img loading="lazy" decoding="async"
         src={announcement.image}
         alt={announcement.imageAlt ?? announcement.title}
       />

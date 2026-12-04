@@ -220,7 +220,7 @@ main,
   margin-top: 2px;
 }
 
-.service-card a {
+.service-card a:not(.btn) {
   color: var(--foreground);
   font-weight: 600;
   font-size: 15px;
@@ -230,7 +230,7 @@ main,
   transition: color 0.2s;
 }
 
-.service-card a:hover {
+.service-card a:not(.btn):hover {
   color: var(--accent);
 }
 

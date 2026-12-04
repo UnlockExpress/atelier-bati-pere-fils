@@ -137,7 +137,6 @@ export function enhanceArticle(source: string, options: EnhanceOptions): Enhance
   };
 
   const out: (string | null)[] = tokens.map((t) => t.raw);
-  const closeOf = new Map<number, string>(); // index de fermeture de titre → balise de remplacement
 
   for (const b of blocks) {
     const isBlockTag = b.name === "div" || b.name === "section";

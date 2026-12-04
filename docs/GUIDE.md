@@ -159,3 +159,7 @@ Pour un audit d'accessibilité automatique : installer `axe-core` et l'exécuter
 - **Nouvelle icône** : l'utiliser normalement (`<i class="fa-solid fa-nom"></i>`), puis régénérer `icons.css` :
   `npm i --no-save @fortawesome/fontawesome-free@6.5.2 && node scripts/build-icons.mjs` (le fichier est généré : ne pas l'éditer à la main). Une icône oubliée s'affiche invisible.
 - **CSS fusionnées** : `npm run build` lance `astro build` puis `scripts/bundle-css.mjs`, qui regroupe par page toutes les feuilles `/css/*.css` en un seul fichier minifié (même ordre, même rendu). Les fichiers de `public/css/` restent la source à modifier.
+- **Images responsives** : après le build, `scripts/responsive-images.mjs` génère des variantes 400/800/1200 px dans `dist/` et ajoute `srcset`, `sizes`, `width`, `height` à chaque `<img>` de `/img/` et `/galerie/`. Les originaux de `public/` ne changent pas : déposez simplement une image correcte (WebP/AVIF, ≤ 1600 px de large, nom en minuscules sans accent ni espace).
+- **Garde-fou** : `scripts/check-dist.mjs` fait échouer le build si une page contient « undefined », « [object Object] » ou « NaN ».
+- **TypeScript** : `npm run check` (astro check) doit afficher 0 erreur.
+- **Dossiers à publier** : tout le dépôt, y compris `public/vendor/` (animation AOS) et `.nojekyll` (fichier vide qui dit à GitHub Pages de ne pas traiter le site avec Jekyll ; sans lui, les dossiers commençant par `_`, comme `_astro/`, ne seraient pas servis).

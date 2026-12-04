@@ -181,37 +181,7 @@ body {
 
 
 
-/*footer*/
-.footer {
-    height: max-content;
-    width: 100%;
-    align-content: center;
-    box-shadow: 5px -10px 20px #111;
-    background-color: var(--black);
-    padding: 15px 0;
-    color: var(--white);
-    position: absolute;
-    bottom: 0;
-}
 
-.footer>.container {
-    text-align: center;
-    font-family: 'Courier New', Courier, monospace;
-    font-weight: 600;
-    font-size: 1.1rem;
-}
-
-.footer>.container p a {
-    color: #eab308;
-    transition: background .3s ease-in-out;
-    padding: 10px 20px;
-    border-radius: 20px;
-    word-wrap: break-word;
-
-    &:hover {
-       color: #b08400;
-    }
-}
 
 
 /*FORM*/

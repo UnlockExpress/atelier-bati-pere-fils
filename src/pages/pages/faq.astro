@@ -31,7 +31,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             src="/vendor/aos/aos.js"
             defer
         ></script>
-        <script is:inline src="/js/dataAOS.JS" defer></script>
+        <script is:inline src="/js/dataAOS.js" defer></script>
         <script is:inline src="/js/faq.js" defer></script>
     </Fragment>
 
@@ -70,15 +70,11 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
     <!-- FAQ -->
     <section class="faq" id="faq">
-        <div class="menu faq-menu">
-            <span class="hamburger"></span>
-            <span class="hamburger"></span>
-            <span class="hamburger"></span>
-        </div>
+        <button type="button" class="menu faq-menu" aria-controls="faq-links"><span class="faq-menu-bars" aria-hidden="true"></span><span>Rubriques de la FAQ</span></button>
         <div class="faq-container">
-            <div class="faq-links" data-aos="fade-right">
-                <a onclick="faqDisplay('#home')" href="#home" class="active" aria-label="Accueil de la FAQ">
-                    <i class="fa-solid fa-home"> </i>{" "}
+            <div class="faq-links" id="faq-links" data-aos="fade-right">
+                <a onclick="faqDisplay('#home')" href="#home" class="active">
+                    <i class="fa-solid fa-home" aria-hidden="true"></i> Accueil{" "}
                 </a>
                 <a
                     onclick="faqDisplay('#serrurier-paris')"

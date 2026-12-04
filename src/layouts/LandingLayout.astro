@@ -32,13 +32,13 @@ const jsonLd: object[] = [
       item: new URL(c.path ?? path, company.url).href,
     })),
   },
-  ...schemas.map((s) => ({ "@context": "https://schema.org", ...s })),
+  ...schemas.map((s: object) => ({ "@context": "https://schema.org", ...s })),
   ...(faq.length
     ? [
         {
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: faq.map((f) => ({
+          mainEntity: faq.map((f: { q: string; a: string }) => ({
             "@type": "Question",
             name: f.q,
             acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -86,7 +86,7 @@ const scripts = jsonLd.map((d) => JSON.stringify(d).replace(/</g, "\\u003c"));
         faq.length > 0 && (
           <section class="landing-section" aria-labelledby="faq-title">
             <h2 id="faq-title">Questions fréquentes</h2>
-            {faq.map((f) => (
+            {faq.map((f: { q: string; a: string }) => (
               <details class="landing-faq">
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>

@@ -7,15 +7,19 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/bundle-css.mjs",
+    "build": "astro build && node scripts/bundle-css.mjs && node scripts/responsive-images.mjs && node scripts/check-dist.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "article:new": "node scripts/new-article.mjs"
+    "article:new": "node scripts/new-article.mjs",
+    "check": "astro check"
   },
   "dependencies": {
     "astro": "^7.4.13"
   },
   "devDependencies": {
-    "lightningcss": "^1.33.0"
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.7",
+    "lightningcss": "^1.33.0",
+    "typescript": "^6.0.3"
   }
 }

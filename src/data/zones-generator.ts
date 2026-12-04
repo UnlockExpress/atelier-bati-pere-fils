@@ -9,7 +9,7 @@ import { communes, departements } from "./zones-communes";
 import { delais } from "./delais";
 
 const hash = (s: string): number => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-const pick = <T,>(arr: T[], seed: number): T => arr[seed % arr.length];
+const pick = <T,>(arr: T[], seed: number): T => arr[(seed >>> 0) % arr.length];
 
 /** « à Paris 3e », « au Blanc-Mesnil », « aux Lilas ». */
 export const prep = (name: string): string =>
@@ -46,7 +46,7 @@ function cityZone(code: string, name: string, slug: string, cps: string, sibling
       "Après une tentative d'effraction, nous sécurisons d'abord l'accès (fermeture provisoire si besoin), puis proposons une remise en état durable et, si vous le souhaitez, un renforcement de la porte.",
       "Pour les copropriétés, syndics et agences, nous intervenons sur les portes d'entrée, les parties communes, les boîtes aux lettres et les serrures de caves, avec facture détaillée pour votre gestionnaire.",
     ],
-    h >> 3,
+    h >>> 3,
   );
   const second = pick(
     [
@@ -54,7 +54,7 @@ function cityZone(code: string, name: string, slug: string, cps: string, sibling
       "Particuliers, commerçants, entreprises et syndics : chaque demande reçoit un devis annoncé avant l'intervention, sans frais cachés.",
       "Selon la situation, nous proposons la réparation, le remplacement ou le renforcement : serrure multipoints, cylindre de sécurité, cornières anti-pince, blindage de porte.",
     ],
-    h >> 5,
+    h >>> 5,
   );
   const nearby = siblings.filter((s) => s !== slug);
   const start = h % Math.max(nearby.length, 1);

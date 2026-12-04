@@ -18,7 +18,7 @@ import { enhanceArticle } from "../lib/article-enhance";
 import { resolvePrices } from "../lib/price-tokens";
 import { articleLinkRules } from "../data/article-links";
 import { getServicePages, getZones, servicePath, zonePath } from "../lib/landing";
-import { categories } from "../data/categories";
+import { categories, type CategoryId } from "../data/categories";
 
 interface Props {
   article: Article;
@@ -120,7 +120,7 @@ const jsonLdScripts = jsonLd.map((data) => JSON.stringify(data).replace(/</g, "\
     <article class="article">
       <header class="article-head">
         <p class="article-cats">
-          {article.categories.map((c) => <a class={`tag-cat ${c}`} href={`/pages/blog?cat=${c}`}>{categories[c].label}</a>)}
+          {article.categories.map((c: CategoryId) => <a class={`tag-cat ${c}`} href={`/pages/blog?cat=${c}`}>{categories[c].label}</a>)}
         </p>
         <h1 class="article-name">{article.title}</h1>
         <p class="article-byline">
