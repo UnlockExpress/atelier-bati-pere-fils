@@ -20,8 +20,8 @@
 .nf-card { display: block; padding: 18px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; text-decoration: none; color: #0f172a; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
 .nf-card:hover { transform: translateY(-3px); border-color: #1a3a6b; box-shadow: 0 10px 24px rgba(15, 23, 42, .1); }
 .nf-card strong { display: block; margin-bottom: 4px; font-size: 16px; }
-.nf-card span { color: #64748b; font-size: 14px; }
-.nf-more { margin-top: 26px; color: #64748b; font-size: 14px; }
+.nf-card span { color: #586579; font-size: 14px; }
+.nf-more { margin-top: 26px; color: #586579; font-size: 14px; }
 .nf-more a { color: #1a3a6b; }
 .nf .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media (max-width: 760px) { .nf-grid { grid-template-columns: 1fr 1fr; } }

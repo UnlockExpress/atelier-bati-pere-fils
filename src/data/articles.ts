@@ -1,4 +1,5 @@
 import type { Article } from "../lib/article-types";
+import { euro, fromPrice } from "./pricing";
 
 /**
  * REGISTRE DES ARTICLES : source unique des métadonnées du blog.
@@ -661,7 +662,7 @@ export const articles: Article[] = [
     seoTitle: "Prix d'un serrurier à Paris en 2026 : tarifs réels",
     cardTitle: "Serrurier prix : combien coûte un dépannage en 2026 ?",
     breadcrumb: "Prix serrurier Paris 2026",
-    description: "Pourquoi un dépannage coûte 90 € ou plus de 500 € : tarifs réels en Île-de-France, ouverture, cylindre, multipoints, et pièges à éviter.",
+    description: `Pourquoi un dépannage démarre à ${euro(fromPrice("porte-claquee"))} : tarifs réels en Île-de-France, ouverture, cylindre, multipoints et pièges à éviter.`,
     excerpt: "Tous les prix serrurier 2026 détaillés : ouverture, cylindre, multipoints. Jour et nuit. Comment éviter les arnaques.",
     date: "2026-02-26",
     readingTime: 10,

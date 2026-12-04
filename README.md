@@ -30,7 +30,7 @@ Tout le contenu courant se change dans `src/data/` sans toucher au code. Le dét
 | Publier un article | `npm run article:new` (voir `docs/ARTICLES.md`) |
 | Gérer les avis clients | `src/data/reviews.ts` |
 | Gérer les annonces de l'accueil | `src/data/announcements.ts` |
-| Ajouter une image à la galerie | `src/data/gallery.ts` |
+| Ajouter une image à la galerie | déposer le fichier dans `public/galerie/<catégorie>/` |
 | Modifier Snapchat / lien Google Maps | `src/data/social.ts` |
 | Changer les polices | `public/font/stylesheet.css` (variables `--font-display`, `--font-heading`, `--font-body`) |
 

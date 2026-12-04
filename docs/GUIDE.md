@@ -13,7 +13,7 @@ Tout se fait dans des fichiers de données. Après chaque modification : `npm ru
 | textes du bandeau cookies | `src/data/cookie-config.ts` |
 | la carte Google | `src/data/maps.ts` |
 | Snapchat, lien des avis Google Maps | `src/data/social.ts` |
-| les images de la galerie | `src/data/gallery.ts` |
+| les images de la galerie | dossier `public/galerie/` (+ `src/data/gallery-meta.json`) |
 | siège, assurance, marques (page entreprise) | `src/data/about.ts` |
 
 ## Articles
@@ -98,7 +98,13 @@ Pour changer une police : remplacer les fichiers woff2, adapter le `@font-face` 
 Un article reste un simple fichier HTML dans `src/content/articles/` (+ une entrée dans `src/data/articles.ts`). À la construction, `src/lib/article-enhance.ts` ajoute seul : un seul h1, des h2/h3 propres avec ancres, un sommaire, des tableaux accessibles, des images en chargement différé, des liens internes vers les prestations et villes (règles dans `src/data/article-links.ts`). Le style est dans `public/css/article-body.css`. Écrire le contenu avec des `<h2>` pour les sections et des `<h3>` pour les sous-parties.
 
 ## Galerie
-`src/data/gallery.ts` liste les images de `/pages/galerie` (et l'aperçu de l'accueil et de `/pages/intervention`). Pour ajouter une image : copier le fichier dans `public/img/`, puis ajouter un bloc (src, largeur/hauteur réelles, texte alternatif, légende, catégorie, page liée). Éviter les accents dans les noms de fichiers.
+**Ajouter une image : déposer le fichier dans le bon dossier, c'est tout.**
+
+- Dossiers : `public/galerie/serrurerie/`, `securite/`, `metallerie/`, `entreprise/` (le nom du dossier = la catégorie / le filtre). Créer un nouveau dossier crée une nouvelle catégorie.
+- Formats : avif, webp, jpg, png. Largeur/hauteur détectées automatiquement ; éviter accents et espaces dans le nom du fichier.
+- Titre et texte alternatif : déduits du nom de fichier (`porte-blindee.webp` → « Porte blindée »).
+- Pour personnaliser (titre, alt, page liée, ordre, aperçu accueil) : ajouter une entrée `"dossier/fichier.webp"` dans `src/data/gallery-meta.json` (voir l'exemple `_aide`). Facultatif.
+- Aperçu de l'accueil : `"apercu": true` (4 maximum).
 
 
 ## Réseaux sociaux et avis Google
@@ -131,3 +137,17 @@ Pour un audit d'accessibilité automatique : installer `axe-core` et l'exécuter
 - Pour **ajouter une commune** : ajouter une ligne dans `zones-communes.ts`, puis `npm run build`. Elle apparaît aussi dans le sitemap. N'oubliez pas de l'ajouter à la liste affichée sur `/pages/intervention`.
 - Pour **rédiger une page à la main** (quartiers, repères locaux, rues, interventions réelles) : créer l'entrée dans `zones.ts` / `zones-extra.ts` avec le **même slug** ; elle remplace la page générée. C'est ce qui fait le mieux ressortir une page dans Google : à faire en priorité pour les villes les plus importantes.
 - Les pages générées n'utilisent que des faits vérifiables (nom, département, codes postaux, prestations, tarifs, délais).
+
+
+## Prix : un seul endroit
+
+- Grille et prix « à partir de » : `src/data/pricing.ts`. Ne jamais écrire un montant en dur dans une page, une FAQ ou un composant.
+- FAQ (`faq.astro`) : utiliser `{f("id")}` (ex. `{f("cylindre-standard")}`) ; le JSON-LD est résolu automatiquement.
+- Articles de blog (`src/content/articles/*.html`) : jetons résolus au build : `{{jour:id}}` / `{{nuit:id}}` (fourchettes de la grille, nuit calculée), `{{from:id}}` (« dès X€ »), `{{p:clé}}` (valeur définie dans `src/data/article-prices.ts`, pour les prestations hors grille).
+- Descriptions d'articles (`articles.ts`) : `euro(fromPrice("id"))`.
+- Un id inconnu fait échouer le build avec un message clair.
+- Limite : quelques montants cités au fil du texte des articles (hors tableaux et encarts) restent écrits en toutes lettres ; à convertir progressivement en jetons.
+
+## Villes à fort potentiel (SEO approfondi)
+
+`src/data/zones-premium.ts` : fiches longues (texte local, sections H2, FAQ propre à la ville, voisines). Même slug qu'une fiche existante = remplacement ; slug de `zones-communes.ts` = remplace la fiche générée. Règle : repères locaux vérifiables uniquement, aucune intervention inventée. Pour ajouter une ville : copier un bloc existant.

@@ -51,7 +51,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <i class="fa-brands fa-whatsapp"></i>
         WhatsApp
       </a>
-      <a href="./devis">
+      <a href="/pages/devis">
         <i class="fa-solid fa-calculator"></i>
         Devis Gratuit
       </a>
@@ -251,7 +251,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   </section>
 
   <!--MAIN-->
-    <section>
+    <div class="main-inner">
+<section>
       <h2 class="section-title">
         <span class="section-icon">🔑</span>
         Nos services de serrurerie
@@ -313,7 +314,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <div class="service-card">
           <span class="service-card-icon">🔲</span>
           <div>
-            <a href="../index">Double vitrage</a>
+            <a href="/services/vitrerie-urgence">Double vitrage</a>
           </div>
         </div>
       </div>
@@ -401,11 +402,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     </section>
 
     <div class="links-row">
-      <a href="../index?#avis">Avis clients</a>
+      <a href="/#avis">Avis clients</a>
       <span class="sep">|</span>
-      <a href="./devis">Devis gratuit</a>
+      <a href="/pages/devis">Devis gratuit</a>
       <span class="sep">|</span>
-      <a href="./blog">Blog serrurerie</a>
+      <a href="/pages/blog">Blog serrurerie</a>
     </div>
+</div>
 </div>
 </BaseLayout>

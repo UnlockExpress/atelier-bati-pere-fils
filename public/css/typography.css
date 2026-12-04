@@ -32,7 +32,7 @@ img { max-width: 100%; height: auto; }
 .zones-intro a { color: var(--primary-light, #2563eb); text-decoration: underline; text-underline-offset: 3px; }
 .zones-links a:not(.all):hover { border-color: var(--accent, #2563eb); color: var(--accent, #2563eb); background: hsl(217, 91%, 97%); }
 .service-card { position: relative; }
-.service-card > div > a::after { content: ""; position: absolute; inset: 0; }
+.service-card-icon + div > a::after { content: ""; position: absolute; inset: 0; }
 .service-card:focus-within { outline: 3px solid #F5C518; outline-offset: 2px; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .footer-social a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; justify-content: center; }
@@ -55,9 +55,9 @@ button[data-step="2"] { color: #475569; }
 .tarif-info > strong { color: #6b5200 !important; }
 .contact-card:not(.featured) .card-label, .contact-card:not(.featured) .card-sub { color: #475569 !important; opacity: 1 !important; }
 .subtitle { color: #4b5563 !important; }
-.hint { color: #64748b !important; }
+.hint { color: #586579 !important; }
 .zones-intro, .zones-intro sup { color: #475569 !important; }
-.filter-count { color: #374151 !important; opacity: 1 !important; }
+.filter-count { color: #111827 !important; opacity: 1 !important; }
 .skip-link:not(:focus) { opacity: 0; pointer-events: none; }
 
 /* Mention RGPD des formulaires : pleine largeur, lisible, centrée, quel que soit le conteneur (flex ou grille) */

@@ -8,8 +8,8 @@ img { max-width: 100%; height: auto; }
 
 /* Galerie : page /pages/galerie + aperçu de /pages/intervention */
 .galerie-page { max-width: 1180px; margin: 0 auto; padding: 110px 20px 80px; }
-.galerie-fil { font-size: 14px; color: var(--muted, #64748b); margin-bottom: 14px; }
-.galerie-fil a { color: #64748b; text-decoration: underline; text-underline-offset: 3px; }
+.galerie-fil { font-size: 14px; color: var(--muted, #586579); margin-bottom: 14px; }
+.galerie-fil a { color: #586579; text-decoration: underline; text-underline-offset: 3px; }
 .galerie-head { max-width: 760px; margin-bottom: 26px; }
 .galerie-head h1 { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.12; margin-bottom: 14px; color: #0f172a; }
 .galerie-head p { font-size: 1.05rem; line-height: 1.7; color: #475569; }
@@ -35,7 +35,7 @@ img { max-width: 100%; height: auto; }
 .galerie-item figcaption { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px 14px; }
 .galerie-item figcaption strong { font-family: var(--font-heading); color: #0f172a; }
 .galerie-item figcaption a { font-size: 14px; color: #2563eb; text-decoration: underline; text-underline-offset: 3px; }
-.galerie-vide { padding: 30px 0; color: #64748b; }
+.galerie-vide { padding: 30px 0; color: #586579; }
 
 .galerie-cta { margin-top: 48px; text-align: center; background: linear-gradient(135deg, #0f172a, #1e3a5f); color: #fff; border-radius: 20px; border-top: 4px solid #F5C518; padding: clamp(24px, 4vw, 40px); }
 .galerie-cta h2 { color: #fff; font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 8px; }

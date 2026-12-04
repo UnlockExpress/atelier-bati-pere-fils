@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { company } from "../../data/company";
-import { galleryItems, galleryCategories } from "../../data/gallery";
+import { galleryItems, galleryFilters } from "../../data/gallery";
 
 const telHref = `tel:${company.telephoneLien}`;
 const jsonLd = {
@@ -17,7 +17,7 @@ const jsonLd = {
     description: i.alt,
   })),
 };
-const cats = Object.entries(galleryCategories);
+const cats = galleryFilters;
 ---
 
 <BaseLayout

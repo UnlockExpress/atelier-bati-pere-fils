@@ -15,6 +15,7 @@ import {
   seoTitleOf,
 } from "../lib/articles";
 import { enhanceArticle } from "../lib/article-enhance";
+import { resolvePrices } from "../lib/price-tokens";
 import { articleLinkRules } from "../data/article-links";
 import { getServicePages, getZones, servicePath, zonePath } from "../lib/landing";
 import { categories } from "../data/categories";
@@ -26,7 +27,7 @@ interface Props {
 }
 const { article, html: rawHtml } = Astro.props;
 // Structure SEO (titres, sections, sommaire, tableaux, maillage) : voir src/lib/article-enhance.ts
-const { html, linked } = enhanceArticle(rawHtml, { rules: articleLinkRules() });
+const { html, linked } = enhanceArticle(resolvePrices(rawHtml), { rules: articleLinkRules() });
 
 // « Pour aller plus loin » : prestations reliées dans le texte, complétées par les plus demandées
 const allServices = getServicePages();

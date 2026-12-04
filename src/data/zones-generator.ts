@@ -67,7 +67,7 @@ function cityZone(code: string, name: string, slug: string, cps: string, sibling
     name,
     postalCodes: codes,
     seoTitle: title.length <= 62 ? title : `Serrurier ${name} (${cp}) | Atelier Bati`,
-    description: `Serrurier et vitrier ${lieu} (${cp}) : ouverture de porte, changement de serrure, vitrerie, dépannage 24h/24 et 7j/7. Prix annoncé avant intervention.`,
+    description: `Serrurier et vitrier ${lieu} (${cp}) : ouverture de porte, changement de serrure, vitrerie, dépannage 24h/24 et 7j/7. Devis avant intervention.`,
     h1: `Serrurier ${lieu} : dépannage 24h/24`,
     intro,
     areas: ["Centre-ville", ...codes],

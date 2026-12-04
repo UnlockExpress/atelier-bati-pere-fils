@@ -1,134 +1,106 @@
 /**
- * Galerie du site (page /pages/galerie + aperçu sur /pages/intervention).
- * Pour ajouter une image : copier le fichier dans public/img/ puis ajouter UNE ligne ci-dessous.
- * Renseigner toujours alt (description pour les non-voyants et Google), width/height réels, et un lien utile.
+ * GALERIE : lecture automatique du dossier public/galerie/.
+ *
+ * AJOUTER UNE IMAGE : déposer le fichier (webp, avif, jpg, png) dans l'un des sous-dossiers de public/galerie/ :
+ *   serrurerie/  securite/  metallerie/  entreprise/      (le nom du dossier = la catégorie / le filtre)
+ * Puis npm run build. C'est tout : la taille de l'image est lue seule, le titre vient du nom du fichier
+ * (« porte-blindee-paris.webp » → « Porte blindee paris »).
+ *
+ * POUR UN TITRE, UN TEXTE ALTERNATIF OU UN LIEN SOIGNÉS : ajouter une entrée dans src/data/gallery-meta.json
+ * (clé = « dossier/fichier.webp »). Conseils : noms de fichiers sans accent ni espace ; poids < 300 Ko ; largeur 1200 px.
+ * NOUVELLE CATÉGORIE : créer un sous-dossier et ajouter son libellé dans `galleryCategories` ci-dessous.
  */
-export type GalleryCategory = "serrurerie" | "securite" | "metallerie" | "atelier";
+import fs from "node:fs";
+import path from "node:path";
+import sharp from "sharp";
+import meta from "./gallery-meta.json";
 
-export interface GalleryItem {
-  src: string;
-  width: number;
-  height: number;
-  /** Description de l'image (référencement + accessibilité). */
-  alt: string;
-  /** Légende courte affichée sous l'image. */
-  title: string;
-  category: GalleryCategory;
-  /** Page liée (prestation, zone…). */
-  href: string;
-  linkLabel: string;
-}
+export type GalleryCategory = string;
 
 export const galleryCategories: Record<GalleryCategory, string> = {
   serrurerie: "Serrurerie",
   securite: "Sécurité & blindage",
   metallerie: "Métallerie & fermetures",
-  atelier: "L'entreprise",
+  entreprise: "L'entreprise",
 };
 
-export const galleryItems: GalleryItem[] = [
-  {
-    src: "/img/services/ouverture_de_Porte.webp",
-    width: 1024, height: 1536,
-    alt: "Ouverture de porte claquée ou fermée à clé par un serrurier, sans dégât sur la serrure",
-    title: "Ouverture de porte",
-    category: "serrurerie",
-    href: "/services/ouverture-porte",
-    linkLabel: "Voir l'ouverture de porte",
-  },
-  {
-    src: "/img/services/changement_serrure.webp",
-    width: 1024, height: 1536,
-    alt: "Changement de serrure et de cylindre sur une porte d'entrée",
-    title: "Changement de serrure",
-    category: "serrurerie",
-    href: "/services/changement-serrure",
-    linkLabel: "Voir le changement de serrure",
-  },
-  {
-    src: "/img/services/d%C3%A9pannage_d'urgence_rapide.webp",
-    width: 1536, height: 1024,
-    alt: "Dépannage serrurerie d'urgence rapide, 24h/24 et 7j/7 en Île-de-France",
-    title: "Dépannage d'urgence",
-    category: "serrurerie",
-    href: "/services/serrure-bloquee-cle-cassee",
-    linkLabel: "Serrure bloquée, clé cassée",
-  },
-  {
-    src: "/img/services/installation_de_poign%C3%A9es.webp",
-    width: 1024, height: 1024,
-    alt: "Installation de poignées et de béquilles de porte",
-    title: "Poignées et béquilles",
-    category: "serrurerie",
-    href: "/pages/services",
-    linkLabel: "Toutes nos prestations",
-  },
-  {
-    src: "/img/services/haute_s%C3%A9curit%C3%A9.webp",
-    width: 1024, height: 1536,
-    alt: "Serrure haute sécurité multipoints installée sur une porte palière",
-    title: "Serrure haute sécurité",
-    category: "securite",
-    href: "/services/serrure-multipoints",
-    linkLabel: "Voir la serrure multipoints",
-  },
-  {
-    src: "/img/services/porte_blind%C3%A9e.webp",
-    width: 1024, height: 1536,
-    alt: "Porte blindée posée par un serrurier pour renforcer la sécurité d'un logement",
-    title: "Porte blindée",
-    category: "securite",
-    href: "/services/blindage-porte",
-    linkLabel: "Voir le blindage de porte",
-  },
-  {
-    src: "/img/services/renforcement_de_portes_existantes.webp",
-    width: 1024, height: 1536,
-    alt: "Renforcement d'une porte existante : plaque de blindage et cornières anti-pince",
-    title: "Renforcement de porte existante",
-    category: "securite",
-    href: "/services/cornieres-anti-pince",
-    linkLabel: "Voir les cornières anti-pince",
-  },
-  {
-    src: "/img/services/installation_de_rideau_m%C3%A9tallique.webp",
-    width: 1024, height: 1536,
-    alt: "Installation d'un rideau métallique sur une boutique ou un local professionnel",
-    title: "Rideau métallique",
-    category: "metallerie",
-    href: "/services/rideaux-metalliques",
-    linkLabel: "Voir les rideaux métalliques",
-  },
-  {
-    src: "/facade.avif",
-    width: 960, height: 1280,
-    alt: "Façade du local Atelier Bati Père & Fils, serrurerie et métallerie",
-    title: "Notre local",
-    category: "atelier",
-    href: "/pages/entreprise",
-    linkLabel: "Découvrir l'entreprise",
-  },
-  {
-    src: "/brand-logo.avif",
-    width: 1280, height: 853,
-    alt: "Logo de l'entreprise Atelier Bati Père & Fils",
-    title: "Atelier Bati Père & Fils",
-    category: "atelier",
-    href: "/pages/entreprise",
-    linkLabel: "Qui sommes-nous ?",
-  },
-  {
-    src: "/img/carte-ile-de-france-oise.webp",
-    width: 1024, height: 1024,
-    alt: "Carte des zones d'intervention d'Atelier Bati Père & Fils à Paris, en Île-de-France et dans l'Oise",
-    title: "Nos zones d'intervention",
-    category: "atelier",
-    href: "/pages/intervention",
-    linkLabel: "Voir toutes les zones",
-  },
-];
+export interface GalleryItem {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  title: string;
+  category: GalleryCategory;
+  href: string;
+  linkLabel: string;
+  preview: boolean;
+  order: number;
+}
 
-/** Images mises en avant sur la page Interventions (mosaïque d'aperçu). */
-export const galleryPreview = ["Notre local", "Porte blindée", "Rideau métallique", "Nos zones d'intervention"]
-  .map((t) => galleryItems.find((i) => i.title === t))
-  .filter((i): i is GalleryItem => i !== undefined);
+interface Meta {
+  title?: string;
+  alt?: string;
+  href?: string;
+  linkLabel?: string;
+  apercu?: boolean;
+  ordre?: number;
+}
+
+const ROOT = path.join(process.cwd(), "public", "galerie");
+const EXT = /\.(webp|avif|jpe?g|png)$/i;
+const metaMap = meta as unknown as Record<string, Meta>;
+
+const humanize = (file: string): string => {
+  const t = file.replace(EXT, "").replace(/[-_]+/g, " ").trim();
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
+
+async function load(): Promise<GalleryItem[]> {
+  if (!fs.existsSync(ROOT)) return [];
+  const items: GalleryItem[] = [];
+  for (const dir of fs.readdirSync(ROOT, { withFileTypes: true })) {
+    if (!dir.isDirectory()) continue;
+    for (const file of fs.readdirSync(path.join(ROOT, dir.name))) {
+      if (!EXT.test(file)) continue;
+      const abs = path.join(ROOT, dir.name, file);
+      let width = 1200;
+      let height = 800;
+      try {
+        const info = await sharp(abs).metadata();
+        width = info.width ?? width;
+        height = info.height ?? height;
+      } catch {
+        /* image illisible : dimensions par défaut */
+      }
+      const m = metaMap[`${dir.name}/${file}`] ?? {};
+      const title = m.title ?? humanize(file);
+      items.push({
+        src: `/galerie/${dir.name}/${encodeURIComponent(file)}`,
+        width,
+        height,
+        alt: m.alt ?? `${title} : réalisation Atelier Bati Père & Fils`,
+        title,
+        category: dir.name,
+        href: m.href ?? "/pages/services",
+        linkLabel: m.linkLabel ?? "Voir nos prestations",
+        preview: Boolean(m.apercu),
+        order: m.ordre ?? 1000,
+      });
+    }
+  }
+  return items.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, "fr"));
+}
+
+export const galleryItems: GalleryItem[] = await load();
+
+/** Catégories présentes (un dossier inconnu s'affiche avec son nom). */
+export const galleryFilters: [string, string][] = [...new Set(galleryItems.map((i) => i.category))].map((c) => [
+  c,
+  galleryCategories[c] ?? humanize(c),
+]);
+
+/** Images mises en avant sur l'accueil et la page Interventions (apercu: true), 4 maximum. */
+export const galleryPreview: GalleryItem[] = (() => {
+  const flagged = galleryItems.filter((i) => i.preview);
+  return (flagged.length ? flagged : galleryItems).slice(0, 4);
+})();

@@ -6,6 +6,7 @@
  * Les avis affichés sur la page sont ceux de reviews.ts portant le même `zone`.
  */
 import { extraZones } from "./zones-extra";
+import { premiumZones } from "./zones-premium";
 import { generatedZones } from "./zones-generator";
 
 export type ZoneType = "arrondissement" | "ville" | "departement";
@@ -27,6 +28,10 @@ export interface Zone {
   local: string[];
   /** slugs de zones voisines */
   nearby: string[];
+  /** Pages « villes à fort potentiel » : sections rédigées (titre H2 + paragraphes) */
+  sections?: { title: string; paragraphs: string[] }[];
+  /** Questions spécifiques à la ville (s'ajoutent à la FAQ standard et au JSON-LD) */
+  faq?: { q: string; a: string }[];
 }
 
 const delai =
@@ -111,6 +116,13 @@ const baseZones: Zone[] = [
   },
 ];
 
-const written: Zone[] = [...baseZones, ...extraZones];
+const base: Zone[] = [...baseZones, ...extraZones];
+// Villes à fort potentiel : version approfondie (zones-premium.ts). Même slug = remplace la fiche existante ;
+// pour une fiche existante, seuls les champs fournis écrasent les anciens.
+const premiumBySlug = new Map(premiumZones.map((z) => [z.slug, z]));
+const written: Zone[] = [
+  ...base.map((z) => (premiumBySlug.has(z.slug) ? { ...z, ...premiumBySlug.get(z.slug)! } : z)),
+  ...(premiumZones.filter((z) => !base.some((b) => b.slug === z.slug)) as Zone[]),
+];
 /** Pages rédigées à la main + pages générées pour toutes les autres communes (zones-communes.ts). */
 export const zones: Zone[] = [...written, ...generatedZones(written)];

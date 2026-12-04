@@ -2,6 +2,9 @@
 import { company } from "../../data/company";
 import faqSource from "./faq.astro?raw";
 import { faqJsonLd } from "../../lib/faq-schema";
+import { fromPrice, euro, nightSurchargePercent } from "../../data/pricing";
+// Prix : toujours via f("id") (voir src/data/pricing.ts) — jamais de montant écrit en dur.
+const f = (id: string) => euro(fromPrice(id));
 const faqLd = faqJsonLd(faqSource);
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
@@ -55,7 +58,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                 <i class="fa-brands fa-whatsapp"></i>
                 WhatsApp
             </a>
-            <a href="./devis">
+            <a href="/pages/devis">
                 <i class="fa-solid fa-calculator"></i>
                 Devis Gratuit
             </a>
@@ -202,7 +205,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                                     Le blindage de porte consiste à renforcer
                                     votre porte existante en ajoutant une
                                     <em>tôle d'acier</em> et une serrure{" "}
-                                    <em>multipoints</em>. C'est plus économique et conserve votre porte actuelle : <em>à partir de 1 590 € TTC</em> pour un blindage installé. Une porte blindée est un bloc-porte complet (vantail + bâti) offrant la protection maximale mais coûte plus cher ; le prix est fixé sur devis après examen de votre porte.
+                                    <em>multipoints</em>. C'est plus économique et conserve votre porte actuelle : <em>à partir de {f("blindage-installation")} TTC</em> pour un blindage installé. Une porte blindée est un bloc-porte complet (vantail + bâti) offrant la protection maximale mais coûte plus cher ; le prix est fixé sur devis après examen de votre porte.
                                 </p>
                             </div>
                         </div>
@@ -222,7 +225,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                                     pièce indépendante que l'on peut remplacer
                                     sans changer le mécanisme de serrure. Le
                                     remplacement d'un cylindre{" "}
-                                    <em>coûte à partir de 120 € TTC</em> en journée (<em>180 € TTC</em> pour un cylindre haute sécurité A2P), contre <em>à partir de 450 € TTC</em> pour une serrure multipoints 3 points fournie et posée. C'est donc beaucoup plus économique !
+                                    <em>coûte à partir de {f("cylindre-standard")} TTC</em> en journée (<em>{f("cylindre-a2p")} TTC</em> pour un cylindre haute sécurité A2P), contre <em>à partir de {f("multipoints-3")} TTC</em> pour une serrure multipoints 3 points fournie et posée. C'est donc beaucoup plus économique !
                                 </p>
                             </div>
                         </div>
@@ -240,7 +243,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                                 <p>
                                     Quand votre porte est claquée (le bec de
                                     cane s'est enclenché dans la gâche sans
-                                    verrouillage), l'ouverture sans dégâts démarre à <em>120 € TTC</em> en journée, avec une majoration de <em>50 %</em> la nuit, le week-end et les jours fériés. La durée dépend de la porte et de la serrure.
+                                    verrouillage), l'ouverture sans dégâts démarre à <em>{f("porte-claquee")} TTC</em> en journée, avec une majoration de <em>{nightSurchargePercent} %</em> la nuit, le week-end et les jours fériés. La durée dépend de la porte et de la serrure.
                                 </p>
                             </div>
                         </div>
@@ -329,7 +332,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                                     sécurisation d'une porte palière ou d'un
                                     blindage, empêchant l'une des techniques
                                     d'effraction les plus courantes.{" "}
-                                    <em>À partir de 250 € TTC en journée, devis avant intervention</em>.
+                                    <em>À partir de {f("cornieres")} TTC en journée, devis avant intervention</em>.
                                 </p>
                             </div>
                         </div>
@@ -382,7 +385,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                             <div class="faq-answer">
                                 <p>
                                     Le prix dépend du type d'intervention :
-                                    ouverture de porte claquée à partir de <em>120 € TTC</em>, remplacement de cylindre <em>dès 120 €</em>, réparation de serrure <em>dès 80 €</em>, serrure multipoints 3 points fournie et posée <em>dès 450 €</em>.
+                                    ouverture de porte claquée à partir de <em>{f("porte-claquee")} TTC</em>, remplacement de cylindre <em>dès {f("cylindre-standard")}</em>, réparation de serrure <em>dès {f("reparation-serrure")}</em>, serrure multipoints 3 points fournie et posée <em>dès {f("multipoints-3")}</em>.
                                     <em>
                                         Les tarifs de nuit et week-end sont
                                         majorés de 50 %
@@ -524,7 +527,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                             <hr />
                             <div class="faq-answer">
                                 <p>
-                                    Le remplacement d'un cylindre démarre à <em>120 € TTC</em> (<em>180 € TTC</em> en haute sécurité A2P). Une serrure multipoints 3 points fournie et posée démarre à <em>450 € TTC</em>, une 5 points à <em>600 € TTC</em>. Le prix exact dépend de la porte et du niveau de sécurité souhaité ; il est confirmé par un devis avant toute intervention.
+                                    Le remplacement d'un cylindre démarre à <em>{f("cylindre-standard")} TTC</em> (<em>{f("cylindre-a2p")} TTC</em> en haute sécurité A2P). Une serrure multipoints 3 points fournie et posée démarre à <em>{f("multipoints-3")} TTC</em>, une 5 points à <em>{f("multipoints-5")} TTC</em>. Le prix exact dépend de la porte et du niveau de sécurité souhaité ; il est confirmé par un devis avant toute intervention.
                                 </p>
                             </div>
                         </div>

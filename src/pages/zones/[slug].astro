@@ -20,6 +20,7 @@ const localReviews = reviews.filter((r) => r.zone === zone.slug);
 const dep = Object.values(departements).find((d) => d.slug === zone.slug);
 const lieu = zone.type === "departement" ? `dans ${dep ? dep.lib : "le " + zone.name}` : prep(zone.name);
 const faq = [
+  ...(zone.faq ?? []),
   {
     q: zone.type === "departement" ? `Quelles communes ${lieu} desservez-vous ?` : `Dans quels secteurs ${de(zone.name)} intervenez-vous ?`,
     a: `Nous intervenons dans ${zone.type === "departement" ? "tout le département" : zone.type === "arrondissement" ? "tout l'arrondissement" : "toute la commune"} : ${zone.areas.join(", ")}${zone.postalCodes.length ? ` (${zone.postalCodes.join(", ")})` : ""}.`,
@@ -69,6 +70,15 @@ const schema = {
       })}
     </ul>
   </section>
+
+  {
+    (zone.sections ?? []).map((sec) => (
+      <section class="landing-section">
+        <h2>{sec.title}</h2>
+        {sec.paragraphs.map((p) => <p>{p}</p>)}
+      </section>
+    ))
+  }
 
   <section class="landing-section">
     <h2>Nos prestations</h2>
