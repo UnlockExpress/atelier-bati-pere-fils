@@ -7,12 +7,15 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/bundle-css.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "article:new": "node scripts/new-article.mjs"
   },
   "dependencies": {
     "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "lightningcss": "^1.33.0"
   }
 }

@@ -31,6 +31,7 @@ Tout le contenu courant se change dans `src/data/` sans toucher au code. Le dét
 | Gérer les avis clients | `src/data/reviews.ts` |
 | Gérer les annonces de l'accueil | `src/data/announcements.ts` |
 | Ajouter une image à la galerie | déposer le fichier dans `public/galerie/<catégorie>/` |
+| Ajouter une icône | classe `fa-solid fa-nom` puis `node scripts/build-icons.mjs` (voir docs/GUIDE.md) |
 | Modifier Snapchat / lien Google Maps | `src/data/social.ts` |
 | Changer les polices | `public/font/stylesheet.css` (variables `--font-display`, `--font-heading`, `--font-body`) |
 

@@ -151,3 +151,11 @@ Pour un audit d'accessibilité automatique : installer `axe-core` et l'exécuter
 ## Villes à fort potentiel (SEO approfondi)
 
 `src/data/zones-premium.ts` : fiches longues (texte local, sections H2, FAQ propre à la ville, voisines). Même slug qu'une fiche existante = remplacement ; slug de `zones-communes.ts` = remplace la fiche générée. Règle : repères locaux vérifiables uniquement, aucune intervention inventée. Pour ajouter une ville : copier un bloc existant.
+
+
+## Performance : icônes et CSS
+
+- **Aucun service externe** (CDN) : les icônes Font Awesome Free et l'animation AOS sont hébergées dans le site (`public/css/icons.css`, `public/vendor/aos/`). Le site ne contacte donc plus de tiers pour s'afficher.
+- **Nouvelle icône** : l'utiliser normalement (`<i class="fa-solid fa-nom"></i>`), puis régénérer `icons.css` :
+  `npm i --no-save @fortawesome/fontawesome-free@6.5.2 && node scripts/build-icons.mjs` (le fichier est généré : ne pas l'éditer à la main). Une icône oubliée s'affiche invisible.
+- **CSS fusionnées** : `npm run build` lance `astro build` puis `scripts/bundle-css.mjs`, qui regroupe par page toutes les feuilles `/css/*.css` en un seul fichier minifié (même ordre, même rendu). Les fichiers de `public/css/` restent la source à modifier.
