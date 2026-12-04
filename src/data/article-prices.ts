@@ -4,6 +4,7 @@
  * Modifier une valeur ici la change dans tous les articles qui l'utilisent.
  */
 export const articlePrices: Record<string, string> = {
+  "seuil-arnaque": "500 €",
   "t1-installation-serrure-connectee-simple": "150 - 250 €",
   "t2-installation-serrure-connectee-simple": "220 - 320 €",
   "t1-remplacement-cylindre-connecte-securise": "220 - 380 €",
