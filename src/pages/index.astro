@@ -1,4 +1,5 @@
 ---
+import { delais } from "../data/delais";
 import { company } from "../data/company";
 import ReviewCard from "../components/ReviewCard.astro";
 import { reviews, reviewStats, homeLimit } from "../data/reviews";
@@ -166,7 +167,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <p>Porte claquée, fermée à clé , porte blindée .
                     </p>
                     <ul class="service-features">
-                        <li><i class="fas fa-check"></i> Arrivée 30 min – 1 h</li>
+                        <li><i class="fas fa-check"></i> Arrivée {delais.arriveeCourte}</li>
                         <li><i class="fas fa-shield-alt"></i> Sans trace</li>
                         <li><i class="fas fa-clock"></i> 24h/24 7j/7</li>
                     </ul>
@@ -253,7 +254,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <h3><a href="/services/serrure-bloquee-cle-cassee">DÉPANNAGE D'URGENCE RAPIDE</a></h3>
                     <p>intervention d'urgence 7j/7 pour tous vos problèmes de serrurerie. Devis gratuit.</p>
                     <ul class="service-features">
-                        <li><i class="fas fa-clock"></i> Arrivée 30 min – 1 h</li>
+                        <li><i class="fas fa-clock"></i> Arrivée {delais.arriveeCourte}</li>
                         <li><i class="fas fa-clock"></i> 24h/24 7j/7</li>
                         <li><i class="fas fa-file-invoice"></i> Prix annoncé avant</li>
                     </ul>
@@ -789,7 +790,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">75</span>
-                    <span class="time">⏱ 30 min – 1 h</span>
+                    <span class="time">⏱ {delais.arriveeCourte}</span>
                 </div>
                 <h3>Paris</h3>
                 <p class="count">20 arrondissements</p>
@@ -806,7 +807,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">92</span>
-                    <span class="time">⏱ 30 min – 1 h</span>
+                    <span class="time">⏱ {delais.arriveeCourte}</span>
                 </div>
                 <h3>Hauts-de-Seine</h3>
                 <p class="count">36 communes</p>
@@ -823,7 +824,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">93</span>
-                    <span class="time">⏱ 30 min – 1 h</span>
+                    <span class="time">⏱ {delais.arriveeCourte}</span>
                 </div>
                 <h3><a href="/zones/seine-saint-denis-93">Seine-Saint-Denis</a></h3>
                 <p class="count">40 communes</p>
@@ -840,7 +841,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">94</span>
-                    <span class="time">⏱ 30 min – 1 h</span>
+                    <span class="time">⏱ {delais.arriveeCourte}</span>
                 </div>
                 <h3><a href="/zones/val-de-marne-94">Val-de-Marne</a></h3>
                 <p class="count">47 communes</p>
@@ -857,7 +858,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">77</span>
-                    <span class="time">⏱ 30 min – 1 h</span>
+                    <span class="time">⏱ {delais.arriveeCourte}</span>
                 </div>
 
                 <h3>Seine-et-Marne</h3>
@@ -876,7 +877,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">78</span>
-                    <span class="time">⏱ 30 min – 1 h</span>
+                    <span class="time">⏱ {delais.arriveeCourte}</span>
                 </div>
 
                 <h3>Yvelines</h3>
@@ -895,7 +896,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">95</span>
-                    <span class="time">⏱ 30 min – 1 h</span>
+                    <span class="time">⏱ {delais.arriveeCourte}</span>
                 </div>
 
                 <h3>Val-d'Oise</h3>
@@ -914,7 +915,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="zone-card" data-aos="fade-up">
                 <div class="zone-header">
                     <span class="dept">60</span>
-                    <span class="time">⏱ 30 min – 1 h</span>
+                    <span class="time">⏱ {delais.arriveeCourte}</span>
                 </div>
 
                 <h3>Oise</h3>
@@ -1033,7 +1034,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
                     <div class="guarantees">
                         <div class="guarantee">
-                            <i class="fas fa-stopwatch"></i> Arrivée 30 min – 1 h
+                            <i class="fas fa-stopwatch"></i> Arrivée {delais.arriveeCourte}
                         </div>
                         <div class="guarantee">
                             <i class="fas fa-file-invoice-dollar"></i> Devis gratuit
@@ -1047,7 +1048,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="contact-div fade-in" id="devis">
                     <h3 data-aos="fade-up">Me laisser un message ?</h3>
                     <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
-                        <p class="intro">Décrivez votre situation, nous vous répondons rapidement.</p>
+                        <p class="intro">Décrivez votre situation : {delais.reponseDevisPhrase.toLowerCase()} pour un devis. En urgence, appelez-nous.</p>
                         <input type="hidden" name="access_key" value={web3formsKeyAccueil}>
                         <input type="hidden" name="subject" value="Nouveau message depuis le site – Atelier Bati Père & Fils">
                         <input type="hidden" name="from_name" value="Site Atelier Bati Père & Fils">

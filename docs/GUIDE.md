@@ -122,3 +122,12 @@ npm run build                      # doit finir sans erreur
 npm run preview                    # contrôle visuel : ordinateur et mobile (390 px)
 ```
 Pour un audit d'accessibilité automatique : installer `axe-core` et l'exécuter dans le navigateur sur chaque page (aucune violation « serious » ou « critical » ne doit rester).
+
+## Délais annoncés (un seul endroit)
+`src/data/delais.ts` : délai d'arrivée en urgence (« 30 min à 1 h ») et délai de réponse à un devis (« sous 48 h »). Les pages Accueil, Devis, Merci et les pages zones lisent ces valeurs. Pour changer un délai : modifier ce fichier uniquement.
+
+## Pages zones : une page pour chaque commune
+- La liste complète des communes et arrondissements est dans `src/data/zones-communes.ts` (département, nom, slug, codes postaux). Chaque ligne génère automatiquement une page `/zones/<slug>` (titre, description, FAQ, prestations et prix, liens vers les autres communes du département). Les 7 pages de département sont générées de la même façon.
+- Pour **ajouter une commune** : ajouter une ligne dans `zones-communes.ts`, puis `npm run build`. Elle apparaît aussi dans le sitemap. N'oubliez pas de l'ajouter à la liste affichée sur `/pages/intervention`.
+- Pour **rédiger une page à la main** (quartiers, repères locaux, rues, interventions réelles) : créer l'entrée dans `zones.ts` / `zones-extra.ts` avec le **même slug** ; elle remplace la page générée. C'est ce qui fait le mieux ressortir une page dans Google : à faire en priorité pour les villes les plus importantes.
+- Les pages générées n'utilisent que des faits vérifiables (nom, département, codes postaux, prestations, tarifs, délais).

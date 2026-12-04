@@ -142,9 +142,9 @@ body {
 
 /* ── BLOG SECTION ── */
 .blog {
-  max-width: 1280px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 44px 20px 72px;
+  padding: 44px 28px 72px;
 }
 
 /* ── FILTERS ── */
@@ -190,8 +190,8 @@ body {
 /* ── BLOG GRID ── */
 .blog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 28px;
 }
 
 /* ── BLOG CARD ── */

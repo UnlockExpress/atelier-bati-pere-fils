@@ -6,6 +6,7 @@
  * Les avis affichés sur la page sont ceux de reviews.ts portant le même `zone`.
  */
 import { extraZones } from "./zones-extra";
+import { generatedZones } from "./zones-generator";
 
 export type ZoneType = "arrondissement" | "ville" | "departement";
 
@@ -110,4 +111,6 @@ const baseZones: Zone[] = [
   },
 ];
 
-export const zones: Zone[] = [...baseZones, ...extraZones];
+const written: Zone[] = [...baseZones, ...extraZones];
+/** Pages rédigées à la main + pages générées pour toutes les autres communes (zones-communes.ts). */
+export const zones: Zone[] = [...written, ...generatedZones(written)];

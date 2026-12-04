@@ -59,3 +59,11 @@ button[data-step="2"] { color: #475569; }
 .zones-intro, .zones-intro sup { color: #475569 !important; }
 .filter-count { color: #374151 !important; opacity: 1 !important; }
 .skip-link:not(:focus) { opacity: 0; pointer-events: none; }
+
+/* Mention RGPD des formulaires : pleine largeur, lisible, centrée, quel que soit le conteneur (flex ou grille) */
+.form-rgpd {
+  display: block; box-sizing: border-box; width: 100%; max-width: 100%; flex: 1 1 100%; grid-column: 1 / -1; align-self: stretch;
+  margin: 14px auto 0 !important; padding: 0 4px; text-align: center; overflow-wrap: anywhere;
+  font-size: clamp(.78rem, 1.8vw, .88rem) !important; line-height: 1.55 !important; opacity: .9 !important;
+}
+.form-rgpd a { text-decoration: underline; text-underline-offset: 3px; }

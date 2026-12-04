@@ -6,6 +6,8 @@ import { reviews } from "../../data/reviews";
 import ReviewDate from "../../components/ReviewDate.astro";
 import { fromTTC, fromPrice, euro, nightSurchargePercent } from "../../data/pricing";
 import type { Zone } from "../../data/zones";
+import { prep, de } from "../../data/zones-generator";
+import { departements } from "../../data/zones-communes";
 
 export function getStaticPaths() {
   return getZones().map((zone) => ({ params: { slug: zone.slug }, props: { zone } }));
@@ -15,10 +17,11 @@ const services = getServicePages();
 const nearby = zone.nearby.map((s) => getZone(s)).filter(Boolean) as Zone[];
 const localReviews = reviews.filter((r) => r.zone === zone.slug);
 
-const lieu = zone.type === "departement" ? `dans le ${zone.name}` : zone.type === "arrondissement" ? `à ${zone.name}` : `à ${zone.name}`;
+const dep = Object.values(departements).find((d) => d.slug === zone.slug);
+const lieu = zone.type === "departement" ? `dans ${dep ? dep.lib : "le " + zone.name}` : prep(zone.name);
 const faq = [
   {
-    q: `Dans quels secteurs de ${zone.name} intervenez-vous ?`,
+    q: zone.type === "departement" ? `Quelles communes ${lieu} desservez-vous ?` : `Dans quels secteurs ${de(zone.name)} intervenez-vous ?`,
     a: `Nous intervenons dans ${zone.type === "departement" ? "tout le département" : zone.type === "arrondissement" ? "tout l'arrondissement" : "toute la commune"} : ${zone.areas.join(", ")}${zone.postalCodes.length ? ` (${zone.postalCodes.join(", ")})` : ""}.`,
   },
   {
@@ -57,7 +60,7 @@ const schema = {
   <p slot="intro" class="landing-lead">{zone.intro}</p>
 
   <section class="landing-section">
-    <h2>Notre intervention à {zone.name}</h2>
+    <h2>Notre intervention {lieu}</h2>
     {zone.local.map((p) => <p>{p}</p>)}
     <ul class="landing-chips">
       {zone.areas.map((a) => {
@@ -95,7 +98,7 @@ const schema = {
   {
     nearby.length > 0 && (
       <section class="landing-section">
-        <h2>Zones voisines</h2>
+        <h2>Autres zones desservies</h2>
         <ul class="landing-chips">
           {nearby.map((n) => <li><a href={zonePath(n.slug)}>{n.name}</a></li>)}
         </ul>

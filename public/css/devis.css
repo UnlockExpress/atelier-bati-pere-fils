@@ -93,7 +93,7 @@ a {
   gap: 8px;
   background: rgba(245, 158, 11, 0.15);
   border: 1px solid rgba(245, 158, 11, 0.35);
-  color: var(--accent);
+  color: #F5C518;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -133,7 +133,7 @@ a {
 }
 
 .hero h1 span {
-  color: var(--accent);
+  color: #F5C518;
 }
 
 .hero p {

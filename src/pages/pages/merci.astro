@@ -1,4 +1,5 @@
 ---
+import { delais } from "../../data/delais";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { company } from "../../data/company";
 ---
@@ -16,7 +17,7 @@ import { company } from "../../data/company";
     <div class="ml-header">
       <h1>Merci, votre demande est envoyée</h1>
       <p class="ml-intro">
-        Nous vous recontactons très rapidement. Pour une urgence, appelez-nous directement :
+        Nous vous répondons sous {delais.reponseDevis}. Pour une urgence, appelez-nous directement :
         <a href={`tel:${company.telephoneLien}`}>{company.telephone}</a>.
       </p>
       <p style="margin-top:24px"><a href="/" class="btn">Retour à l'accueil</a></p>
