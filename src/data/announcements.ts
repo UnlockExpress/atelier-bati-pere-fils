@@ -1,5 +1,6 @@
 
 import { company } from "./company";
+import { delais } from "./delais";
 
 export type AnnouncementLayout = "image" | "html" | "banner" | "flyer";
 
@@ -67,36 +68,81 @@ export const announcements: Announcement[] = [
       href: "/pages/devis",
     },
   },
-  // Exemple « flyer » (image seule) — décommenter, déposer l'image dans public/img/announcements/ :
-  // { id: "flyer-hiver", title: "Offre d'hiver – serrurerie", type: "promotion", layout: "flyer", enabled: true,
-  //   image: "/img/announcements/flyer-hiver.webp", imageAlt: "Flyer : offre d'hiver", cta: { label: "Demander un devis", href: "/pages/devis" } },
-  // ── DÉMOS pour tester les mises en page : à supprimer ou passer en `enabled: false` avant la mise en ligne ──
+  // ── Annonce BANNIÈRE (fond coloré) : serrurerie automobile (service présent sur le flyer de l'entreprise) ──
   {
-    id: "demo-image",
-    title: "Annonce de démonstration (image)",
-    message: "Texte de test pour la mise en page « image ». Remplacez l'image et le texte, puis activez.",
-    type: "promotion",
-    layout: "image",
+    id: "serrurerie-auto",
+    title: "Clé de voiture perdue, cassée ou bloquée ?",
+    message:
+      "Double de clé auto, programmation, télécommande, réparation de clé et ouverture de véhicule sans dégâts. Toutes marques, tous modèles.",
+    type: "urgence",
+    layout: "banner",
     enabled: true,
     startDate: null,
     endDate: null,
-    image: "/img/announcements/offre-hiver.webp",
-    imageAlt: "Image de démonstration",
-    eyebrow: "Démo",
-    cta: { label: "Demander un devis", href: "/pages/devis" },
+    eyebrow: "Serrurerie automobile",
+    image: null,
+    imageAlt: "",
+    background: "#1a1f2e",
+    cta: { label: "Appeler maintenant", href: `tel:${company.telephoneLien}` },
+    secondaryCta: { label: "Voir nos services", href: "/pages/services" },
   },
+  // ── Annonce HTML (fond clair) : devis gratuit, prix annoncé avant intervention ──
   {
-    id: "demo-html",
-    title: "Annonce de démonstration (texte)",
-    message: "Texte de test pour la mise en page « html » : fond clair, titre, message et deux boutons.",
+    id: "devis-gratuit",
+    title: "Devis gratuit, prix annoncé avant toute intervention",
+    message: `Décrivez votre problème en 2 minutes : ${delais.reponseDevisPhrase.toLowerCase()}. En urgence, appelez-nous : arrivée en moyenne ${delais.arriveeCourte}, 24h/24 et 7j/7.`,
     type: "info",
     layout: "html",
     enabled: true,
     startDate: null,
     endDate: null,
-    eyebrow: "Démo",
-    background: "#fff7f0",
-    cta: { label: "Voir nos services", href: "/pages/services" },
+    eyebrow: "Sans engagement",
+    background: "#fff8e1",
+    cta: { label: "Demander un devis", href: "/pages/devis" },
     secondaryCta: { label: "Appeler", href: `tel:${company.telephoneLien}` },
+  },
+  // ── Annonce IMAGE (visuel + texte) : sécurité des serrures ──
+  {
+    id: "securite-serrure",
+    title: "Une serrure fiable, c'est une porte qui protège vraiment",
+    message:
+      "Cylindres haute sécurité, serrures multipoints, blindage de porte : nous vous conseillons la solution adaptée à votre porte, devis à l'appui.",
+    type: "promotion",
+    layout: "image",
+    enabled: true,
+    startDate: null,
+    endDate: null,
+    image: "/img/announcements/cylindre-securite.webp",
+    imageAlt: "Cylindre de serrure vu en coupe, mécanisme en laiton et acier",
+    eyebrow: "Sécurité",
+    cta: { label: "Voir nos tarifs", href: "/pages/tarifs" },
+    secondaryCta: { label: "Demander un devis", href: "/pages/devis" },
+  },
+  // ── Annonces FLYER (image seule, sans texte) : flyers de l'entreprise ──
+  {
+    id: "flyer-automobile",
+    title: "Flyer Atelier Bati : serrurerie automobile, toutes marques, 24h/24 7j/7",
+    type: "promotion",
+    layout: "flyer",
+    enabled: true,
+    startDate: null,
+    endDate: null,
+    image: "/img/announcements/flyer-automobile.webp",
+    imageAlt:
+      "Flyer Atelier Bati Père & Fils : serrurerie automobile, double de clé, programmation, télécommandes, toutes marques, 24h/24 et 7j/7, 07 59 65 60 65",
+    cta: { label: "Appeler Atelier Bati", href: `tel:${company.telephoneLien}` },
+  },
+  {
+    id: "flyer-services",
+    title: "Flyer Atelier Bati : serrurier de confiance en Île-de-France",
+    type: "promotion",
+    layout: "flyer",
+    enabled: true,
+    startDate: null,
+    endDate: null,
+    image: "/img/announcements/flyer-services.webp",
+    imageAlt:
+      "Flyer Atelier Bati Père & Fils : serrurier de confiance en Île-de-France, ouverture de porte, blindage, vitrerie, rideau métallique, 24h/24 et 7j/7, 07 59 65 60 65",
+    cta: { label: "Voir nos services", href: "/pages/services" },
   },
 ];

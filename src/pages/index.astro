@@ -19,6 +19,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   home
 >
   <Fragment slot="head">
+    <link rel="preload" as="image" href="/img/hero-cylindre-900.webp" media="(max-width: 768px)" />
+    <link rel="preload" as="image" href="/img/hero-cylindre.webp" media="(min-width: 769px)" />
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/galerie.css">
     <script is:inline src="/js/faqAccordion.js" defer></script>

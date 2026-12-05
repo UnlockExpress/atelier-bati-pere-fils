@@ -167,3 +167,7 @@ Pour un audit d'accessibilité automatique : installer `axe-core` et l'exécuter
 ## Annonces : layouts disponibles
 
 `src/data/announcements.ts` : `banner` (fond coloré), `html` (fond clair), `image` (image + texte), **`flyer` (image seule, sans aucun texte)**. Pour un flyer : déposer l'image dans `public/img/announcements/`, puis ajouter un bloc `layout: "flyer"` avec `image`, `title` (texte alternatif, non affiché) et, si l'image doit mener quelque part, `cta: { label, href }` (l'image entière devient cliquable). Un exemple commenté est dans le fichier.
+
+## Image de fond du héros (accueil)
+
+Fichiers : `public/img/hero-cylindre.webp` (bureau) et `hero-cylindre-900.webp` (mobile, plus léger). Réglages dans `public/css/style.css` (`.hero-bg`) : dégradés sombres pour la lisibilité du texte, position à droite. Pour changer le visuel : remplacer les deux fichiers (mêmes noms) en gardant la zone gauche sombre/vide.

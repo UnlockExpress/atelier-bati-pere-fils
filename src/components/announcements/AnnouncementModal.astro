@@ -192,6 +192,13 @@ import AnnouncementFlyer from "./AnnouncementFlyer.astro";
     backdrop-filter: blur(4px);
   }
 
+  /* Flyer (image seule) : fond noir comme les affiches, image entière visible sans défilement */
+  .announcement-modal:has(.announcement-card:not([hidden]) > :global(.announcement-flyer)) {
+    width: min(92%, 560px);
+    background: #0b0b0b;
+    overflow: hidden;
+  }
+
   .announcement-card[hidden] {
     display: none !important;
   }

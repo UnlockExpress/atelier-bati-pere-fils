@@ -115,9 +115,12 @@ ul {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  /* Visuel : cylindre de serrure en coupe (à droite) ; la zone sombre à gauche porte le texte. */
   background:
-    radial-gradient(ellipse 60% 50% at 15% 85%, rgba(245, 197, 24, .08) 0%, transparent 65%),
-    radial-gradient(ellipse 40% 40% at 85% 15%, rgba(230, 57, 70, .1) 0%, transparent 60%);
+    linear-gradient(90deg, rgba(8, 12, 22, .94) 0%, rgba(8, 12, 22, .82) 34%, rgba(8, 12, 22, .3) 62%, rgba(8, 12, 22, 0) 85%),
+    linear-gradient(180deg, rgba(8, 12, 22, .55) 0%, rgba(8, 12, 22, 0) 22%),
+    url("/img/hero-cylindre.webp") right center / cover no-repeat,
+    #0b111d;
 }
 
 .hero-content {
@@ -126,15 +129,16 @@ ul {
   margin: 0 auto;
   padding: 0 clamp(1rem, 4vw, 2.5rem);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2rem;
   position: relative;
   z-index: 2;
 }
 
 .hero-text {
-  flex: 1 1 500px;
+  flex: 0 0 auto;
   max-width: 620px;
 }
 
@@ -182,10 +186,7 @@ ul {
 }
 
 .hero-text h1 .highlight {
-  background: linear-gradient(135deg, var(--gold), var(--red));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #fff;
 }
 
 .highlight-p {
@@ -225,15 +226,19 @@ ul {
 
 /* ── Colonne droite : cartes action ─────── */
 .hero-visual {
-  flex: 0 0 360px;
-  display: flex;
-  flex-direction: column;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 620px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
 
+.hero-visual .services-link-card { grid-column: 1 / -1; }
+
 .hero-card {
-  background: rgba(255, 255, 255, .04);
-  backdrop-filter: blur(16px);
+  background: rgba(8, 12, 22, .55);
+  backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, .1);
   border-radius: var(--radius-lg);
   padding: 1.6rem 1.6rem;
@@ -341,13 +346,13 @@ ul {
 
 .hero-btn-devis {
   background: transparent;
-  color: var(--navy-light);
-  border: 1px solid var(--navy-light);
+  color: #fff;
+  border: 1.5px solid #F5C518;
 }
 
-.hero-btn-devis:hover {
-  background: rgba(26, 58, 107, .15);
-  transform: translateY(-1px);
+.hero-btn-devis:hover,
+.hero-btn-devis:focus-visible {
+  background: rgba(245, 197, 24, .16);
 }
 
 @keyframes float {
@@ -1721,8 +1726,18 @@ ul {
 
   .hero-content {
     flex-direction: column;
+    align-items: stretch;
     gap: 0;
   }
+
+  .hero-bg {
+    background:
+      linear-gradient(180deg, rgba(8, 12, 22, .88) 0%, rgba(8, 12, 22, .8) 100%),
+      url("/img/hero-cylindre-900.webp") 78% center / cover no-repeat,
+      #0b111d;
+  }
+
+  .hero-visual { grid-template-columns: 1fr; max-width: none; margin-top: 1.5rem; }
 
   .hero-text {
     max-width: 100%;
