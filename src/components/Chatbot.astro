@@ -1,11 +1,9 @@
 ---
 /** Assistant de chat à scénarios (voir src/data/chatbot.ts). Aucun service tiers, aucun cookie ; l'envoi d'une demande de rappel passe par Web3Forms. */
-import { chatNodes, chatKeywords, chatConfig } from "../data/chatbot";
-import { web3formsKeyDevis } from "../lib/web3forms";
-const data = JSON.stringify({ nodes: chatNodes, keywords: chatKeywords, cfg: chatConfig, key: web3formsKeyDevis }).replace(/</g, "\\u003c");
+import { chatConfig } from "../data/chatbot";
 ---
 
-<div class="chatbot" data-chatbot hidden>
+<div class="chatbot" data-chatbot data-tel={chatConfig.tel} data-tel-lien={chatConfig.telLien} hidden>
   <button type="button" class="chatbot-launcher" data-chat-open aria-expanded="false" aria-controls="chatbot-panel">
     <i class="fa-regular fa-comment" aria-hidden="true"></i> Aide rapide
   </button>
@@ -16,14 +14,14 @@ const data = JSON.stringify({ nodes: chatNodes, keywords: chatKeywords, cfg: cha
       <button type="button" class="chatbot-iconbtn" data-chat-reset aria-label="Recommencer"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>
       <button type="button" class="chatbot-iconbtn" data-chat-close aria-label="Fermer l'assistant"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     </header>
-    <div class="chatbot-log" data-chat-log role="log" aria-live="polite"></div>
+    <div class="chatbot-log" data-chat-log role="log" aria-live="off"></div>
+    <div class="sr-only" data-chat-live role="status" aria-live="polite"></div>
     <form class="chatbot-input" data-chat-form>
       <label class="sr-only" for="chatbot-text">Votre message</label>
       <input id="chatbot-text" name="q" type="text" autocomplete="off" placeholder="Décrivez votre problème…" maxlength="200" />
       <button type="submit" aria-label="Envoyer"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
     </form>
   </section>
-  <script type="application/json" data-chat-data set:html={data} />
 </div>
 <link rel="stylesheet" href="/css/chatbot.css" />
 <script is:inline src="/js/chatbot.js" defer></script>
