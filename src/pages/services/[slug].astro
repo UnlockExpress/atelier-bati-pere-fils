@@ -2,7 +2,7 @@
 import LandingLayout from "../../layouts/LandingLayout.astro";
 import { company } from "../../data/company";
 import { getServicePages, getServicePage, servicePath, zonePath, getZones } from "../../lib/landing";
-import { priceGrid, range, nightRange, nightSurchargePercent, dayHours, fromTTC } from "../../data/pricing";
+import { reproductionPrices, euro, priceGrid, range, nightRange, nightSurchargePercent, dayHours, fromTTC } from "../../data/pricing";
 import type { ServicePage } from "../../data/service-pages";
 
 export function getStaticPaths() {
@@ -79,7 +79,22 @@ const schema = {
   }
 
   {
-    rows.length === 0 && (
+    page.reproductionTable && (
+      <section class="landing-section">
+        <h2>Tarifs de reproduction en atelier</h2>
+        <table class="landing-table">
+          <thead><tr><th>Clé / support</th><th>Prix à partir de (TTC)</th></tr></thead>
+          <tbody>
+            {reproductionPrices.map((p) => <tr><td>{p.label}</td><td>{euro(p.from)}</td></tr>)}
+          </tbody>
+        </table>
+        <p class="landing-note">Prix « à partir de » pour une reproduction en atelier ; le tarif exact dépend du modèle exact de la clé ou du badge et vous est annoncé avant la reproduction. Pour un déplacement à domicile, voir la <a href="/pages/tarifs">grille tarifaire</a>.</p>
+      </section>
+    )
+  }
+
+  {
+    rows.length === 0 && !page.reproductionTable && (
       <section class="landing-section">
         <h2>Devis et tarifs</h2>
         <p>

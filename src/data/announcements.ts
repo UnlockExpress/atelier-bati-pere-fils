@@ -140,8 +140,8 @@ export const announcements: Announcement[] = [
     eyebrow: "Reproduction de clés",
     items: reproductionPrices.map((p) => ({ label: p.label, price: `dès ${euro(p.from)}` })),
     note: "Badge d'immeuble copié en 2 minutes · agréé pour les copropriétés",
-    cta: { label: "Nous contacter", href: `tel:${company.telephoneLien}` },
-    secondaryCta: { label: "Demander un devis", href: "/pages/devis" },
+    cta: { label: "Tarifs et détails", href: "/services/reproduction-cles" },
+    secondaryCta: { label: "Appeler", href: `tel:${company.telephoneLien}` },
   },
   // ── Annonce LISTE : reproduction de badges ──
   {
@@ -160,8 +160,8 @@ export const announcements: Announcement[] = [
       { title: "Garantie", text: "Copie garantie 2 ans. Satisfait ou remboursé." },
     ],
     note: "Agréé pour les copropriétés",
-    cta: { label: "Nous contacter", href: `tel:${company.telephoneLien}` },
-    secondaryCta: { label: "Où nous trouver", href: "/pages/entreprise" },
+    cta: { label: "Reproduction de clés et badges", href: "/services/reproduction-cles" },
+    secondaryCta: { label: "Appeler", href: `tel:${company.telephoneLien}` },
   },
   // ── Annonces FLYER (image seule, sans texte) : flyers de l'entreprise ──
   {

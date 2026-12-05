@@ -3,7 +3,9 @@
  * Les prix viennent de src/data/pricing.ts (jamais en dur ici).
  * Sources du contenu : mémoire technique de l'entreprise (matériel Silca, soudure, marques, méthode d'intervention).
  */
-import { fromPrice, euro } from "./pricing";
+import { fromPrice, euro, reproductionPrices } from "./pricing";
+
+const rp = (id: string): string => euro(reproductionPrices.find((p) => p.id === id)!.from);
 import type { ServicePage } from "./service-pages";
 
 export const extraServicePages: ServicePage[] = [
@@ -350,41 +352,60 @@ export const extraServicePages: ServicePage[] = [
   {
     slug: "reproduction-cles",
     published: true,
-    name: "Reproduction de clés",
-    seoTitle: "Reproduction de clés et badges, Paris IDF | Atelier Bati",
-    description:
-      "Reproduction de clés, badges et télécommandes à Paris et en Île-de-France : machines Silca, clés d'immeuble et professionnelles, sur demande autorisée.",
-    h1: "Reproduction de clés, badges et télécommandes en Île-de-France",
+    name: "Reproduction de clés et badges",
+    seoTitle: "Reproduction de clés et badges, Neuilly-sur-Marne IDF",
+    description: `Double de clés, badges d'immeuble, télécommandes de portail et clés de voiture en atelier à Neuilly-sur-Marne. Tarifs dès ${rp("cle-plate")}, prix annoncé.`,
+    h1: "Reproduction de clés et de badges d'immeuble à Neuilly-sur-Marne et en Île-de-France",
     intro:
-      "Doubles de clés pour la famille, clés d'immeuble pour un syndic, clés d'un logement pour une agence : nous reproduisons vos clés avec des machines Silca, et nous vous disons clairement quand une reproduction demande une autorisation.",
+      "Clés plates, clés à gorge, clés à points, badges d'immeuble, télécommandes de portail, clés de voiture : nous reproduisons sur place, dans notre atelier, avec des machines professionnelles. Le badge d'immeuble se copie en quelques minutes, et nous vous disons clairement quand une reproduction demande une autorisation.",
     priceIds: [],
-    problemsTitle: "Ce que nous reproduisons",
+    reproductionTable: true,
+    problemsTitle: "Ce que nous reproduisons en atelier",
     problems: [
-      "Clés de logement et clés de boîte aux lettres",
-      "Clés d'immeuble et de parties communes (sur demande autorisée)",
-      "Clés professionnelles et de locaux commerciaux",
-      "Badges et télécommandes, selon compatibilité et autorisation",
+      "Clés plates, clés plates couleur et clés à gorge",
+      "Clés à points et clés brevetées (selon autorisation)",
+      "Badges d'immeuble : copie sur place pour tous les membres du foyer",
+      "Télécommandes de portail et de garage",
+      "Clés de voiture avec transpondeur ou avec télécommande",
       "Doubles supplémentaires après un changement de cylindre",
     ],
+    stepsTitle: "Comment se passe une reproduction",
     steps: [
-      { title: "Identification de la clé", text: "Nous examinons le type de clé et le niveau de protection : clé ordinaire ou clé protégée." },
-      { title: "Vérification de l'autorisation", text: "Les clés protégées et les accès d'immeuble ne sont reproduits que dans le cadre d'une demande autorisée." },
-      { title: "Reproduction", text: "Réalisation sur machine Silca, puis essai sur la serrure." },
-      { title: "Remise", text: "Clés remises avec le nombre d'exemplaires convenu." },
+      { title: "Identification", text: "Nous examinons la clé, le badge ou la télécommande : modèle, compatibilité et niveau de protection." },
+      { title: "Vérification de l'autorisation", text: "Les clés brevetées, les clés à reproduction restreinte et les accès d'immeuble ne sont reproduits que dans le cadre d'une demande autorisée : nous demandons les justificatifs nécessaires." },
+      { title: "Prix annoncé", text: "Le prix exact vous est annoncé avant la reproduction, selon le modèle exact du support." },
+      { title: "Reproduction et essai", text: "Réalisation sur machine professionnelle, puis essai sur la serrure ou le lecteur quand c'est possible." },
+      { title: "Remise", text: "Vous repartez avec le nombre d'exemplaires convenu." },
     ],
-    good: "Pour les syndics et agences, nous pouvons organiser une procédure de commande : adresse, type de clé, quantité, personne autorisée, destination et modalités de remise. Cela garde la gestion des accès traçable et préserve la sécurité du bâtiment. Les tarifs dépendent du type de clé : devis sur demande.",
+    highlightsTitle: "Pourquoi faire reproduire vos clés chez nous",
+    highlights: [
+      "Reproduction sur place, en atelier : pas d'attente prolongée",
+      "Copie de badge d'immeuble en quelques minutes, adaptée aux copropriétés",
+      "Copie garantie 2 ans, satisfait ou remboursé",
+      "Prix « à partir de » affichés, exact annoncé avant reproduction",
+      "Atelier de serrurerie : clé usée, serrure à changer ou porte à sécuriser, tout se traite au même endroit",
+    ],
+    good: "Pour les syndics et agences, nous pouvons organiser une procédure de commande : adresse, type de clé, quantité, personne autorisée, destination et modalités de remise. Cela garde la gestion des accès traçable et préserve la sécurité du bâtiment. Une clé déjà très usée donne souvent des doubles imparfaits : dans ce cas, nous vous conseillons de partir d'un exemplaire en bon état ou de changer le cylindre.",
     faq: [
       {
-        q: "Pouvez-vous reproduire une clé « ne pas reproduire » ?",
-        a: "Les clés à reproduction restreinte ne peuvent être reproduites que dans le cadre d'une demande autorisée par le titulaire ou le gestionnaire. Nous demandons les justificatifs nécessaires.",
+        q: "Combien coûte un double de clé ?",
+        a: `Une clé plate démarre à ${rp("cle-plate")}, une clé à gorge à ${rp("cle-gorge")}, une clé à points à ${rp("cle-points")}, un badge à ${rp("badge")}, une télécommande de portail à ${rp("telecommande-portail")}, une clé de voiture avec transpondeur à ${rp("cle-voiture-transpondeur")} et une clé de voiture avec télécommande à ${rp("cle-voiture-telecommande")}. Le tarif exact dépend du modèle et vous est annoncé avant la reproduction.`,
       },
       {
-        q: "Reproduisez-vous les badges d'immeuble ?",
-        a: "Selon la compatibilité du système et avec l'autorisation du gestionnaire, oui. Contactez-nous avec la référence du système si vous la connaissez.",
+        q: "Peut-on copier un badge d'immeuble en quelques minutes ?",
+        a: `Oui, dans la plupart des cas la copie se fait sur place en quelques minutes, à partir de ${rp("badge")}. Elle dépend de la compatibilité du système et, pour un immeuble, de l'autorisation du gestionnaire ; nous vous le précisons avant de commencer.`,
       },
       {
-        q: "Quel est le prix d'un double de clé ?",
-        a: "Il dépend du type de clé (ordinaire, sécurité, badge, télécommande). Nous vous communiquons le prix avant la reproduction.",
+        q: "Pouvez-vous reproduire une clé « ne pas reproduire » ou brevetée ?",
+        a: "Les clés à reproduction restreinte ou brevetées ne peuvent être reproduites que dans le cadre d'une demande autorisée par le titulaire ou le gestionnaire. Nous demandons les justificatifs nécessaires.",
+      },
+      {
+        q: "Faites-vous les clés de voiture et les télécommandes ?",
+        a: `Oui : clés avec transpondeur à partir de ${rp("cle-voiture-transpondeur")}, clés avec télécommande à partir de ${rp("cle-voiture-telecommande")}, et télécommandes de portail à partir de ${rp("telecommande-portail")}. La compatibilité dépend de la marque et du modèle.`,
+      },
+      {
+        q: "Où se trouve l'atelier ?",
+        a: "Notre local d'accueil et atelier est à Neuilly-sur-Marne (93330) ; l'adresse exacte figure sur la page Contact. Pour une reproduction à domicile ou pour un syndic, contactez-nous.",
       },
     ],
     related: ["remplacement-cylindre", "controle-acces-badges", "syndics-copropriete"],

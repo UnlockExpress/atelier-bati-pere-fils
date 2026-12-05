@@ -28,6 +28,8 @@ export interface ServicePage {
   intro: string;
   /** Lignes de la grille tarifaire (ids de priceGrid) affichées dans le tableau ; [] = « sur devis » */
   priceIds: string[];
+  /** true = affiche le tableau « reproduction en atelier » (reproductionPrices de pricing.ts) à la place de la grille */
+  reproductionTable?: boolean;
   /** Prix « à partir de » affiché en en-tête (id de pricing.ts) */
   fromId?: string;
   /** Titre de la liste « cas » (défaut : « Dans quels cas nous appeler ») */

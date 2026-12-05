@@ -63,7 +63,8 @@
 .landing-list { list-style: none; padding: 0; display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .landing-list li { position: relative; padding: 4px 0 4px 30px; line-height: 1.55; }
 .landing-list li::before { content: "✓"; position: absolute; left: 0; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #e8f7ee; color: #15803d; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
-.landing-table { display: block; overflow-x: auto; }
+.landing-table { width: 100%; }
+@media (max-width: 700px) { .landing-table { display: block; overflow-x: auto; } }
 .landing-table th { background: #1A3A6B; color: #fff; }
 .landing-table tr:nth-child(even) td { background: #f8fafc; }
 
