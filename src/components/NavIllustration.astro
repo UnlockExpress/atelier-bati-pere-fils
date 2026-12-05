@@ -1,0 +1,41 @@
+---
+/** Illustrations originales (SVG inline) du côté « feature » des dropdowns. Décoratives : aria-hidden. */
+interface Props { art: "serrure" | "tarif" | "carte" | "immeuble" | "livre" | "bouclier" }
+const { art } = Astro.props;
+---
+<svg viewBox="0 0 240 150" aria-hidden="true" focusable="false" class="mn-art" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id={`mg-${art}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5C518" /><stop offset="1" stop-color="#d4a017" /></linearGradient>
+  </defs>
+  <circle cx="190" cy="30" r="46" fill="#ffffff" opacity=".06" /><circle cx="30" cy="130" r="38" fill="#ffffff" opacity=".05" />
+  {art === "serrure" && (<>
+    <rect x="62" y="54" width="68" height="70" rx="12" fill="#e2e8f0" /><path d="M78 54V40a18 18 0 0 1 36 0v14" fill="none" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round" />
+    <circle cx="96" cy="84" r="9" fill="#1A3A6B" /><rect x="92" y="88" width="8" height="18" rx="3" fill="#1A3A6B" />
+    <g transform="rotate(-24 170 96)"><circle cx="150" cy="96" r="14" fill="none" stroke={`url(#mg-${art})`} stroke-width="8" /><rect x="162" y="92" width="52" height="8" rx="3" fill={`url(#mg-${art})`} /><rect x="196" y="100" width="7" height="12" rx="2" fill={`url(#mg-${art})`} /><rect x="184" y="100" width="7" height="9" rx="2" fill={`url(#mg-${art})`} /></g>
+  </>)}
+  {art === "tarif" && (<>
+    <path d="M60 40h70l36 36-52 52-54-54z" fill="#e2e8f0" /><circle cx="80" cy="58" r="7" fill="#1A3A6B" />
+    <text x="96" y="100" font-size="30" font-weight="800" fill="#1A3A6B" font-family="Arial, sans-serif" transform="rotate(45 96 100)">€</text>
+    <rect x="150" y="34" width="56" height="70" rx="8" fill="url(#mg-tarif)" /><rect x="158" y="44" width="40" height="14" rx="3" fill="#1A3A6B" opacity=".85" />
+    <g fill="#1A3A6B" opacity=".75"><circle cx="164" cy="72" r="3.5" /><circle cx="178" cy="72" r="3.5" /><circle cx="192" cy="72" r="3.5" /><circle cx="164" cy="86" r="3.5" /><circle cx="178" cy="86" r="3.5" /><circle cx="192" cy="86" r="3.5" /></g>
+  </>)}
+  {art === "carte" && (<>
+    <path d="M30 44l50-14 50 14 50-14v82l-50 14-50-14-50 14z" fill="#e2e8f0" /><path d="M80 30v82M130 44v82" stroke="#94a3b8" stroke-width="2" />
+    <path d="M150 28c-18 0-30 13-30 29 0 20 30 48 30 48s30-28 30-48c0-16-12-29-30-29z" fill="url(#mg-carte)" /><circle cx="150" cy="57" r="11" fill="#1A3A6B" />
+  </>)}
+  {art === "immeuble" && (<>
+    <rect x="58" y="34" width="70" height="92" rx="4" fill="#e2e8f0" /><rect x="122" y="62" width="54" height="64" rx="4" fill="#cbd5e1" />
+    <g fill="#1A3A6B" opacity=".8">{[0,1,2].flatMap((r) => [0,1,2].map((c) => <rect x={68 + c * 20} y={44 + r * 22} width="11" height="13" rx="2" />))}</g>
+    <g fill="#1A3A6B" opacity=".6">{[0,1].flatMap((r) => [0,1].map((c) => <rect x={132 + c * 20} y={72 + r * 22} width="10" height="12" rx="2" />))}</g>
+    <rect x="86" y="104" width="14" height="22" rx="3" fill="url(#mg-immeuble)" /><rect x="40" y="126" width="160" height="6" rx="3" fill="#ffffff" opacity=".35" />
+  </>)}
+  {art === "livre" && (<>
+    <path d="M40 40q40-14 80 6v78q-40-20-80-6z" fill="#e2e8f0" /><path d="M200 40q-40-14-80 6v78q40-20 80-6z" fill="#cbd5e1" />
+    <g stroke="#94a3b8" stroke-width="3" stroke-linecap="round"><path d="M54 60q26-8 52 4M54 78q26-8 52 4M54 96q26-8 52 4" /><path d="M134 64q26-12 52-4M134 82q26-12 52-4" /></g>
+    <circle cx="170" cy="36" r="16" fill="url(#mg-livre)" /><text x="170" y="43" text-anchor="middle" font-size="20" font-weight="800" fill="#1A3A6B" font-family="Arial, sans-serif">?</text>
+  </>)}
+  {art === "bouclier" && (<>
+    <path d="M120 24l54 18v38c0 32-24 52-54 62-30-10-54-30-54-62V42z" fill="#e2e8f0" /><path d="M120 40l38 13v27c0 22-16 36-38 44-22-8-38-22-38-44V53z" fill="url(#mg-bouclier)" />
+    <path d="M102 82l13 13 25-28" fill="none" stroke="#1A3A6B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  </>)}
+</svg>
