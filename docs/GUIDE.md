@@ -186,3 +186,7 @@ Fichiers : `public/img/hero-cylindre.webp` (bureau) et `hero-cylindre-900.webp` 
 - **Certifications et assurances**, **Plan du site** (automatique), **Avis clients** (`src/data/reviews.ts`), **Contact**.
 - **Images des clés** : `public/img/cles/<id>.svg`, référencées par `reproductionPrices[].image` (remplaçables par de vraies photos, même chemin ou chemin modifié).
 - **Priorité des annonces** : `priority` (flyers = 10 par défaut) ; les plus prioritaires passent en premier dans le carrousel.
+
+## Assistant de chat (v23)
+
+Bouton « Aide rapide » en bas à gauche de chaque page. **Pas d'IA** : parcours écrits à l'avance dans `src/data/chatbot.ts` (prix et délais lus dans `pricing.ts` / `delais.ts`). Ajouter un cas = ajouter un nœud et le relier depuis `options` ; `mots` alimente la saisie libre. Fin de parcours : urgent → Appeler / WhatsApp (message pré-rempli) / Être rappelé ; non urgent → Être rappelé (envoi Web3Forms, clé DEVIS) / WhatsApp / Appeler, plus un lien utile. Fichiers : `src/components/Chatbot.astro`, `public/js/chatbot.js`, `public/css/chatbot.css`. Si vous ajoutez des icônes : `node scripts/build-icons.mjs`.
