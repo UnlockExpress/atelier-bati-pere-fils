@@ -4,8 +4,9 @@
   var list = document.getElementById("mn-list");
   var burger = document.getElementById("hamburger");
   if (!header || !list || !burger) return;
+  document.documentElement.classList.add("js-nav"); // le survol est alors géré ici (délais d'intention), pas par le CSS
   var items = Array.prototype.slice.call(list.querySelectorAll("[data-mn-item]"));
-  var mq = window.matchMedia("(max-width: 1240px)");
+  var mq = window.matchMedia("(max-width: 1380px)");
   var canHover = window.matchMedia("(hover: hover)");
 
   function setOpen(li, open) {
@@ -28,9 +29,19 @@
       if (mobile || keyboard || !canHover.matches) { var open = !li.classList.contains("is-open"); closeAll(li); setOpen(li, open); }
       else { closeAll(li); setOpen(li, true); } // clic souris pendant le survol : on garde ouvert
     });
-    li.addEventListener("mouseleave", function () { if (!mq.matches && canHover.matches) setOpen(li, false); });
+    // Survol avec délais : traverser un voisin en diagonale ne change pas de menu, et le menu ne se ferme pas dès que la souris quitte le bouton.
+    li.addEventListener("mouseenter", function () {
+      if (mq.matches || !canHover.matches) return;
+      clearTimeout(li._t);
+      var otherOpen = items.some(function (x) { return x !== li && x.classList.contains("is-open"); });
+      li._t = setTimeout(function () { closeAll(li); setOpen(li, true); }, otherOpen ? 170 : 60);
+    });
+    li.addEventListener("mouseleave", function () {
+      if (mq.matches || !canHover.matches) return;
+      clearTimeout(li._t);
+      li._t = setTimeout(function () { setOpen(li, false); }, 320);
+    });
     li.addEventListener("focusout", function (e) { if (!mq.matches && !li.contains(e.relatedTarget)) setOpen(li, false); });
-    li.addEventListener("mouseenter", function () { if (!mq.matches && canHover.matches) closeAll(li); });
   });
 
   burger.addEventListener("click", function (e) {

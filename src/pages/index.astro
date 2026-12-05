@@ -98,55 +98,55 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 
     <!-- chiffres clés -->
-    <section class="unlock-stats" data-aos="zoom-in">
+    <section class="trust" aria-labelledby="trust-title" data-aos="fade-up">
         <div class="container">
-            <div class="top-icons">
-                <div class="item">
-                    <i class="fa-solid fa-star"></i>
-                    <span>5.0/5 Google</span>
-                </div>
-
-                <div class="item">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span>Assuré RC Pro</span>
-                </div>
-
-                <div class="item">
-                    <i class="fa-solid fa-bolt"></i>
-                    <span>30 min à 1 h</span>
-                </div>
-
-                <div class="item">
-                    <i class="fa-solid fa-file-signature"></i>
-                    <span>Devis gratuit</span>
-                </div>
-
-                <div class="item">
-                    <i class="fa-solid fa-credit-card"></i>
-                    <span>CB acceptée</span>
-                </div>
+            <div class="trust-head">
+                <span class="trust-eyebrow">Pourquoi nous faire confiance</span>
+                <h2 id="trust-title">Un serrurier fiable, disponible 24h/24</h2>
             </div>
 
-            <div class="bottom-stats">
-                <div class="stat-card">
-                    <i class="fa-solid fa-clock"></i>
-                    <p class="stat-big">24/7</p>
-                    <p>Disponible</p>
-                </div>
+            <ul class="trust-cards">
+                <li>
+                    <a class="trust-card" href="/pages/contact">
+                        <span class="trust-ico"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
+                        <strong class="trust-big">24/7</strong>
+                        <span class="trust-lbl">Disponible</span>
+                        <small>Jours fériés compris</small>
+                    </a>
+                </li>
+                <li>
+                    <a class="trust-card" href="/pages/avis-clients">
+                        <span class="trust-ico"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+                        <strong class="trust-big">{reviewStats.rating.toFixed(1)}<span class="trust-unit">/5</span></strong>
+                        <span class="trust-lbl">{reviewStats.count}+ avis Google</span>
+                        <small>Lire les avis clients</small>
+                    </a>
+                </li>
+                <li>
+                    <a class="trust-card" href="/pages/intervention">
+                        <span class="trust-ico"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+                        <strong class="trust-big">{delais.arriveeUrgence}</strong>
+                        <span class="trust-lbl">Arrivée en urgence</span>
+                        <small>Estimatif selon le secteur</small>
+                    </a>
+                </li>
+                <li>
+                    <a class="trust-card" href="/pages/certifications-assurances">
+                        <span class="trust-ico"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                        <strong class="trust-big">RC Pro</strong>
+                        <span class="trust-lbl">+ garantie décennale</span>
+                        <small>Assurances et garanties</small>
+                    </a>
+                </li>
+            </ul>
 
-                <div class="stat-card">
-                    <i class="fa-solid fa-star"></i>
-                    <p class="stat-big">{reviewStats.rating.toFixed(1)}★</p>
-                    <p>{reviewStats.count}+ avis Google</p>
-                </div>
-
-                <div class="stat-card">
-                    <i class="fa-solid fa-shield"></i>
-                    <p class="stat-big">RC Pro</p>
-                    <p>+ garantie décennale</p>
-                </div>
-            </div>
-
+            <ul class="trust-chips">
+                <li><i class="fa-solid fa-file-signature" aria-hidden="true"></i> Devis gratuit</li>
+                <li><i class="fa-solid fa-euro-sign" aria-hidden="true"></i> Prix annoncé d'avance</li>
+                <li><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> Facture détaillée</li>
+                <li><i class="fa-solid fa-credit-card" aria-hidden="true"></i> CB acceptée</li>
+                <li><i class="fa-solid fa-lock" aria-hidden="true"></i> Matériel A2P disponible</li>
+            </ul>
         </div>
     </section>
 
