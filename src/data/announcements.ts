@@ -1,8 +1,9 @@
 
 import { company } from "./company";
 import { delais } from "./delais";
+import { reproductionPrices, euro } from "./pricing";
 
-export type AnnouncementLayout = "image" | "html" | "banner" | "flyer";
+export type AnnouncementLayout = "image" | "html" | "banner" | "flyer" | "liste";
 
 export type AnnouncementType = "info" | "promotion" | "urgence";
 
@@ -30,6 +31,13 @@ export interface Announcement {
   eyebrow?: string;
   background?: string | null;
 
+  /** Layout « liste » : lignes libellé + prix (ex. tarifs de reproduction de clés). */
+  items?: { label: string; price?: string }[];
+  /** Layout « liste » : arguments (titre + texte court). */
+  points?: { title: string; text: string }[];
+  /** Layout « liste » : petite mention en bas (ex. « Agréé pour les copropriétés »). */
+  note?: string;
+
   cta?: AnnouncementCTA | null;
   secondaryCta?: AnnouncementCTA | null;
 }
@@ -40,8 +48,9 @@ export interface Announcement {
  * AJOUTER   : copier un bloc { … } dans `announcements` avec un `id` unique.
  * SUPPRIMER : retirer le bloc.   DÉSACTIVER : `enabled: false`.
  * PLANIFIER : `startDate` / `endDate` au format "AAAA-MM-JJ" (ou null).
- * ORDRE     : aucune priorité — rotation automatique (nouvelle session = annonce suivante ; 1er passage = au hasard).
+ * ORDRE     : toutes les annonces actives se parcourent dans UNE seule fenêtre (flèches, points, clavier, balayage) ; l'annonce montrée en premier change à chaque nouvelle session.
  * LAYOUT    : "banner" (fond coloré), "html" (fond clair), "image" (image en haut + texte ; fichier dans public/img/announcements/),
+ *              "liste" (titre + lignes libellé/prix `items`, ou arguments `points`, + `note`),
  *              "flyer" (IMAGE SEULE, sans texte : affiche/flyer ; `title` = texte alternatif ; `cta` facultatif rend l'image cliquable).
  */
 export const announcements: Announcement[] = [
@@ -117,6 +126,42 @@ export const announcements: Announcement[] = [
     eyebrow: "Sécurité",
     cta: { label: "Voir nos tarifs", href: "/pages/tarifs" },
     secondaryCta: { label: "Demander un devis", href: "/pages/devis" },
+  },
+  // ── Annonce LISTE : tarifs de reproduction de clés (prix centralisés dans pricing.ts → reproductionPrices) ──
+  {
+    id: "tarifs-cles",
+    title: "Double de clés, badges et télécommandes",
+    message: "Reproduction en atelier, tarifs à partir de :",
+    type: "info",
+    layout: "liste",
+    enabled: true,
+    startDate: null,
+    endDate: null,
+    eyebrow: "Reproduction de clés",
+    items: reproductionPrices.map((p) => ({ label: p.label, price: `dès ${euro(p.from)}` })),
+    note: "Badge d'immeuble copié en 2 minutes · agréé pour les copropriétés",
+    cta: { label: "Nous contacter", href: `tel:${company.telephoneLien}` },
+    secondaryCta: { label: "Demander un devis", href: "/pages/devis" },
+  },
+  // ── Annonce LISTE : reproduction de badges ──
+  {
+    id: "reproduction-badges",
+    title: "Copiez ici tous vos badges d'immeuble",
+    message: "Reproduction de badges, sur place, en atelier.",
+    type: "promotion",
+    layout: "liste",
+    enabled: true,
+    startDate: null,
+    endDate: null,
+    eyebrow: "Reproduction de badges",
+    points: [
+      { title: "Pratique", text: "Copiez votre badge pour tous les membres de votre foyer." },
+      { title: "Rapide", text: "N'attendez pas : votre copie sur place en moins de 2 minutes." },
+      { title: "Garantie", text: "Copie garantie 2 ans. Satisfait ou remboursé." },
+    ],
+    note: "Agréé pour les copropriétés",
+    cta: { label: "Nous contacter", href: `tel:${company.telephoneLien}` },
+    secondaryCta: { label: "Où nous trouver", href: "/pages/entreprise" },
   },
   // ── Annonces FLYER (image seule, sans texte) : flyers de l'entreprise ──
   {

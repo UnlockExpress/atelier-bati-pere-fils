@@ -45,6 +45,19 @@ export const extraFromPrices: Record<string, number> = {
   "cle-entreprise-copropriete": 590,
 };
 
+/** Reproduction de clés, badges et télécommandes en atelier : prix « à partir de » (affiche de l'atelier). */
+export const reproductionPrices: { id: string; label: string; from: number }[] = [
+  { id: "cle-plate", label: "Clés plates", from: 7 },
+  { id: "cle-plate-couleur", label: "Clés plates couleur", from: 8 },
+  { id: "cle-gorge", label: "Clés à gorge", from: 15 },
+  { id: "badge", label: "Badge d'immeuble", from: 30 },
+  { id: "cle-points", label: "Clés à points", from: 35 },
+  { id: "telecommande-portail", label: "Télécommande portail", from: 55 },
+  { id: "cle-voiture-transpondeur", label: "Clé voiture avec transpondeur", from: 60 },
+  { id: "cle-brevetee", label: "Clés brevetées", from: 90 },
+  { id: "cle-voiture-telecommande", label: "Clé voiture avec télécommande", from: 130 },
+];
+
 const rows = new Map(priceGrid.map((r) => [r.id, r]));
 
 /** Prix « à partir de » d'un id (grille = minimum de la journée). Erreur si l'id est inconnu. */

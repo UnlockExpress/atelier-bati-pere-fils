@@ -171,3 +171,9 @@ Pour un audit d'accessibilité automatique : installer `axe-core` et l'exécuter
 ## Image de fond du héros (accueil)
 
 Fichiers : `public/img/hero-cylindre.webp` (bureau) et `hero-cylindre-900.webp` (mobile, plus léger). Réglages dans `public/css/style.css` (`.hero-bg`) : dégradés sombres pour la lisibilité du texte, position à droite. Pour changer le visuel : remplacer les deux fichiers (mêmes noms) en gardant la zone gauche sombre/vide.
+
+### Annonces : carrousel et layout « liste »
+
+- **Toutes les annonces actives s'affichent dans UNE seule fenêtre**, parcourable (flèches, points, touches ← →, balayage sur mobile). Une seule ouverture par session ; l'annonce montrée en premier change à chaque nouvelle session. Une seule annonce active = pas de navigation.
+- **Layout `liste`** : titre + lignes libellé/prix (`items`) ou arguments (`points`) + `note`. Idéal pour reproduire une affiche en version propre plutôt qu'en photo. Les tarifs de reproduction de clés sont dans `src/data/pricing.ts` (`reproductionPrices`).
+- **Affiches papier** : ne pas publier une photo prise à l'atelier (perspective, reflets). Soit recréer en `liste`, soit fournir le fichier d'origine (PDF/PNG de l'imprimeur) et l'utiliser en `flyer`.
