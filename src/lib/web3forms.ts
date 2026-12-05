@@ -14,3 +14,10 @@ function readKey(name: string, value: string | undefined): string {
 
 export const web3formsKeyAccueil = readKey("PUBLIC_WEB3FORMS_KEY_ACCUEIL", import.meta.env.PUBLIC_WEB3FORMS_KEY_ACCUEIL);
 export const web3formsKeyDevis = readKey("PUBLIC_WEB3FORMS_KEY_DEVIS", import.meta.env.PUBLIC_WEB3FORMS_KEY_DEVIS);
+
+/**
+ * Formulaire « partenariat syndics » (/pages/coproprietes) : clé dédiée facultative PUBLIC_WEB3FORMS_KEY_SYNDIC ;
+ * sans elle, les demandes partent avec la clé du formulaire Devis (même boîte mail).
+ */
+export const web3formsKeySyndic: string =
+  (import.meta.env.PUBLIC_WEB3FORMS_KEY_SYNDIC ?? "").trim() || web3formsKeyDevis;

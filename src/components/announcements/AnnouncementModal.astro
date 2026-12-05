@@ -31,6 +31,7 @@ import AnnouncementListe from "./AnnouncementListe.astro";
         data-enabled={announcement.enabled}
         data-start-date={announcement.startDate ?? ""}
         data-end-date={announcement.endDate ?? ""}
+        data-priority={announcement.priority ?? (announcement.layout === "flyer" ? 10 : 0)}
         hidden
       >
         {announcement.layout === "image" && (
@@ -111,16 +112,21 @@ import AnnouncementListe from "./AnnouncementListe.astro";
       const eligible = cards.filter(isEligible);
       if (eligible.length === 0) return [];
 
+      // Les annonces les plus prioritaires (flyers) passent en premier ;
+      // à l'intérieur de chaque groupe de même priorité on fait tourner la première à chaque session.
+      const prio = (c: HTMLElement) => Number(c.dataset.priority || 0);
+      const levels = [...new Set(eligible.map(prio))].sort((a, b) => b - a);
       const lastId = localStorage.getItem(ROTATION_KEY);
-      const lastIndex = eligible.findIndex(
-        (card) => card.dataset.announcementCard === lastId
-      );
-      const first =
-        lastIndex === -1
-          ? Math.floor(Math.random() * eligible.length)
-          : (lastIndex + 1) % eligible.length;
 
-      return [...eligible.slice(first), ...eligible.slice(0, first)];
+      return levels.flatMap((level) => {
+        const group = eligible.filter((c) => prio(c) === level);
+        const lastIndex = group.findIndex((c) => c.dataset.announcementCard === lastId);
+        const first =
+          lastIndex === -1
+            ? (level === levels[0] ? Math.floor(Math.random() * group.length) : 0)
+            : (lastIndex + 1) % group.length;
+        return [...group.slice(first), ...group.slice(0, first)];
+      });
     }
 
     const nav = modal.querySelector<HTMLElement>("[data-announcement-nav]");

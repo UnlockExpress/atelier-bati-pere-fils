@@ -22,6 +22,9 @@ export interface Announcement {
 
   enabled: boolean;
 
+  /** Ordre dans le carrousel : plus grand = affiché en premier (flyers = 10, autres = 0 par défaut). */
+  priority?: number;
+
   startDate?: string | null;
   endDate?: string | null;
 
@@ -32,7 +35,7 @@ export interface Announcement {
   background?: string | null;
 
   /** Layout « liste » : lignes libellé + prix (ex. tarifs de reproduction de clés). */
-  items?: { label: string; price?: string }[];
+  items?: { label: string; price?: string; image?: string }[];
   /** Layout « liste » : arguments (titre + texte court). */
   points?: { title: string; text: string }[];
   /** Layout « liste » : petite mention en bas (ex. « Agréé pour les copropriétés »). */
@@ -138,7 +141,7 @@ export const announcements: Announcement[] = [
     startDate: null,
     endDate: null,
     eyebrow: "Reproduction de clés",
-    items: reproductionPrices.map((p) => ({ label: p.label, price: `dès ${euro(p.from)}` })),
+    items: reproductionPrices.map((p) => ({ label: p.label, price: `dès ${euro(p.from)}`, image: p.image })),
     note: "Badge d'immeuble copié en 2 minutes · agréé pour les copropriétés",
     cta: { label: "Tarifs et détails", href: "/services/reproduction-cles" },
     secondaryCta: { label: "Appeler", href: `tel:${company.telephoneLien}` },
@@ -169,6 +172,7 @@ export const announcements: Announcement[] = [
     title: "Flyer Atelier Bati : serrurerie automobile, toutes marques, 24h/24 7j/7",
     type: "promotion",
     layout: "flyer",
+    priority: 10,
     enabled: true,
     startDate: null,
     endDate: null,
@@ -182,6 +186,7 @@ export const announcements: Announcement[] = [
     title: "Flyer Atelier Bati : serrurier de confiance en Île-de-France",
     type: "promotion",
     layout: "flyer",
+    priority: 10,
     enabled: true,
     startDate: null,
     endDate: null,

@@ -1,0 +1,57 @@
+---
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import ReviewCard from "../../components/ReviewCard.astro";
+import { company } from "../../data/company";
+import { reviews, reviewStats } from "../../data/reviews";
+
+const list = reviews;
+const schema = { "@type": "CollectionPage", name: "Avis clients", url: `${company.url}/pages/avis-clients` };
+const faq = [
+  { q: "D'où viennent les avis affichés ?", a: "Ils proviennent de notre fiche Google. Nous n'affichons que des avis réellement laissés par des clients, sans les modifier." },
+  { q: "Comment laisser un avis ?", a: "Depuis notre fiche Google (bouton « Laisser un avis » sur cette page). Quelques lignes sur l'intervention et le prix suffisent." },
+];
+---
+
+<LandingLayout
+  title="Avis clients | Serrurier Atelier Bati Père & Fils"
+  description={`Avis clients vérifiables sur Google : note de ${reviewStats.rating.toFixed(1)}/5 sur plus de ${reviewStats.count} avis. Lisez les retours de nos clients en Île-de-France.`}
+  path="/pages/avis-clients"
+  h1="Avis clients"
+  kicker="Ils nous ont fait confiance"
+  breadcrumb={[{ name: "Avis clients" }]}
+  schemas={[schema]}
+  faq={faq}
+>
+  <p slot="intro" class="landing-lead">
+    Nos clients nous notent <strong>{reviewStats.rating.toFixed(1)}/5</strong> sur Google, à partir de plus de {reviewStats.count} avis. Voici leurs retours, tels qu'ils les ont écrits.
+  </p>
+
+  <section class="landing-section reviews-summary">
+    <div class="reviews-score" aria-label={`Note moyenne ${reviewStats.rating.toFixed(1)} sur 5`}>
+      <strong>{reviewStats.rating.toFixed(1)}</strong>
+      <span class="reviews-stars" aria-hidden="true">★★★★★</span>
+      <span>+{reviewStats.count} avis Google</span>
+    </div>
+    <div class="reviews-actions">
+      <a class="plaquette-btn" href={reviewStats.mapsUrl} target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google" aria-hidden="true"></i> Lire tous les avis sur Google</a>
+      <a class="plaquette-link" href={reviewStats.mapsUrl} target="_blank" rel="noopener noreferrer">Laisser un avis</a>
+    </div>
+  </section>
+
+  <section class="landing-section">
+    <h2>Les derniers avis ({list.length})</h2>
+    <div class="reviews-grid">
+      {list.map((r) => <ReviewCard author={r.author} rating={r.rating} text={r.text} date={r.date} />)}
+    </div>
+    <p class="landing-note">Avis publiés sur Google, affichés sans modification. Les dates anciennes sont arrondies. Chiffres vérifiés le {new Date(reviewStats.updated).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}.</p>
+  </section>
+
+  <section class="landing-final">
+    <h2>Vous aussi, faites-nous confiance</h2>
+    <p>Prix annoncé avant intervention · {`24h/24 et 7j/7`}</p>
+    <div class="landing-cta">
+      <a class="btn-call" href={`tel:${company.telephoneLien}`}>Appeler {company.telephone}</a>
+      <a class="btn-devis" href="/pages/devis">Devis gratuit</a>
+    </div>
+  </section>
+</LandingLayout>

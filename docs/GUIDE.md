@@ -177,3 +177,12 @@ Fichiers : `public/img/hero-cylindre.webp` (bureau) et `hero-cylindre-900.webp` 
 - **Toutes les annonces actives s'affichent dans UNE seule fenêtre**, parcourable (flèches, points, touches ← →, balayage sur mobile). Une seule ouverture par session ; l'annonce montrée en premier change à chaque nouvelle session. Une seule annonce active = pas de navigation.
 - **Layout `liste`** : titre + lignes libellé/prix (`items`) ou arguments (`points`) + `note`. Idéal pour reproduire une affiche en version propre plutôt qu'en photo. Les tarifs de reproduction de clés sont dans `src/data/pricing.ts` (`reproductionPrices`).
 - **Affiches papier** : ne pas publier une photo prise à l'atelier (perspective, reflets). Soit recréer en `liste`, soit fournir le fichier d'origine (PDF/PNG de l'imprimeur) et l'utiliser en `flyer`.
+
+## Pages ajoutées (v22)
+
+- **Lexique** (`/pages/lexique`) : termes dans `src/data/lexique.ts` ; recherche, tri A→Z / Z→A / catégorie et filtres gérés par `public/js/lexique.js`. Un « voir aussi » inconnu fait échouer la build.
+- **Marques** (`/pages/marques`, `/marques/<slug>`) : `src/data/marques.ts`. Ne rien affirmer de non prouvé (pas d'agrément revendiqué).
+- **Syndics** (`/pages/coproprietes`) : formulaire de partenariat (clé `PUBLIC_WEB3FORMS_KEY_SYNDIC`, sinon la clé DEVIS) et plaquette PDF `public/docs/plaquette-syndics.pdf`. La plaquette est générée depuis `/pages/plaquette-syndics` : `npm run build`, puis `npm i --no-save playwright && npx playwright install chromium`, puis `npm run plaquette`, et commiter le PDF.
+- **Certifications et assurances**, **Plan du site** (automatique), **Avis clients** (`src/data/reviews.ts`), **Contact**.
+- **Images des clés** : `public/img/cles/<id>.svg`, référencées par `reproductionPrices[].image` (remplaçables par de vraies photos, même chemin ou chemin modifié).
+- **Priorité des annonces** : `priority` (flyers = 10 par défaut) ; les plus prioritaires passent en premier dans le carrousel.

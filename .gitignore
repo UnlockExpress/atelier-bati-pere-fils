@@ -117,3 +117,4 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+!public/docs/*.pdf

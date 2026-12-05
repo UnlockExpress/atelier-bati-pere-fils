@@ -11,7 +11,7 @@ import { getServicePages, servicePath, getZones, zonePath } from "../lib/landing
  */
 
 /** Pages à ne PAS mettre dans le sitemap (ex. "/pages/merci"). */
-const EXCLUDED = new Set<string>(["/pages/merci"]);
+const EXCLUDED = new Set<string>(["/pages/merci", "/pages/plaquette-syndics"]);
 
 const staticModules = import.meta.glob("./pages/*.astro");
 

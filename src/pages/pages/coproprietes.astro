@@ -1,0 +1,155 @@
+---
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import { company } from "../../data/company";
+import { delais } from "../../data/delais";
+import { about } from "../../data/about";
+import { web3formsKeySyndic } from "../../lib/web3forms";
+import { fromPrice, euro, nightSurchargePercent } from "../../data/pricing";
+
+const PLAQUETTE = "/docs/plaquette-syndics.pdf";
+const besoins = [
+  "Dépannage d'urgence 24h/24 (parties communes, portes, serrures)",
+  "Remplacement de cylindres / organigramme de clés",
+  "Contrôle d'accès, badges, télécommandes",
+  "Portes de hall, de garage, de parking, de local technique",
+  "Vitrerie et remplacement de vitrages",
+  "Métallerie : grilles, garde-corps, portillons",
+  "Mise en sécurité après effraction",
+  "Contrat d'entretien ou visite annuelle",
+];
+const faq = [
+  { q: "Intervenez-vous sur ordre de service d'un syndic ?", a: "Oui. Le syndic ou le gestionnaire nous transmet l'adresse, le contact sur place et la nature du problème ; nous annonçons le prix avant d'intervenir et nous envoyons un compte rendu." },
+  { q: "Pouvez-vous nous remettre un devis pour l'assemblée générale ?", a: `Oui. Nous établissons un devis détaillé pour les travaux soumis au vote (cylindres, contrôle d'accès, portes, vitrage). Réponse sous ${delais.reponseDevis} en général.` },
+  { q: "Disposez-vous d'une assurance ?", a: `Oui : ${about.assurance.garanties}. L'attestation est transmise sur demande.` },
+  { q: "Intervenez-vous la nuit et le week-end ?", a: `Oui, 24h/24 et 7j/7. Une majoration de ${nightSurchargePercent} % s'applique la nuit, le week-end et les jours fériés ; elle est indiquée avant intervention.` },
+];
+const schema = {
+  "@type": "Service",
+  name: "Serrurerie, vitrerie et contrôle d'accès pour syndics et copropriétés",
+  provider: { "@id": `${company.url}/#entreprise` },
+  areaServed: "Paris et Île-de-France",
+  serviceType: "Serrurerie pour syndics de copropriété",
+};
+---
+
+<LandingLayout
+  title="Syndics et copropriétés : partenariat serrurerie 24h/24"
+  description="Syndics, gestionnaires et conseils syndicaux : dépannage 24h/24, cylindres, badges, vitrerie et métallerie. Téléchargez notre plaquette et demandez un partenariat."
+  path="/pages/coproprietes"
+  h1="Serrurerie et vitrerie pour syndics et copropriétés en Île-de-France"
+  kicker="Syndics · Gestionnaires · Conseils syndicaux"
+  breadcrumb={[{ name: "Syndics et copropriétés" }]}
+  schemas={[schema]}
+  faq={faq}
+>
+  <p slot="intro" class="landing-lead">
+    Un interlocuteur unique pour vos immeubles : dépannage d'urgence, entretien des fermetures, gestion des clés et des badges, travaux votés en assemblée. Prix annoncé avant intervention, compte rendu systématique.
+  </p>
+
+  <section class="landing-section">
+    <h2>Ce que nous faisons pour vos immeubles</h2>
+    <ul class="landing-list">
+      <li>Dépannage 24h/24 : porte de hall, porte palière, local technique, parking.</li>
+      <li>Remplacement de cylindres et mise en place d'un organigramme de clés.</li>
+      <li>Badges, télécommandes et contrôle d'accès (<a href="/services/controle-acces-badges">en savoir plus</a>).</li>
+      <li>Vitrerie, remplacement de vitrages et mise en sécurité après effraction.</li>
+      <li>Métallerie : grilles, garde-corps, portillons, portes métalliques.</li>
+      <li>Devis détaillés pour assemblée générale.</li>
+    </ul>
+    <p>Détail de l'offre : <a href="/services/syndics-copropriete">page Syndics et copropriétés</a>. À titre indicatif, une ouverture de porte démarre à {euro(fromPrice("porte-claquee"))} TTC en journée.</p>
+  </section>
+
+  <section class="landing-section">
+    <h2>Comment fonctionne le partenariat</h2>
+    <ol class="landing-steps">
+      <li><strong>Premier échange</strong> : vous nous décrivez votre portefeuille (nombre de copropriétés, secteurs, besoins récurrents).</li>
+      <li><strong>Cadrage</strong> : nous convenons du mode de demande (téléphone, e-mail), des contacts sur place et des documents attendus (devis, compte rendu, facture au nom de la copropriété).</li>
+      <li><strong>Interventions</strong> : prix annoncé avant travaux, intervention puis compte rendu avec photos si besoin.</li>
+      <li><strong>Suivi</strong> : bilan périodique et propositions d'amélioration (clés, accès, sécurisation).</li>
+    </ol>
+    <p>Les conditions (délais, périodicité, tarifs au volume) sont définies ensemble, par écrit, selon votre portefeuille. Réponse à votre demande sous {delais.reponseDevis}.</p>
+  </section>
+
+  <section class="landing-section plaquette-box" id="plaquette">
+    <div>
+      <h2>Notre plaquette pour syndics</h2>
+      <p>Une présentation de 2 pages (services, méthode, garanties, contacts) à transmettre à votre conseil syndical ou à joindre à une consultation.</p>
+      <p class="landing-note">Format PDF · à imprimer ou à transmettre par e-mail.</p>
+    </div>
+    <div class="plaquette-actions">
+      <a class="plaquette-btn" href={PLAQUETTE} download="plaquette-atelier-bati-syndics.pdf" data-plaquette>
+        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Télécharger la plaquette (PDF)
+      </a>
+      <a class="plaquette-link" href="/pages/plaquette-syndics" target="_blank" rel="noopener">Voir en ligne</a>
+    </div>
+  </section>
+
+  <section class="landing-section" id="partenariat">
+    <h2>Demande de partenariat</h2>
+    <p>Remplissez ce formulaire : nous revenons vers vous sous {delais.reponseDevis}. Pour une urgence, appelez le <a href={`tel:${company.telephoneLien}`}>{company.telephone}</a>.</p>
+
+    <form class="partner-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value={web3formsKeySyndic} />
+      <input type="hidden" name="subject" value="Demande de partenariat syndic – Atelier Bati Père & Fils" />
+      <input type="hidden" name="from_name" value="Site Atelier Bati Père & Fils – Syndics" />
+      <input type="hidden" name="redirect" value={`${company.url}/pages/merci`} />
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+
+      <fieldset>
+        <legend>Votre structure</legend>
+        <div class="pf-grid">
+          <label>Cabinet / société *<input name="societe" required autocomplete="organization" /></label>
+          <label>Type de structure *
+            <select name="structure" required>
+              <option value="">Choisir…</option>
+              <option>Syndic professionnel</option>
+              <option>Syndic bénévole / coopératif</option>
+              <option>Conseil syndical</option>
+              <option>Agence immobilière / gestionnaire de biens</option>
+              <option>Bailleur social</option>
+              <option>Autre</option>
+            </select>
+          </label>
+          <label>Nombre de copropriétés gérées<input name="nb_coproprietes" type="number" min="1" inputmode="numeric" /></label>
+          <label>Nombre de lots (approx.)<input name="nb_lots" type="number" min="1" inputmode="numeric" /></label>
+          <label class="pf-wide">Communes / arrondissements concernés<input name="secteurs" placeholder="ex. Paris 20e, Montreuil, Bagnolet" /></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Vos besoins</legend>
+        <div class="pf-checks">
+          {besoins.map((b) => <label><input type="checkbox" name="besoins[]" value={b} /> {b}</label>)}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Votre contact</legend>
+        <div class="pf-grid">
+          <label>Nom et prénom *<input name="nom" required autocomplete="name" /></label>
+          <label>Fonction<input name="fonction" autocomplete="organization-title" placeholder="ex. gestionnaire, syndic bénévole" /></label>
+          <label>E-mail *<input name="email" type="email" required autocomplete="email" /></label>
+          <label>Téléphone *<input name="telephone" type="tel" required autocomplete="tel" inputmode="tel" /></label>
+          <label>Mode de contact préféré
+            <select name="contact_prefere">
+              <option>Téléphone</option>
+              <option>E-mail</option>
+              <option>WhatsApp</option>
+            </select>
+          </label>
+          <label>Quand vous rappeler ?
+            <select name="creneau">
+              <option>Dès que possible</option>
+              <option>Matin</option>
+              <option>Après-midi</option>
+            </select>
+          </label>
+          <label class="pf-wide">Message<textarea name="message" rows="4" placeholder="Précisions utiles : calendrier, appel d'offres, contraintes d'accès…"></textarea></label>
+        </div>
+      </fieldset>
+
+      <label class="pf-consent"><input type="checkbox" name="consentement" value="oui" required /><span>J'accepte que ces informations soient utilisées pour répondre à ma demande (voir la <a href="/pages/confidentialite">politique de confidentialité</a>). *</span></label>
+      <button class="plaquette-btn" type="submit">Envoyer ma demande de partenariat</button>
+    </form>
+  </section>
+</LandingLayout>
