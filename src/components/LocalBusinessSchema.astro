@@ -31,30 +31,15 @@ const data = {
     addressLocality: company.adresse.ville,
     addressCountry: "FR",
   },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 48.8570284,
-    longitude: 2.5327511,
-  },
+  geo: { "@type": "GeoCoordinates", latitude: 48.8570284, longitude: 2.5327511 },
   areaServed: [
     { "@type": "AdministrativeArea", name: "Paris" },
     { "@type": "AdministrativeArea", name: "Île-de-France" },
-    ...getZones().map((z) => ({
-      "@type": z.type === "ville" ? "City" : "AdministrativeArea",
-      name: z.name,
-    })),
+    ...getZones().map((z) => ({ "@type": z.type === "ville" ? "City" : "AdministrativeArea", name: z.name })),
   ],
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
-    dayOfWeek: [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday",
-    ],
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     opens: "00:00",
     closes: "23:59",
   },

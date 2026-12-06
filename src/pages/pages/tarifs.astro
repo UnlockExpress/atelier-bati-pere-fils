@@ -1,413 +1,73 @@
 ---
+import LandingLayout from "../../layouts/LandingLayout.astro";
 import ZoneChips from "../../components/ZoneChips.astro";
 import { company } from "../../data/company";
-import { priceGrid, range, nightRange, nightSurchargePercent, dayHours, fromShort } from "../../data/pricing";
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getServicePages, servicePath } from "../../lib/landing";
+import { priceGrid, range, nightRange, nightSurchargePercent, dayHours, fromTTC } from "../../data/pricing";
+
+const services = getServicePages().filter((s) => s.fromId);
+const faq = [
+  { q: "Les tarifs incluent-ils le déplacement ?", a: "Oui, les tarifs TTC de la grille incluent le déplacement et la main-d'œuvre à Paris et en proche banlieue. Le devis est communiqué avant l'intervention." },
+  { q: "Pourquoi les prix varient-ils autant ?", a: "Le prix final dépend du type de serrure (monopoint, multipoints, blindée), de la marque, de l'horaire d'intervention (jour, nuit, week-end) et de la complexité technique. C'est pourquoi un prix précis est annoncé avant de se déplacer." },
+  { q: "Y a-t-il une majoration la nuit et le week-end ?", a: `Oui, une majoration de ${nightSurchargePercent} % s'applique la nuit (20h-8h), le week-end et les jours fériés. Elle est toujours annoncée avant l'intervention.` },
+  { q: "Comment obtenir un devis précis ?", a: `Appelez-nous au ${company.telephone} ou envoyez votre demande via la page devis : décrivez votre situation (type de porte, serrure, urgence) et nous vous communiquons un tarif avant de nous déplacer.` },
+  { q: "L'assurance peut-elle rembourser l'intervention ?", a: "Dans de nombreux cas (effraction, tentative de cambriolage, perte de clés selon contrat). Nous fournissons une facture détaillée pour vos démarches auprès de votre assureur." },
+  { q: "Le paiement se fait-il avant ou après l'intervention ?", a: "Après : vous payez une fois le travail terminé et validé, par carte bancaire ou en espèces. Nous ne demandons pas d'acompte pour une intervention de dépannage." },
+];
 ---
 
-<BaseLayout
-  title={"Tarifs serrurier Paris, prix clairs | Atelier Bati Père & Fils"}
-  description={
-    "Consultez nos tarifs de serrurerie à Paris. Prix clairs, sans surprise. Intervention rapide en Île-de-France avec Atelier Bati Père & Fils."
-  }
+<LandingLayout
+  title="Tarifs serrurier Paris, prix clairs | Atelier Bati Père & Fils"
+  description="Consultez nos tarifs de serrurerie à Paris. Prix clairs, sans surprise. Intervention rapide en Île-de-France avec Atelier Bati Père & Fils."
   path="/pages/tarifs"
-  current="tarifs"
+  h1="Tarifs serrurier Paris : des prix transparents"
+  kicker="Disponible 24h/24 – 7j/7"
+  breadcrumb={[{ name: "Tarifs" }]}
+  faq={faq}
 >
-  <Fragment slot="head">
-    <link rel="stylesheet" href="/css/tarifs.css" />
-    <link
-      rel="stylesheet"
-      href="/libs/aos/aos.css"
-    />
-    <script
-      is:inline
-      src="/libs/aos/aos.js"
-      defer
-    ></script>
-    <script is:inline src="/js/dataAOS.js" defer></script>
-    <link rel="stylesheet" href="/css/special.css" />
-    <script is:inline src="/js/faqAccordion.js" defer></script>
-  </Fragment>
+  <p slot="intro" class="landing-lead">
+    Tous nos prix TTC incluent déplacement et main-d'œuvre. Devis gratuit par téléphone, tarif annoncé avant intervention, sans frais cachés.
+  </p>
 
-  <!--HERO-->
-  <!-- HERO -->
-<div id="main" role="main">
-  <section class="hero">
-    <div class="hero-badge">Disponible 24h/24 – 7j/7</div>
-    <h1>
-      Tarifs Serrurier Paris – Prix 2026 <span>Transparents</span>
-    </h1>
-    <p>
-      Tous nos prix TTC incluent déplacement et main-d'œuvre. Devis gratuit par
-      téléphone, tarif ferme avant intervention. Aucun frais caché.
-    </p>
-
-    <div class="contact-btn">
-      <a href={`tel:${company.telephoneLien}`}>
-        <i class="fa-solid fa-phone"></i>
-        Appel Urgence
-      </a>
-      <a href={company.whatsapp}>
-        <i class="fa-brands fa-whatsapp"></i>
-        WhatsApp
-      </a>
-      <a href="/pages/devis">
-        <i class="fa-solid fa-calculator"></i>
-        Devis Gratuit
-      </a>
-    </div>
-  </section>
-
-  <!--TARIFS GRILLES-->
-  <section class="tarif-grille" data-aos="zoom-in">
-    <div class="container">
-      <h2>Grille tarifaire complète</h2>
-
-      <p class="tarif-info">
-        Majoration nuit (20h–8h), week-end et jours fériés :{" "}
-        <strong>+{nightSurchargePercent}%</strong>
-      </p>
-    </div>
-  </section>
-
-  <!--TABLE-->
-  <section class="tarifs-table">
-    <div class="container">
-      <table class="pricing-table">
-        <thead data-aos="fade-down">
-          <tr>
-            <th>Service</th>
-            <th>Jour ({dayHours})</th>
-            <th>Nuit / Week-end</th>
-          </tr>
+  <section class="landing-section">
+    <h2>Grille tarifaire</h2>
+    <p>Majoration nuit (20h–8h), week-end et jours fériés : <strong>+{nightSurchargePercent} %</strong>.</p>
+    <div class="landing-table-wrap">
+      <table class="landing-table">
+        <thead>
+          <tr><th scope="col">Service</th><th scope="col">Jour ({dayHours})</th><th scope="col">Nuit / week-end</th></tr>
         </thead>
-
-        <tbody data-aos="fade-up">
+        <tbody>
           {priceGrid.map((row) => (
-            <tr>
-              <td>{row.label}</td>
-              <td>{range(row.day)}</td>
-              <td>{range(nightRange(row))}</td>
-            </tr>
+            <tr><th scope="row">{row.label}</th><td>{range(row.day)}</td><td>{range(nightRange(row))}</td></tr>
           ))}
         </tbody>
       </table>
     </div>
+    <p class="landing-note">
+      Prix indicatifs TTC : ils peuvent varier selon la marque du matériel, le niveau de sécurité et la complexité de l'intervention. Le devis exact est communiqué avant le déplacement.
+    </p>
   </section>
 
-  <!--NOTE-INFO-->
-  <section class="note-info" data-aos="zoom-in">
-    <div class="container">
-      <div class="info-box">
-        <i class="fa-solid fa-lightbulb"></i>
-        <p>
-          Bon à savoir : Les prix ci-dessus sont indicatifs TTC et peuvent
-          varier selon la marque du matériel, le niveau de sécurité et la
-          complexité de l'intervention. Le devis exact est toujours communiqué
-          par téléphone avant déplacement.
-        </p>
-      </div>
-    </div>
+  <section class="landing-section">
+    <h2>Pourquoi nos tarifs sont transparents</h2>
+    <ul class="landing-list">
+      <li><strong>Devis gratuit</strong> — prix communiqué par téléphone avant déplacement.</li>
+      <li><strong>Paiement après</strong> — vous payez une fois l'intervention terminée et validée (CB, espèces).</li>
+      <li><strong>Facture détaillée</strong> — fournie pour vos démarches d'assurance ou votre comptabilité.</li>
+    </ul>
   </section>
 
-  <!--Tarifs-transparents-->
-  <section class="tarifs-transparents">
-    <div class="container">
-      <h2 data-aos="fade-up">Pourquoi nos tarifs sont transparents</h2>
-
-      <div class="transpa-grid">
-        <div class="transpa-card" data-aos="zoom-in">
-          <i class="fa-solid fa-file-signature"></i>
-          <h3>Devis gratuit</h3>
-          <p>
-            Prix communiqué par téléphone avant déplacement. Aucune surprise à
-            l'arrivée du technicien.
-          </p>
-        </div>
-
-        <div class="transpa-card" data-aos="zoom-in">
-          <i class="fa-solid fa-credit-card"></i>
-          <h3>Paiement après</h3>
-          <p>
-            Vous payez uniquement après l'intervention terminée et validée. CB,
-            espèces acceptés.
-          </p>
-        </div>
-
-        <div class="transpa-card" data-aos="zoom-in">
-          <i class="fa-solid fa-file-invoice"></i>
-          <h3>Facture détaillée</h3>
-          <p>
-            Facture officielle fournie systématiquement pour vos démarches
-            d'assurance ou votre comptabilité.
-          </p>
-        </div>
-      </div>
-    </div>
+  <section class="landing-section">
+    <h2>Prix « à partir de » par prestation</h2>
+    <ul class="landing-list">
+      {services.map((s) => <li><a href={servicePath(s.slug)}>{s.name}</a> — {fromTTC(s.fromId!)}</li>)}
+    </ul>
   </section>
 
-  <!-- FAQ -->
-  <section class="faq" id="faq">
-    <div class="container">
-      <div class="section-header fade-in">
-        <p>Questions fréquentes sur nos tarifs</p>
-      </div>
-      <div class="faq-grid">
-        <div class="faq-card fade-in" data-aos="fade-up">
-          <div class="faq-question">
-            <span>Les tarifs incluent-ils le déplacement ?</span>
-          </div>
-          <i class="fa-solid fa-plus"></i>
-          <span class="span"></span>
-          <hr />
-          <div class="faq-answer">
-            <p>
-              Oui, tous nos tarifs TTC incluent le déplacement et la
-              main-d'œuvre dans Paris et proche banlieue. Aucun frais caché. Le
-              devis est communiqué par téléphone avant l'intervention.
-            </p>
-          </div>
-        </div>
-        <div class="faq-card fade-in" data-aos="fade-up">
-          <div class="faq-question">
-            <span>Pourquoi les prix varient-ils autant ?</span>
-          </div>
-          <i class="fa-solid fa-plus"></i>
-          <span class="span"></span>
-          <hr />
-          <div class="faq-answer">
-            <p>
-              Le prix final dépend du type de serrure (monopoint, multipoints,
-              blindée), de la marque (Fichet, Vachette, Bricard), de l'horaire
-              d'intervention (jour/nuit/week-end) et de la complexité technique.
-              C'est pourquoi nous donnons un devis précis par téléphone.
-            </p>
-          </div>
-        </div>
-        <div class="faq-card fade-in" data-aos="fade-up">
-          <div class="faq-question">
-            <span>Y a t-il une majoration la nuit et le week-end ?</span>
-          </div>
-          <i class="fa-solid fa-plus"></i>
-          <span class="span"></span>
-          <hr />
-          <div class="faq-answer">
-            <p>
-              Oui, une majoration de 50% s'applique pour les interventions de
-              nuit (20h-8h), les week-ends et les jours fériés. Cette majoration
-              est légale et transparente, toujours annoncée avant
-              l'intervention.
-            </p>
-          </div>
-        </div>
-        <div class="faq-card fade-in" data-aos="fade-up">
-          <div class="faq-question">
-            <span>Comment obtenir un devis préçis ?</span>
-          </div>
-          <i class="fa-solid fa-plus"></i>
-          <span class="span"></span>
-          <hr />
-          <div class="faq-answer">
-            <p>
-              Appelez-nous au {company.telephone} ou utilisez notre simulateur de
-              prix en ligne. Décrivez votre situation (type de porte, serrure,
-              urgence) et nous vous communiquons un tarif ferme avant de nous
-              déplacer.
-            </p>
-          </div>
-        </div>
-        <div class="faq-card fade-in" data-aos="fade-up">
-          <div class="faq-question">
-            <span>L'assurance peut-elle rembourser l'intervention ?</span>
-          </div>
-          <i class="fa-solid fa-plus"></i>
-          <span class="span"></span>
-          <hr />
-          <div class="faq-answer">
-            <p>
-              Oui, dans de nombreux cas : effraction, tentative de cambriolage,
-              perte de clés (selon contrat). Nous fournissons systématiquement
-              une facture détaillée pour vos démarches auprès de votre assureur.
-            </p>
-          </div>
-        </div>
-        <div class="faq-card fade-in" data-aos="fade-up">
-          <div class="faq-question">
-            <span>Le paiement se fait-il avant ou après l'intervention ?</span>
-          </div>
-          <i class="fa-solid fa-plus"></i>
-          <span class="span"></span>
-          <hr />
-          <div class="faq-answer">
-            <p>
-              Toujours après. Vous payez uniquement une fois le travail terminé
-              et validé. Nous acceptons carte bancaire, espèces et chèque. Nous
-              ne demandons jamais d'acompte.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+  <section class="landing-section">
+    <h2>Zones d'intervention</h2>
+    <p>Nous intervenons dans tout Paris (1<sup>er</sup> au 20<sup>e</sup> arrondissement) et en Île-de-France.</p>
+    <ZoneChips />
   </section>
-
-  <!--MAIN-->
-    <div class="main-inner">
-<section>
-      <h2 class="section-title">
-        <span class="section-icon">🔑</span>
-        Nos services de serrurerie
-      </h2>
-      <div class="services-grid">
-        <div class="service-card">
-          <span class="service-card-icon">🚪</span>
-          <div>
-            <a href="/services/ouverture-porte">Ouverture de porte</a>
-            <p class="price">{fromShort("porte-claquee")}</p>
-          </div>
-        </div>
-
-        <div class="service-card">
-          <span class="service-card-icon">🔒</span>
-          <div>
-            <a href="/services/changement-serrure">Changement de serrure</a>
-            <p class="price">{fromShort("cylindre-standard")}</p>
-          </div>
-        </div>
-
-        <div class="service-card">
-          <span class="service-card-icon">🛡️</span>
-          <div>
-            <a href="/services/blindage-porte">Blindage de porte</a>
-          </div>
-        </div>
-
-        <div class="service-card">
-          <span class="service-card-icon">⚙️</span>
-          <div>
-            <a href="/services/remplacement-cylindre">Remplacement de cylindre</a>
-          </div>
-        </div>
-
-        <div class="service-card">
-          <span class="service-card-icon">🔧</span>
-          <div>
-            <a href="/services/serrure-bloquee-cle-cassee">Réparation de serrure</a>
-          </div>
-        </div>
-
-        <div class="service-card">
-          <span class="service-card-icon">🏃</span>
-          <div>
-            <a href="/services/ouverture-porte">Porte claquée</a>
-            <p class="price">Intervention rapide</p>
-          </div>
-        </div>
-
-        <div class="service-card">
-          <span class="service-card-icon">🪟</span>
-          <div>
-            <a href="/services/vitrerie-urgence">Vitrier urgence</a>
-            <p class="price">Remplacement vitre</p>
-          </div>
-        </div>
-
-        <div class="service-card">
-          <span class="service-card-icon">🔲</span>
-          <div>
-            <a href="/services/vitrerie-urgence">Double vitrage</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title">
-        <span class="section-icon">📍</span>
-        Zones d'intervention
-      </h2>
-      <p class="zones-intro">
-        Nous intervenons dans tout <a href="/zones/paris-15">Paris</a> (1<sup>er</sup> au 20<sup>e</sup>{" "}
-        arrondissement) et en Île-de-France : Boulogne-Billancourt, Versailles,
-        Nanterre, <a href="/zones/saint-denis">Saint-Denis</a>, <a href="/zones/creteil">Créteil</a>, <a href="/zones/montreuil">Montreuil</a>, Argenteuil, Courbevoie,
-        Levallois-Perret, Neuilly-sur-Seine, Issy-les-Moulineaux, <a href="/zones/vincennes">Vincennes</a>,
-        Sarcelles, Évry, Cergy, et plus de 80 communes.
-      </p>
-      <ZoneChips />
-    </section>
-
-    <section>
-      <h2 class="section-title">
-        <span class="section-icon">✅</span>
-        Pourquoi choisir Atelier Bati Père & Fils ?
-      </h2>
-      <div class="trust-grid">
-        <div class="trust-item">
-          <span class="trust-icon">⭐</span>
-          <div class="trust-text">
-            <strong>
-              <span class="stars">★★★★★</span> 5/5 sur Google
-            </strong>
-            <span>Plus de 30 avis clients vérifiés</span>
-          </div>
-        </div>
-
-        <div class="trust-item">
-          <span class="trust-icon">⚡</span>
-          <div class="trust-text">
-            <strong>Arrivée en 30 min à 1 h</strong>
-            <span>Délai indicatif, Paris et Île-de-France</span>
-          </div>
-        </div>
-
-        <div class="trust-item">
-          <span class="trust-icon">💬</span>
-          <div class="trust-text">
-            <strong>Devis gratuit et transparent</strong>
-            <span>Avant toute intervention</span>
-          </div>
-        </div>
-
-        <div class="trust-item">
-          <span class="trust-icon">🏅</span>
-          <div class="trust-text">
-            <strong>Artisan assuré</strong>
-            <span>Assuré RC Pro et garantie décennale</span>
-          </div>
-        </div>
-
-        <div class="trust-item">
-          <span class="trust-icon">💰</span>
-          <div class="trust-text">
-            <strong>Prix fixes affichés</strong>
-            <span>Sans surprise ni majoration abusive</span>
-          </div>
-        </div>
-
-        <div class="trust-item">
-          <span class="trust-icon">🧾</span>
-          <div class="trust-text">
-            <strong>Facture pour assurance</strong>
-            <span>Fournie sur place</span>
-          </div>
-        </div>
-
-        <div class="trust-item">
-          <span class="trust-icon">💳</span>
-          <div class="trust-text">
-            <strong>Paiement CB, espèces ou virement</strong>
-            <span>Accepté</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="links-row">
-      <a href="/#avis">Avis clients</a>
-      <span class="sep">|</span>
-      <a href="/pages/devis">Devis gratuit</a>
-      <span class="sep">|</span>
-      <a href="/pages/blog">Blog serrurerie</a>
-    </div>
-</div>
-</div>
-</BaseLayout>
+</LandingLayout>

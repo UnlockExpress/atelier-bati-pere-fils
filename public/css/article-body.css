@@ -116,13 +116,15 @@ nav.fil-nav { margin: 92px 0 18px; }
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: 999px;
   font-family: var(--font-heading); font-weight: 700; font-size: 16px; text-decoration: none !important; transition: var(--transition);
 }
-.btn-urgence-call, .contact-urgence .btn.tel, .author-cta .btn-call { background: var(--gold); color: var(--black) !important; box-shadow: var(--shadow-gold); }
-.btn-urgence-call:hover, .contact-urgence .btn.tel:hover, .author-cta .btn-call:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-urgence-call, .author-cta .btn-call { background: var(--gold); color: var(--black) !important; box-shadow: var(--shadow-gold); }
+.contact-urgence .btn.tel { background: var(--navy); color: #fff !important; box-shadow: 0 6px 16px rgba(26, 58, 107, .22); }
+.btn-urgence-call:hover, .author-cta .btn-call:hover { background: var(--gold-light); transform: translateY(-2px); }
 .btn-urgence-devis, .author-cta .btn-devis { background: transparent; color: #fff !important; border: 2px solid rgba(255, 255, 255, .6); }
 .btn-urgence-devis:hover, .author-cta .btn-devis:hover { background: #fff; color: var(--navy) !important; }
 .contact-urgence { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius); padding: 22px; }
-.contact-urgence .btn.whatsapp { background: #25d366; color: #052e16 !important; }
-.contact-urgence .btn.whatsapp:hover { background: #1ebe5b; transform: translateY(-2px); }
+.contact-urgence .btn.whatsapp { background: #2E7D5B; color: #fff !important; }
+.contact-urgence .btn.tel:hover { background: var(--navy-light); transform: translateY(-2px); }
+.contact-urgence .btn.whatsapp:hover { background: #256a4c; transform: translateY(-2px); }
 
 /* ---------- Pied d'article ---------- */
 .article-foot { margin-top: clamp(40px, 6vw, 72px); display: grid; gap: 40px; }

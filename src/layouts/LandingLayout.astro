@@ -54,6 +54,7 @@ const scripts = jsonLd.map((d) => JSON.stringify(d).replace(/</g, "\\u003c"));
   <Fragment slot="head">
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="/css/landing.css" />
+    <slot name="head" />
     {scripts.map((s) => <script type="application/ld+json" set:html={s} />)}
   </Fragment>
 

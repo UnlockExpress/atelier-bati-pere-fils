@@ -14,14 +14,7 @@ interface Props {
   description: string;
   /** Chemin de la page (ex. "/pages/mention"), pour la balise canonical */
   path: string;
-  current?:
-    | "services"
-    | "tarifs"
-    | "intervention"
-    | "galerie"
-    | "devis"
-    | "faq"
-    | "blog";
+  current?: "services" | "tarifs" | "intervention" | "galerie" | "devis" | "faq" | "blog";
   home?: boolean;
   ogImage?: string;
   noindex?: boolean;
@@ -42,24 +35,11 @@ const canonical = new URL(path, company.url).href;
 
 /** Fil d'Ariane structuré (Google) ajouté automatiquement aux pages /pages/* indexables. */
 const crumbLabels: Record<string, string> = {
-  services: "Services",
-  tarifs: "Tarifs",
-  intervention: "Zones d'intervention",
-  galerie: "Galerie",
-  devis: "Devis",
-  faq: "FAQ",
-  blog: "Blog",
-  entreprise: "L'entreprise",
-  mention: "Mentions légales",
-  cgv: "Conditions générales de vente",
+  services: "Services", tarifs: "Tarifs", intervention: "Zones d'intervention", galerie: "Galerie", devis: "Devis",
+  faq: "FAQ", blog: "Blog", entreprise: "L'entreprise", mention: "Mentions légales", cgv: "Conditions générales de vente",
   confidentialite: "Politique de confidentialité",
-  lexique: "Lexique",
-  coproprietes: "Syndics et copropriétés",
-  marques: "Marques",
-  "certifications-assurances": "Certifications et assurances",
-  "plan-du-site": "Plan du site",
-  "avis-clients": "Avis clients",
-  contact: "Contact",
+  lexique: "Lexique", coproprietes: "Syndics et copropriétés", marques: "Marques", "certifications-assurances": "Certifications et assurances",
+  "plan-du-site": "Plan du site", "avis-clients": "Avis clients", contact: "Contact",
 };
 const crumbKey = path.replace(/^\/pages\//, "");
 const breadcrumbLd =
@@ -68,18 +48,8 @@ const breadcrumbLd =
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Accueil",
-            item: `${company.url}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: crumbLabels[crumbKey],
-            item: canonical,
-          },
+          { "@type": "ListItem", position: 1, name: "Accueil", item: `${company.url}/` },
+          { "@type": "ListItem", position: 2, name: crumbLabels[crumbKey], item: canonical },
         ],
       }).replace(/</g, "\\u003c")
     : null;
@@ -107,24 +77,10 @@ const breadcrumbLd =
     <meta property="og:site_name" content={company.nom} />
     <meta property="og:image" content={ogImage} />
 
-    {breadcrumbLd && (
-      <script type="application/ld+json" is:inline set:html={breadcrumbLd} />
-    )}
+    {breadcrumbLd && <script type="application/ld+json" is:inline set:html={breadcrumbLd} />}
     <Favicons />
-    <link
-      rel="preload"
-      href="/font/pt-sans-caption-v20-latin_latin-ext-regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/font/sniglet-v18-latin_latin-ext-regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="preload" href="/font/pt-sans-caption-v20-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/font/sniglet-v18-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/font/stylesheet.css" />
     <link rel="stylesheet" href="/css/typography.css" />
     <link rel="stylesheet" href="/css/icons.css" />
@@ -141,9 +97,7 @@ const breadcrumbLd =
   </head>
 
   <body>
-    <a class="skip-link" href="#contenu">
-      Aller au contenu
-    </a>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
     <SiteHeader current={current} home={home} />
     <span id="contenu" tabindex="-1"></span>
     <slot />

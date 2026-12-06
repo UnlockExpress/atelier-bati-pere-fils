@@ -1,0 +1,68 @@
+---
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import { company } from "../../data/company";
+import { doubleCleVilles, doubleClePath } from "../../data/double-cle";
+import type { DoubleCleVille } from "../../data/double-cle";
+import { reproductionPrices, euro } from "../../data/pricing";
+import { getZone, zonePath, servicePath } from "../../lib/landing";
+
+export function getStaticPaths() {
+  return doubleCleVilles.map((v) => ({ params: { slug: v.slug }, props: { v } }));
+}
+const { v } = Astro.props as { v: DoubleCleVille };
+const zone = getZone(v.zoneSlug);
+const min = Math.min(...reproductionPrices.map((p) => p.from));
+const faq = [
+  ...v.faq,
+  { q: `Quel est le prix d'un double de clé ${v.lieu} ?`, a: `Les clés plates démarrent à ${euro(reproductionPrices[0].from)} TTC ; le tarif dépend du modèle (dès ${euro(min)}). Le prix exact est annoncé avant la copie.` },
+];
+const schema = {
+  "@type": "Service",
+  name: `Double de clé ${v.lieu}`,
+  provider: { "@id": `${company.url}/#entreprise` },
+  areaServed: { "@type": "City", name: v.name },
+  serviceType: "Reproduction de clés",
+};
+---
+
+<LandingLayout
+  title={`Double de clé ${v.lieu} (${v.cp}) | Atelier Bati`}
+  description={`Double de clé ${v.lieu} : clés plates, à gorge, badges, télécommandes. Dès ${euro(min)} TTC, prix annoncé avant la copie.`}
+  path={doubleClePath(v.slug)}
+  h1={`Double de clé ${v.lieu}`}
+  kicker={`Reproduction de clés · ${v.cp}`}
+  breadcrumb={[{ name: "Reproduction de clés", path: servicePath("reproduction-cles") }, { name: v.name }]}
+  schemas={[schema]}
+  faq={faq}
+>
+  <p slot="intro" class="landing-lead">{v.intro}</p>
+
+  <section class="landing-section">
+    <h2>Notre atelier et votre secteur</h2>
+    {v.contexte.map((p) => <p>{p}</p>)}
+    <p>{v.transports}</p>
+  </section>
+
+  <section class="landing-section">
+    <h2>Tarifs des doubles de clés (à partir de)</h2>
+    <ul class="landing-list">
+      {reproductionPrices.map((p) => <li>{p.label} — dès {euro(p.from)} TTC</li>)}
+    </ul>
+  </section>
+
+  <section class="landing-section">
+    <h2>Cas fréquents {v.lieu}</h2>
+    <ul class="landing-list">
+      {v.cas.map((c) => <li><strong>{c.titre}</strong> — {c.texte}</li>)}
+    </ul>
+  </section>
+
+  <section class="landing-section">
+    <h2>À voir aussi</h2>
+    <ul class="landing-chips">
+      <li><a href={servicePath("reproduction-cles")}>Reproduction de clés et badges</a></li>
+      {zone && <li><a href={zonePath(zone.slug)}>Serrurier {v.lieu}</a></li>}
+      {v.voisines.map((n) => <li><a href={doubleClePath(n.slug)}>Double de clé {n.name}</a></li>)}
+    </ul>
+  </section>
+</LandingLayout>

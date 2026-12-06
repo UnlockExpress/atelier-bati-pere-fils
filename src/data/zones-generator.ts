@@ -21,7 +21,29 @@ export const de = (name: string): string =>
 const nuit = "Une majoration s'applique la nuit, le week-end et les jours fériés ; elle est annoncée avant le déplacement.";
 const delai = `En urgence, le délai d'arrivée est généralement de ${delais.arriveeUrgence} ; il est précisé lors de l'appel selon la localisation, la circulation et le nombre de demandes en cours.`;
 
-function cityZone(code: string, name: string, slug: string, cps: string, siblings: string[]): Zone {
+const TIPS: [string, string][] = [
+  ["Avant de claquer la porte", "Prenez l'habitude de ne pas tirer la porte derrière vous sans vérifier vos clés : une porte simplement claquée s'ouvre souvent sans dégât, une porte verrouillée à clé demande plus de temps."],
+  ["Clé qui force", "Une clé qui tourne difficilement annonce souvent un cylindre usé. Le remplacer avant la panne évite une clé cassée dans la serrure, plus longue et plus coûteuse à traiter."],
+  ["Après un cambriolage", "Ne touchez à rien avant le passage des forces de l'ordre si vous déposez plainte, puis faites sécuriser la porte pour la nuit ; la remise en état durable peut suivre sur devis."],
+  ["Se prémunir des arnaques", "Demandez toujours un prix avant le déplacement, exigez un devis écrit pour tout remplacement et méfiez-vous des annonces sans nom d'entreprise ni adresse."],
+  ["Porte qui ne ferme plus", "Une porte qui frotte ou ne se verrouille plus a souvent un défaut d'alignement ou de gâche : un réglage suffit parfois, sans changer la serrure."],
+  ["Clés perdues", "Si vos clés ont été perdues ou volées, changer le cylindre est plus sûr que de simplement rouvrir la porte : une clé retrouvée par un tiers ne pourra plus servir."],
+  ["Vitre fêlée", "Une vitre fêlée peut céder sans prévenir. Une mise en sécurité provisoire protège les occupants en attendant le remplacement par un vitrage adapté."],
+  ["Déménagement", "À l'entrée dans un nouveau logement, faire changer les cylindres vous assure d'être le seul à posséder les clés."],
+];
+const ASSETS: string[][] = [
+  ["Ouverture de porte (claquée, fermée à clé)", "Changement de serrure et de cylindre", "Remplacement de vitre et de double vitrage", "Blindage et renforcement de porte"],
+  ["Dépannage après effraction", "Serrure multipoints : réparation ou pose", "Rideaux métalliques et volets", "Doubles de clés et badges"],
+  ["Cylindre de sécurité et protection anti-perçage", "Vitrerie : vitre cassée, miroir, fenêtre", "Portes de garage et rideaux de boutique", "Interventions pour syndics et copropriétés"],
+];
+const pickN = <T,>(arr: T[], seed: number, n: number): T[] => {
+  const out: T[] = []; let i = seed >>> 0;
+  while (out.length < n) { const x = arr[i % arr.length]; if (!out.includes(x)) out.push(x); i = Math.imul(i, 1103515245) + 12345 >>> 0; }
+  return out;
+};
+const join = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} et ${xs[xs.length - 1]}` : xs.join(""));
+
+function cityZone(code: string, name: string, slug: string, cps: string, siblings: string[], names: Map<string, string>): Zone {
   const d = departements[code];
   const h = hash(slug);
   const codes = cps.split(",");
@@ -60,11 +82,45 @@ function cityZone(code: string, name: string, slug: string, cps: string, sibling
   const start = h % Math.max(nearby.length, 1);
   const near = [...nearby.slice(start), ...nearby.slice(0, start)].slice(0, 5);
   const title = `Serrurier ${name} (${cp}) 24h/24 | Atelier Bati`;
+  const voisines = near.map((n) => names.get(n)).filter(Boolean) as string[];
+  const tips = pickN(TIPS, h >>> 2, 3);
+  const prest = pick(ASSETS, h >>> 7);
+  const sections = [
+    {
+      title: `Nos prestations ${lieu}`,
+      paragraphs: [
+        `Les demandes les plus fréquentes ${lieu} : ${join(prest.map((x) => x.toLowerCase()))}. Chaque intervention commence par un diagnostic, puis un prix annoncé avant de démarrer.`,
+        isParis
+          ? `Dans Paris, l'accès aux immeubles (digicode, interphone, cour) est géré avec vous au téléphone avant notre arrivée, afin de gagner du temps sur place.`
+          : `${name} fait partie ${d.lib.replace(/^le /, "du ").replace(/^les /, "des ").replace(/^la /, "de la ").replace(/^l'/, "de l'")} (${code}) : nous vous précisons au téléphone le délai pour ${codes.length > 1 ? "votre code postal" : `le ${cp}`}.`,
+      ],
+    },
+    {
+      title: `Conseils de nos serruriers ${lieu}`,
+      paragraphs: tips.map(([t, x]) => `${t}. ${x}`),
+    },
+    ...(voisines.length
+      ? [{ title: `Communes voisines desservies`, paragraphs: [`En plus de ${name}, nous intervenons à ${join(voisines)} : si vous êtes à la limite de deux communes, indiquez votre adresse exacte à l'appel pour connaître le délai.`] }]
+      : []),
+  ];
+  const faq = [
+    { q: `Un serrurier peut-il venir ${lieu} la nuit ?`, a: `Oui, nous intervenons ${lieu} (${cp}) 24h/24 et 7j/7. ${nuit}` },
+    pick(
+      [
+        { q: `Comment éviter les arnaques en serrurerie ${lieu} ?`, a: `Demandez le prix avant le déplacement et un devis écrit avant tout remplacement. Chez Atelier Bati, le tarif est annoncé avant d'intervenir ${lieu}.` },
+        { q: `Faut-il remplacer la serrure après une ouverture de porte ${lieu} ?`, a: `Pas systématiquement : si la serrure n'est pas abîmée, l'ouverture se fait sans la remplacer. Nous vous le disons après diagnostic.` },
+        { q: `Travaillez-vous avec les syndics et agences ${lieu} ?`, a: `Oui, pour les parties communes, les caves et les logements en gestion, avec une facture détaillée pour le gestionnaire.` },
+      ],
+      h >>> 9,
+    ),
+  ];
   return {
     slug,
     published: true,
     type,
     name,
+    sections,
+    faq,
     postalCodes: codes,
     seoTitle: title.length <= 62 ? title : `Serrurier ${name} (${cp}) | Atelier Bati`,
     description: `Serrurier et vitrier ${lieu} (${cp}) : ouverture de porte, changement de serrure, vitrerie, dépannage 24h/24 et 7j/7. Devis avant intervention.`,
@@ -114,9 +170,10 @@ export function generatedZones(existing: Zone[]): Zone[] {
   const byDept = new Map<string, string[]>();
   for (const [code, , slug] of communes) byDept.set(code, [...(byDept.get(code) ?? []), slug]);
   const out: Zone[] = [];
+  const names = new Map<string, string>(communes.map((c) => [c[2], c[1]]));
   for (const [code, name, slug, cps] of communes) {
     if (have.has(slug)) continue;
-    out.push(cityZone(code, name, slug, cps, byDept.get(code) ?? []));
+    out.push(cityZone(code, name, slug, cps, byDept.get(code) ?? [], names));
   }
   for (const code of Object.keys(departements)) {
     const d = departements[code];

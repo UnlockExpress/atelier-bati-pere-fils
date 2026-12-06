@@ -23,8 +23,8 @@
 .chat-items .l { flex: 1; }
 .chat-items .p { font-weight: 700; color: #8a1c24; white-space: nowrap; }
 .chat-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 10px 16px; border: 2px solid transparent; border-radius: 12px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-.chat-btn.primary { background: #d32f3f; color: #fff; }
-.chat-btn.wa { background: #15803d; color: #fff; }
+.chat-btn.primary { background: #B84450; color: #fff; }
+.chat-btn.wa { background: #2E7D5B; color: #fff; }
 .chat-btn.ghost { background: #fff; color: #1a3a6b; border-color: #1a3a6b; }
 .chat-btn[disabled] { opacity: .6; cursor: wait; }
 .chat-more { background: none; border: 0; padding: 4px; color: #1a3a6b; font: inherit; font-size: 14px; font-weight: 700; text-align: center; text-decoration: underline; cursor: pointer; }

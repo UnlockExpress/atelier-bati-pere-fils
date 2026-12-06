@@ -1,5 +1,6 @@
 ---
 import LandingLayout from "../../layouts/LandingLayout.astro";
+import { doubleCleVilles, doubleClePath } from "../../data/double-cle";
 import { getServicePages, servicePath, getZones, zonePath } from "../../lib/landing";
 import { getArticles, articlePath } from "../../lib/articles";
 import { categories } from "../../data/categories";
@@ -62,6 +63,11 @@ const byCat = Object.entries(categories)
   <section class="landing-section">
     <h2>Services ({services.length})</h2>
     <ul class="landing-list">{services.map((s) => <li><a href={servicePath(s.slug)}>{s.name}</a></li>)}</ul>
+  </section>
+
+  <section class="landing-section">
+    <h2>Double de clé près de chez vous</h2>
+    <ul class="landing-chips">{doubleCleVilles.map((v) => <li><a href={doubleClePath(v.slug)}>Double de clé {v.name}</a></li>)}</ul>
   </section>
 
   <section class="landing-section">

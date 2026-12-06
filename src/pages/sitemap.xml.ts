@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import { company } from "../data/company";
 import { getArticles, articlePath } from "../lib/articles";
 import { marques, marquePath } from "../data/marques";
+import { doubleCleVilles, doubleClePath } from "../data/double-cle";
 import { getServicePages, servicePath, getZones, zonePath } from "../lib/landing";
 
 /**
@@ -45,6 +46,7 @@ export const GET: APIRoute = () => {
   for (const p of getServicePages()) entries.push({ loc: abs(servicePath(p.slug)), priority: 0.9 });
   for (const m of marques) entries.push({ loc: abs(marquePath(m.slug)), priority: 0.6 });
   for (const z of getZones()) entries.push({ loc: abs(zonePath(z.slug)), priority: 0.8 });
+  for (const v of doubleCleVilles) entries.push({ loc: abs(doubleClePath(v.slug)), priority: 0.7 });
 
   for (const a of getArticles()) {
     entries.push({ loc: abs(articlePath(a.slug)), lastmod: a.updated ?? a.date, priority: 0.7 });

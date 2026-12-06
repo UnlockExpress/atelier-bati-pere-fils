@@ -5,6 +5,7 @@ import { getZones, getZone, zonePath, getServicePages, servicePath } from "../..
 import { reviews } from "../../data/reviews";
 import ReviewDate from "../../components/ReviewDate.astro";
 import { fromTTC, fromPrice, euro, nightSurchargePercent } from "../../data/pricing";
+import { getDoubleCle, doubleClePath } from "../../data/double-cle";
 import type { Zone } from "../../data/zones";
 import { prep, de } from "../../data/zones-generator";
 import { departements } from "../../data/zones-communes";
@@ -15,6 +16,7 @@ export function getStaticPaths() {
 const { zone } = Astro.props as { zone: Zone };
 const services = getServicePages();
 const nearby = zone.nearby.map((s) => getZone(s)).filter(Boolean) as Zone[];
+const dc = getDoubleCle(zone.slug);
 const localReviews = reviews.filter((r) => r.zone === zone.slug);
 
 const dep = Object.values(departements).find((d) => d.slug === zone.slug);
@@ -86,6 +88,7 @@ const schema = {
       {services.map((s) => (
         <li><a href={servicePath(s.slug)}>{s.name}</a>{s.fromId ? ` — ${fromTTC(s.fromId)}` : ""}</li>
       ))}
+      {dc && <li><a href={doubleClePath(dc.slug)}>Double de clé {dc.lieu}</a> — reproduction en atelier</li>}
     </ul>
   </section>
 

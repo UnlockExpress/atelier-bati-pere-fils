@@ -1,7 +1,7 @@
 /**
  * GALERIE : lecture automatique du dossier public/galerie/.
  *
- * AJOUTER UNE IMAGE : déposer le fichier (webp, avif, jpg, png) dans l'un des sous-dossiers de public/galerie/ :
+ * AJOUTER UNE IMAGE : déposer le fichier (webp, avif, jpg, png, svg) dans l'un des sous-dossiers de public/galerie/ :
  *   serrurerie/  securite/  metallerie/  entreprise/      (le nom du dossier = la catégorie / le filtre)
  * Puis npm run build. C'est tout : la taille de l'image est lue seule, le titre vient du nom du fichier
  * (« porte-blindee-paris.webp » → « Porte blindee paris »).
@@ -47,7 +47,7 @@ interface Meta {
 }
 
 const ROOT = path.join(process.cwd(), "public", "galerie");
-const EXT = /\.(webp|avif|jpe?g|png)$/i;
+const EXT = /\.(webp|avif|jpe?g|png|svg)$/i;
 const metaMap = meta as unknown as Record<string, Meta>;
 
 const humanize = (file: string): string => {

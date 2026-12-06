@@ -10,5 +10,5 @@
   "metallerie/rideau-metallique.webp": { "title": "Rideau métallique", "alt": "Installation d'un rideau métallique sur une boutique ou un local professionnel", "href": "/services/rideaux-metalliques", "linkLabel": "Voir les rideaux métalliques", "ordre": 8, "apercu": true },
   "entreprise/notre-local.avif": { "title": "Notre local", "alt": "Façade du local Atelier Bati Père & Fils, serrurerie et métallerie", "href": "/pages/entreprise", "linkLabel": "Découvrir l'entreprise", "ordre": 9, "apercu": true },
   "entreprise/logo-atelier-bati.avif": { "title": "Atelier Bati Père & Fils", "alt": "Logo de l'entreprise Atelier Bati Père & Fils", "href": "/pages/entreprise", "linkLabel": "Qui sommes-nous ?", "ordre": 10 },
-  "entreprise/zones-d-intervention.webp": { "title": "Nos zones d'intervention", "alt": "Carte des zones d'intervention d'Atelier Bati Père & Fils à Paris, en Île-de-France et dans l'Oise", "href": "/pages/intervention", "linkLabel": "Voir toutes les zones", "ordre": 11, "apercu": true }
+  "entreprise/Carte_de_l'Ile_de_France.svg": { "title": "Nos zones d'intervention", "alt": "Carte des zones d'intervention d'Atelier Bati Père & Fils à Paris, en Île-de-France et dans l'Oise", "href": "/pages/intervention", "linkLabel": "Voir toutes les zones", "ordre": 11, "apercu": true }
 }

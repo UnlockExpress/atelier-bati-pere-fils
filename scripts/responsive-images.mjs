@@ -10,6 +10,7 @@ const info = new Map(); // src → { w, h, variants:[{w,url}] }
 async function prepare(src) {
   if (info.has(src)) return info.get(src);
   const file = path.join(dist, decodeURI(src)); let res = null;
+  if (/\.svg$/i.test(file)) { info.set(src, null); return null; }
   try {
     const meta = await sharp(file).metadata(); const ext = path.extname(file).toLowerCase();
     const outExt = [".webp", ".avif"].includes(ext) ? ext : ".webp"; const base = src.slice(0, -ext.length);

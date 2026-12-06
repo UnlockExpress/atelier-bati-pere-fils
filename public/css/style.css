@@ -2,10 +2,10 @@
   --gold: #F5C518;
   --gold-light: #FFD94A;
   --gold-dark: #8A6A00;
-  --red: #D32F3F;
-  --red-dark: #B52D38;
-  --danger-red: #ef4444;
-  --danger-red-dark: #dc2626;
+  --red: #B84450;
+  --red-dark: #9C3641;
+  --danger-red: #C4505B;
+  --danger-red-dark: #A93E49;
   --navy: #1A3A6B;
   --navy-light: #2453A3;
   --black: #0D0F14;
@@ -15,7 +15,7 @@
   --silver: #9CA3AF;
   --off-white: #F7F8FA;
   --white: #FFFFFF;
-  --green: #0B7A55;
+  --green: #2E7D5B;
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -26,7 +26,7 @@
   --shadow-md: 0 8px 24px rgba(0, 0, 0, .12);
   --shadow-lg: 0 20px 60px rgba(0, 0, 0, .18);
   --shadow-gold: 0 8px 30px rgba(245, 197, 24, .35);
-  --shadow-red: 0 8px 30px rgba(230, 57, 70, .35);
+  --shadow-red: 0 8px 30px rgba(184, 68, 80, .25);
 
   --transition: all .3s cubic-bezier(.4, 0, .2, 1);
 }

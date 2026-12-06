@@ -1,8 +1,5 @@
 ---
-import ZoneChips from "../../components/ZoneChips.astro";
-import { company } from "../../data/company";
-import { fromShort } from "../../data/pricing";
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import LandingLayout from "../../layouts/LandingLayout.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
 import { getArticles } from "../../lib/articles";
 import { categories, categoryOrder } from "../../data/categories";
@@ -28,69 +25,49 @@ const filters = [
       count: articles.filter((a) => a.categories.includes(id)).length,
     })),
 ];
+const faq = [
+  {
+    "q": "Comment savoir si ma serrure doit être changée ?",
+    "a": "Une serrure doit être remplacée si elle devient difficile à tourner, si elle est endommagée, après une tentative d’effraction ou une perte de clés."
+  },
+  {
+    "q": "Quelle serrure choisir pour ma porte d'entrée ?",
+    "a": "Pour une bonne sécurité, il est recommandé de choisir une serrure certifiée A2P adaptée au niveau de protection souhaité."
+  },
+  {
+    "q": "Combien coûte le changement d'une serrure à Paris ?",
+    "a": "Le tarif dépend du modèle de serrure, du niveau de sécurité et de l’urgence de l’intervention. Un devis doit toujours être communiqué avant travaux."
+  },
+  {
+    "q": "Les serrures connectées sont-elles sûres ?",
+    "a": "Oui, les serrures connectées modernes offrent un bon niveau de sécurité lorsqu’elles sont installées correctement et régulièrement mises à jour."
+  },
+  {
+    "q": "Que faire après une effraction ?",
+    "a": "Prévenez immédiatement la police, sécurisez votre logement et contactez votre assurance pour déclarer le sinistre."
+  },
+  {
+    "q": "Une porte blindée est-elle vraiment efficace ?",
+    "a": "Oui, une porte blindée renforce considérablement la sécurité de votre logement et ralentit les tentatives d’effraction."
+  }
+];
 ---
 
-<BaseLayout
-    title={
-        "Blog serrurerie Paris : conseils | Atelier Bati Père & Fils"
-    }
-    description={
-        "Conseils en serrurerie, sécurité et dépannage à Paris. Astuces pratiques par Atelier Bati Père & Fils en Île-de-France."
-    }
-    path="/pages/blog"
-    current="blog"
+<LandingLayout
+  title="Blog serrurerie Paris : conseils | Atelier Bati Père & Fils"
+  description="Conseils en serrurerie, sécurité et dépannage à Paris. Astuces pratiques par Atelier Bati Père & Fils en Île-de-France."
+  path="/pages/blog"
+  h1="Blog serrurerie : actualités et conseils"
+  kicker="Conseils de nos serruriers"
+  breadcrumb={[{ name: "Blog" }]}
+  faq={faq}
 >
-    <Fragment slot="head">
-        <link rel="stylesheet" href="/css/blog.css" />
-        <script is:inline src="/js/blog.js" defer></script>
-        <link rel="stylesheet" href="/css/special.css" />
-        <script is:inline src="/js/faqAccordion.js" defer></script>
-    </Fragment>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/css/blog.css" />
+    <script is:inline src="/js/blog.js" defer></script>
+  </Fragment>
+  <p slot="intro" class="landing-lead">Sécurité, dépannage, serrures et vitrerie : nos guides pratiques pour réagir vite et choisir le bon matériel.</p>
 
-    <!--HERO-->
-    <!-- HERO -->
-<div id="main" role="main">
-    <section class="hero">
-        <div class="hero-badge">Disponible 24h/24 – 7j/7</div>
-        <h1>
-            Actualités & <span>Conseils</span>
-        </h1>
-        <p>
-            Guides pratiques, conseils d'experts et actualités pour tout savoir
-            sur la serrurerie, la vitrerie et la sécurité.
-        </p>
-
-        <div class="contact-btn">
-            <a href={`tel:${company.telephoneLien}`}>
-                <i class="fa-solid fa-phone"></i>
-                Appel Urgence
-            </a>
-            <a href={company.whatsapp}>
-                <i class="fa-brands fa-whatsapp"></i>
-                WhatsApp
-            </a>
-            <a href="/pages/devis">
-                <i class="fa-solid fa-calculator"></i>
-                Devis Gratuit
-            </a>
-        </div>
-    </section>
-
-    <!--Bloc d'en-tête-->
-    <section class="blog-header">
-        <hr />
-        <div class="blog-header-top">
-            <span class="urgence-icon">📞</span>
-            <span class="urgence-text">Urgence 24h/24 : {company.telephone}</span>
-        </div>
-        <hr />
-        <h2>Actualités & conseils</h2>
-        <p class="blog-subtitle">
-            Atelier Bati Père & Fils Serrurerie & Vitrerie
-        </p>
-    </section>
-
-    <!--BLOG : cartes et filtres générés depuis src/data/articles.ts-->
     <section class="blog" id="blog">
         <!-- Recherche (blog.js) -->
         <div class="blog-search" role="search">
@@ -152,282 +129,4 @@ const filters = [
             </button>
         </div>
     </section>
-
-
-    <!-- FAQ -->
-    <section class="faq" id="faq">
-        <div class="container">
-            <div class="section-header fade-in">
-                <p>Questions fréquentes sur nos articles</p>
-            </div>
-            <div class="faq-grid">
-                <div class="faq-card fade-in">
-                    <div class="faq-question">
-                        <span>
-                            Comment savoir si ma serrure doit être changée ?
-                        </span>
-                    </div>
-                    <i class="fa-solid fa-plus"></i>
-                    <span class="span"></span>
-                    <hr />
-                    <div class="faq-answer">
-                        <p>
-                            Une serrure doit être remplacée si elle devient
-                            difficile à tourner, si elle est endommagée, après
-                            une tentative d’effraction ou une perte de clés.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="faq-card fade-in">
-                    <div class="faq-question">
-                        <span>
-                            Quelle serrure choisir pour ma porte d'entrée ?
-                        </span>
-                    </div>
-                    <i class="fa-solid fa-plus"></i>
-                    <span class="span"></span>
-                    <hr />
-                    <div class="faq-answer">
-                        <p>
-                            Pour une bonne sécurité, il est recommandé de
-                            choisir une serrure certifiée
-                            <strong>A2P</strong> adaptée au niveau de protection
-                            souhaité.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="faq-card fade-in">
-                    <div class="faq-question">
-                        <span>
-                            Combien coûte le changement d'une serrure à Paris ?
-                        </span>
-                    </div>
-                    <i class="fa-solid fa-plus"></i>
-                    <span class="span"></span>
-                    <hr />
-                    <div class="faq-answer">
-                        <p>
-                            Le tarif dépend du modèle de serrure, du niveau de
-                            sécurité et de l’urgence de l’intervention. Un devis
-                            doit toujours être communiqué avant travaux.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="faq-card fade-in">
-                    <div class="faq-question">
-                        <span>Les serrures connectées sont-elles sûres ?</span>
-                    </div>
-                    <i class="fa-solid fa-plus"></i>
-                    <span class="span"></span>
-                    <hr />
-                    <div class="faq-answer">
-                        <p>
-                            Oui, les serrures connectées modernes offrent un bon
-                            niveau de sécurité lorsqu’elles sont installées
-                            correctement et régulièrement mises à jour.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="faq-card fade-in">
-                    <div class="faq-question">
-                        <span>Que faire après une effraction ?</span>
-                    </div>
-                    <i class="fa-solid fa-plus"></i>
-                    <span class="span"></span>
-                    <hr />
-                    <div class="faq-answer">
-                        <p>
-                            Prévenez immédiatement la police, sécurisez votre
-                            logement et contactez votre assurance pour déclarer
-                            le sinistre.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="faq-card fade-in">
-                    <div class="faq-question">
-                        <span>
-                            Une porte blindée est-elle vraiment efficace ?
-                        </span>
-                    </div>
-                    <i class="fa-solid fa-plus"></i>
-                    <span class="span"></span>
-                    <hr />
-                    <div class="faq-answer">
-                        <p>
-                            <strong>Oui</strong>, une porte blindée renforce
-                            considérablement la sécurité de votre logement et
-                            ralentit les tentatives d’effraction.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!--MAIN-->
-        <div class="main-inner">
-<section>
-            <h2 class="section-title">
-                <span class="section-icon">🔑</span>
-                Nos services de serrurerie
-            </h2>
-            <div class="services-grid">
-                <div class="service-card">
-                    <span class="service-card-icon">🚪</span>
-                    <div>
-                        <a href="/services/ouverture-porte">Ouverture de porte</a>
-                        <p class="price">{fromShort("porte-claquee")}</p>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <span class="service-card-icon">🔒</span>
-                    <div>
-                        <a href="/services/changement-serrure">Changement de serrure</a>
-                        <p class="price">{fromShort("cylindre-standard")}</p>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <span class="service-card-icon">🛡️</span>
-                    <div>
-                        <a href="/services/blindage-porte">Blindage de porte</a>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <span class="service-card-icon">⚙️</span>
-                    <div>
-                        <a href="/services/remplacement-cylindre">Remplacement de cylindre</a>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <span class="service-card-icon">🔧</span>
-                    <div>
-                        <a href="/services/serrure-bloquee-cle-cassee">Réparation de serrure</a>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <span class="service-card-icon">🏃</span>
-                    <div>
-                        <a href="/services/ouverture-porte">Porte claquée</a>
-                        <p class="price">Intervention rapide</p>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <span class="service-card-icon">🪟</span>
-                    <div>
-                        <a href="/services/vitrerie-urgence">Vitrier urgence</a>
-                        <p class="price">Remplacement vitre</p>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <span class="service-card-icon">🔲</span>
-                    <div>
-                        <a href="/services/vitrerie-urgence">Double vitrage</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <h2 class="section-title">
-                <span class="section-icon">📍</span>
-                Zones d'intervention
-            </h2>
-            <p class="zones-intro">
-                Nous intervenons dans tout <a href="/zones/paris-15">Paris</a> (1<sup>er</sup> au 20
-                <sup>e</sup> arrondissement) et en Île-de-France :
-                Boulogne-Billancourt, Versailles, Nanterre, <a href="/zones/saint-denis">Saint-Denis</a>,
-                <a href="/zones/creteil">Créteil</a>, <a href="/zones/montreuil">Montreuil</a>, Argenteuil, Courbevoie, Levallois-Perret,
-                Neuilly-sur-Seine, Issy-les-Moulineaux, <a href="/zones/vincennes">Vincennes</a>, Sarcelles,
-                Évry, Cergy, et plus de 80 communes.
-            </p>
-            <ZoneChips />
-        </section>
-
-        <section>
-            <h2 class="section-title">
-                <span class="section-icon">✅</span>
-                Pourquoi choisir Atelier Bati Père & Fils ?
-            </h2>
-            <div class="trust-grid">
-                <div class="trust-item">
-                    <span class="trust-icon">⭐</span>
-                    <div class="trust-text">
-                        <strong>
-                            <span class="stars">★★★★★</span> 5/5 sur Google
-                        </strong>
-                        <span>Plus de 30 avis clients vérifiés</span>
-                    </div>
-                </div>
-
-                <div class="trust-item">
-                    <span class="trust-icon">⚡</span>
-                    <div class="trust-text">
-                        <strong>Arrivée en 30 min à 1 h</strong>
-                        <span>Délai indicatif, Paris et Île-de-France</span>
-                    </div>
-                </div>
-
-                <div class="trust-item">
-                    <span class="trust-icon">💬</span>
-                    <div class="trust-text">
-                        <strong>Devis gratuit et transparent</strong>
-                        <span>Avant toute intervention</span>
-                    </div>
-                </div>
-
-                <div class="trust-item">
-                    <span class="trust-icon">🏅</span>
-                    <div class="trust-text">
-                        <strong>Artisan certifié</strong>
-                        <span>Assuré RC Pro et garantie décennale</span>
-                    </div>
-                </div>
-
-                <div class="trust-item">
-                    <span class="trust-icon">💰</span>
-                    <div class="trust-text">
-                        <strong>Prix fixes affichés</strong>
-                        <span>Sans surprise ni majoration abusive</span>
-                    </div>
-                </div>
-
-                <div class="trust-item">
-                    <span class="trust-icon">🧾</span>
-                    <div class="trust-text">
-                        <strong>Facture pour assurance</strong>
-                        <span>Fournie sur place</span>
-                    </div>
-                </div>
-
-                <div class="trust-item">
-                    <span class="trust-icon">💳</span>
-                    <div class="trust-text">
-                        <strong>Paiement CB, espèces ou virement</strong>
-                        <span>Accepté</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="links-row">
-            <a href="/#avis">Avis clients</a>
-            <span class="sep">|</span>
-            <a href="/pages/devis">Devis gratuit</a>
-            <span class="sep">|</span>
-            <a href="/pages/blog">Blog serrurerie</a>
-        </div>
-</div>
-</div>
-</BaseLayout>
+</LandingLayout>

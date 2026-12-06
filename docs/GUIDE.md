@@ -195,3 +195,12 @@ Bouton « Aide rapide » en bas à gauche de chaque page. **Pas d'IA** : parcour
 
 - **Menu** : tout est dans `src/data/navigation.ts` (menus → groupes → liens avec description, icône, badge ; côté « feature » avec illustration `NavIllustration.astro`). Un slug de service ou de zone inconnu fait échouer la build. Desktop : dropdown au survol (CSS), clavier (Entrée/Échap) ; mobile (≤ 1240 px) : accordéon avec barre Appeler / WhatsApp / Devis. Fichiers : `SiteHeader.astro`, `public/js/nav.js`, fin de `public/css/headerFooter.css`.
 - **Assistant** : `src/data/chatbot.ts` (nœuds de réponse, `chatIntents` pour la saisie libre, `chatLabels`). La base est servie en `/chatbot-data.json` (zones, lexique, pages et articles inclus) et chargée à la première ouverture. Il répond sur : urgences, prix, clés, sécurité, pros, zones et délais, navigation dans le site, confiance, et problèmes du site (formulaire, annonce, cookies, bouton appeler…). Il reconnaît une commune ou un code postal, définit un terme du lexique, et propose des pages du site si la question est inconnue. Écriture progressive + points de chargement ; clic sur une bulle = affichage immédiat ; désactivé automatiquement si l'utilisateur préfère moins d'animations.
+
+## Mise à jour v26
+
+- **CGV** : section 7 complétée (travaux planifiés hors établissement, remboursement, modèle de formulaire de rétractation). À faire relire par un juriste.
+- **Pages « double de clé »** : `src/data/double-cle.ts` (Montreuil, Neuilly-sur-Marne, Noisy-le-Grand) → `/double-de-cle/<slug>`. Ajouter une ville = copier un bloc ; sitemap, plan du site et page zone suivent seuls.
+- **Communes générées** : `zones-generator.ts` ajoute désormais des sections (prestations, conseils, communes voisines) et une FAQ variables par commune.
+- **Pages migrées vers `LandingLayout`** : tarifs, intervention (liste des communes lue dans les données), blog (la recherche/filtres/pagination gardent `blog.css`). `devis` reste en l'état (formulaire spécifique). `tarifs.css` supprimé.
+- **Couleurs** : rouge et vert adoucis (`#B84450`, `#2E7D5B`), doré remplacé par du bleu marine pour les textes sur fond blanc dans les menus et le bloc « contact urgence » des articles.
+- **Images** : `brand-logo.png` (og:image et schéma), `Carte_de_l'Ile_de_France.svg` dans la galerie (SVG accepté, ignoré par le redimensionnement automatique).
