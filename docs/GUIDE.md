@@ -218,3 +218,10 @@ Bouton « Aide rapide » en bas à gauche de chaque page. **Pas d'IA** : parcour
 - **Suivi du chatbot** : quand l'assistant ne comprend pas, il propose (facultatif) de transmettre la question à l'équipe par e-mail (sujet « Assistant : question non comprise »). Seul le texte de la question, la page et le parcours sont envoyés — jamais de nom ni de téléphone. Les rappels demandés contiennent déjà le parcours du visiteur. Relire ces e-mails chaque semaine pour ajouter les réponses manquantes dans `chatbot.ts` (`chatIntents`).
 - **Demande d'avis Google** : voir `docs/AVIS-GOOGLE.md`.
 - **Tests et GitHub Actions** : voir `docs/TESTS.md`.
+
+## Refonte de la galerie (v28)
+
+- 22 vraies photos, rangées en 4 catégories : `serrurerie/`, `cles/` (nouvelle), `securite/`, `entreprise/` ; noms propres (sans espace ni accent), redimensionnées (largeur max 1000 px, WebP) : 22 Mo → 3 Mo ; métadonnées (dont la géolocalisation éventuelle) supprimées.
+- Titres, textes alternatifs et liens vers les prestations : `src/data/gallery-meta.json`. Aperçu de l'accueil / Interventions : entrées `apercu: true` (4 maximum).
+- Écartées : flyer (déjà présent ailleurs sur le site), logo (doublon de `brand-logo.png`), photo avec drapeaux sur les porte-clés d'un client, photo avec horodatage superposé, doublon d'une main tenant une clé.
+- Ajouter une photo : la déposer dans le bon dossier (ou créer un dossier + son libellé dans `galleryCategories`), puis ajouter une entrée dans `gallery-meta.json`. Poids conseillé < 300 Ko.

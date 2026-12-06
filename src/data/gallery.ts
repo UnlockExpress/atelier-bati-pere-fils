@@ -2,7 +2,7 @@
  * GALERIE : lecture automatique du dossier public/galerie/.
  *
  * AJOUTER UNE IMAGE : déposer le fichier (webp, avif, jpg, png, svg) dans l'un des sous-dossiers de public/galerie/ :
- *   serrurerie/  securite/  metallerie/  entreprise/      (le nom du dossier = la catégorie / le filtre)
+ *   serrurerie/  cles/  securite/  metallerie/  entreprise/      (le nom du dossier = la catégorie / le filtre)
  * Puis npm run build. C'est tout : la taille de l'image est lue seule, le titre vient du nom du fichier
  * (« porte-blindee-paris.webp » → « Porte blindee paris »).
  *
@@ -19,6 +19,7 @@ export type GalleryCategory = string;
 
 export const galleryCategories: Record<GalleryCategory, string> = {
   serrurerie: "Serrurerie",
+  cles: "Clés, badges & télécommandes",
   securite: "Sécurité & blindage",
   metallerie: "Métallerie & fermetures",
   entreprise: "L'entreprise",

@@ -1,14 +1,161 @@
 {
   "_aide": "Facultatif. Une entrée par image, clé = chemin dans public/galerie. Champs : title, alt, href, linkLabel, apercu (true = affichée sur l'accueil et Interventions), ordre (nombre, petit = en premier). Sans entrée, le titre vient du nom du fichier.",
-  "serrurerie/ouverture-de-porte.webp": { "title": "Ouverture de porte", "alt": "Ouverture de porte claquée ou fermée à clé par un serrurier, sans dégât sur la serrure", "href": "/services/ouverture-porte", "linkLabel": "Voir l'ouverture de porte", "ordre": 1 },
-  "serrurerie/changement-de-serrure.webp": { "title": "Changement de serrure", "alt": "Changement de serrure et de cylindre sur une porte d'entrée", "href": "/services/changement-serrure", "linkLabel": "Voir le changement de serrure", "ordre": 2 },
-  "serrurerie/depannage-d-urgence.webp": { "title": "Dépannage d'urgence", "alt": "Dépannage serrurerie d'urgence rapide, 24h/24 et 7j/7 en Île-de-France", "href": "/services/serrure-bloquee-cle-cassee", "linkLabel": "Serrure bloquée, clé cassée", "ordre": 3 },
-  "serrurerie/poignees-et-bequilles.webp": { "title": "Poignées et béquilles", "alt": "Installation de poignées et de béquilles de porte", "href": "/pages/services", "linkLabel": "Toutes nos prestations", "ordre": 4 },
-  "securite/serrure-haute-securite.webp": { "title": "Serrure haute sécurité", "alt": "Serrure haute sécurité multipoints installée sur une porte palière", "href": "/services/serrure-multipoints", "linkLabel": "Voir la serrure multipoints", "ordre": 5 },
-  "securite/porte-blindee.webp": { "title": "Porte blindée", "alt": "Porte blindée posée par un serrurier pour renforcer la sécurité d'un logement", "href": "/services/blindage-porte", "linkLabel": "Voir le blindage de porte", "ordre": 6, "apercu": true },
-  "securite/renforcement-de-porte-existante.webp": { "title": "Renforcement de porte existante", "alt": "Renforcement d'une porte existante : plaque de blindage et cornières anti-pince", "href": "/services/cornieres-anti-pince", "linkLabel": "Voir les cornières anti-pince", "ordre": 7 },
-  "metallerie/rideau-metallique.webp": { "title": "Rideau métallique", "alt": "Installation d'un rideau métallique sur une boutique ou un local professionnel", "href": "/services/rideaux-metalliques", "linkLabel": "Voir les rideaux métalliques", "ordre": 8, "apercu": true },
-  "entreprise/notre-local.avif": { "title": "Notre local", "alt": "Façade du local Atelier Bati Père & Fils, serrurerie et métallerie", "href": "/pages/entreprise", "linkLabel": "Découvrir l'entreprise", "ordre": 9, "apercu": true },
-  "entreprise/logo-atelier-bati.avif": { "title": "Atelier Bati Père & Fils", "alt": "Logo de l'entreprise Atelier Bati Père & Fils", "href": "/pages/entreprise", "linkLabel": "Qui sommes-nous ?", "ordre": 10 },
-  "entreprise/Carte_de_l'Ile_de_France.svg": { "title": "Nos zones d'intervention", "alt": "Carte des zones d'intervention d'Atelier Bati Père & Fils à Paris, en Île-de-France et dans l'Oise", "href": "/pages/intervention", "linkLabel": "Voir toutes les zones", "ordre": 11, "apercu": true }
+  "serrurerie/serrure-multipoints-en-place.webp": {
+    "title": "Serrure multipoints",
+    "alt": "Serrure multipoints sur une porte palière, avec cylindre et poignée en place",
+    "href": "/services/serrure-multipoints",
+    "linkLabel": "Voir la serrure multipoints",
+    "ordre": 1,
+    "apercu": true
+  },
+  "serrurerie/boitier-de-serrure-encastree.webp": {
+    "title": "Boîtier de serrure encastrée",
+    "alt": "Boîtier de serrure encastrée dans la tranche d'une porte, cylindre en place",
+    "href": "/services/changement-serrure",
+    "linkLabel": "Voir le changement de serrure",
+    "ordre": 2
+  },
+  "serrurerie/serrure-encastree-demontage.webp": {
+    "title": "Démontage d'une serrure",
+    "alt": "Démontage d'une serrure encastrée avec un tournevis",
+    "href": "/services/serrure-bloquee-cle-cassee",
+    "linkLabel": "Serrure bloquée, clé cassée",
+    "ordre": 3
+  },
+  "serrurerie/intervention-sur-porte.webp": {
+    "title": "Intervention sur porte",
+    "alt": "Outil rotatif utilisé sur la tranche d'une porte en bois",
+    "href": "/services/ouverture-porte",
+    "linkLabel": "Voir l'ouverture de porte",
+    "ordre": 4
+  },
+  "serrurerie/cylindre-europeen.webp": {
+    "title": "Cylindre européen",
+    "alt": "Cylindre de serrure européen tenu en main",
+    "href": "/services/remplacement-cylindre",
+    "linkLabel": "Remplacement de cylindre",
+    "ordre": 5
+  },
+  "serrurerie/demi-cylindre-depose.webp": {
+    "title": "Demi-cylindre déposé",
+    "alt": "Demi-cylindre de serrure déposé, tenu en main",
+    "href": "/services/remplacement-cylindre",
+    "linkLabel": "Remplacement de cylindre",
+    "ordre": 6
+  },
+  "cles/cle-brevetee.webp": {
+    "title": "Clé brevetée",
+    "alt": "Clé brevetée à points posée à plat",
+    "href": "/services/reproduction-cles",
+    "linkLabel": "Reproduction de clés",
+    "ordre": 10,
+    "apercu": true
+  },
+  "cles/cle-haute-securite-a-points.webp": {
+    "title": "Clé haute sécurité à points",
+    "alt": "Clé de sécurité à points tenue en main",
+    "href": "/services/reproduction-cles",
+    "linkLabel": "Reproduction de clés",
+    "ordre": 11
+  },
+  "cles/cles-silca-securite.webp": {
+    "title": "Clés de sécurité Silca",
+    "alt": "Deux clés de sécurité Silca posées sur une table",
+    "href": "/services/reproduction-cles",
+    "linkLabel": "Reproduction de clés",
+    "ordre": 12
+  },
+  "cles/cles-plates.webp": {
+    "title": "Clés plates",
+    "alt": "Deux clés plates, l'une nickelée et l'autre cuivrée, posées sur une table",
+    "href": "/services/reproduction-cles",
+    "linkLabel": "Reproduction de clés",
+    "ordre": 13
+  },
+  "cles/double-de-cle-plate.webp": {
+    "title": "Double de clé plate",
+    "alt": "Deux clés plates de couleurs différentes tenues dans la main",
+    "href": "/services/reproduction-cles",
+    "linkLabel": "Reproduction de clés",
+    "ordre": 14
+  },
+  "cles/cle-voiture-telecommande.webp": {
+    "title": "Clé de voiture à télécommande",
+    "alt": "Clé télécommande de voiture Ford tenue en main",
+    "href": "/services/reproduction-cles",
+    "linkLabel": "Reproduction de clés",
+    "ordre": 15,
+    "apercu": true
+  },
+  "cles/cles-et-telecommande.webp": {
+    "title": "Clés et télécommande",
+    "alt": "Deux clés et une télécommande posées sur un tissu blanc",
+    "href": "/services/reproduction-cles",
+    "linkLabel": "Reproduction de clés",
+    "ordre": 16
+  },
+  "cles/badges-d-immeuble.webp": {
+    "title": "Badges d'immeuble",
+    "alt": "Deux badges d'accès d'immeuble, l'un rouge, l'autre gris",
+    "href": "/services/controle-acces-badges",
+    "linkLabel": "Contrôle d'accès et badges",
+    "ordre": 17
+  },
+  "securite/clavier-digicode.webp": {
+    "title": "Clavier de digicode",
+    "alt": "Clavier de digicode à touches métalliques tenu contre un mur",
+    "href": "/services/controle-acces-badges",
+    "linkLabel": "Contrôle d'accès et badges",
+    "ordre": 20
+  },
+  "securite/digicode-carte-electronique.webp": {
+    "title": "Digicode : carte électronique",
+    "alt": "Face arrière d'un digicode avec sa carte électronique et ses bornes de raccordement",
+    "href": "/services/controle-acces-badges",
+    "linkLabel": "Contrôle d'accès et badges",
+    "ordre": 21
+  },
+  "entreprise/notre-local.avif": {
+    "title": "Notre local à Neuilly-sur-Marne",
+    "alt": "Façade de l'atelier Atelier Bati à Neuilly-sur-Marne, vitrine avec le numéro de téléphone",
+    "href": "/pages/contact",
+    "linkLabel": "Nous trouver",
+    "ordre": 30,
+    "apercu": true
+  },
+  "entreprise/atelier-reproduction-de-cles.webp": {
+    "title": "Notre atelier de reproduction",
+    "alt": "Atelier de reproduction de clés : machines, panneau de clés et affichage « C'est perdu ! »",
+    "href": "/services/reproduction-cles",
+    "linkLabel": "Reproduction de clés",
+    "ordre": 31
+  },
+  "entreprise/atelier-machines-a-cles.webp": {
+    "title": "Machines à clés",
+    "alt": "Établi de l'atelier avec ses machines de reproduction de clés et son panneau de rangement",
+    "href": "/services/reproduction-cles",
+    "linkLabel": "Reproduction de clés",
+    "ordre": 32
+  },
+  "entreprise/atelier-etabli.webp": {
+    "title": "L'établi de l'atelier",
+    "alt": "Établi en bois de l'atelier, avec machines de reproduction et rangements",
+    "href": "/pages/contact",
+    "linkLabel": "Nous trouver",
+    "ordre": 33
+  },
+  "entreprise/machine-a-cles-electronique.webp": {
+    "title": "Machine à clés électronique",
+    "alt": "Machine électronique de reproduction de clés sur l'établi de l'atelier",
+    "href": "/services/reproduction-cles",
+    "linkLabel": "Reproduction de clés",
+    "ordre": 34
+  },
+  "entreprise/carte-zones-d-intervention.svg": {
+    "title": "Zones d'intervention",
+    "alt": "Carte de l'Île-de-France indiquant les départements où Atelier Bati intervient",
+    "href": "/pages/intervention",
+    "linkLabel": "Voir les zones",
+    "ordre": 40
+  }
 }
