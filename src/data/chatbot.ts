@@ -142,6 +142,7 @@ export const chatNodes: Record<string, ChatNode> = {
   /* ───────── Prix ───────── */
   prix: {
     say: "Sur quel sujet voulez-vous un prix ?",
+    links: [{ label: "Simulateur de prix (3 questions)", href: "/pages/simulateur" }],
     options: [
       { label: "Ouverture de porte", next: "porte-claquee" },
       { label: "Serrure ou cylindre", next: "cylindre" },

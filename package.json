@@ -12,7 +12,10 @@
     "astro": "astro",
     "article:new": "node scripts/new-article.mjs",
     "check": "astro check",
-    "plaquette": "node scripts/build-plaquette.mjs"
+    "plaquette": "node scripts/build-plaquette.mjs",
+    "qr": "node scripts/build-qr.mjs",
+    "test": "node --test tests/dist.test.mjs",
+    "test:e2e": "node --test tests/e2e.test.mjs"
   },
   "dependencies": {
     "astro": "^7.4.13"

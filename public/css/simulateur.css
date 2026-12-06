@@ -1,0 +1,30 @@
+.sim { background: #fff; border: 1px solid #e3e8f1; border-radius: 20px; padding: clamp(1rem, 3vw, 2rem); }
+.sim-head { margin-bottom: 1.2rem; position: relative; }
+.sim-head h2 { margin: .4rem 0 0; font-size: clamp(1.3rem, 3vw, 1.7rem); outline: none; }
+.sim-step { margin: 0; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #1A3A6B; }
+.sim-bar { height: 6px; border-radius: 6px; background: #e8eef9; margin-top: .5rem; overflow: hidden; }
+.sim-bar span { display: block; height: 100%; background: #1A3A6B; border-radius: 6px; transition: width .3s; }
+.sim-back { background: none; border: 0; padding: 0 0 .5rem; color: #1A3A6B; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .8rem; }
+.sim-card { display: grid; gap: .25rem; text-align: left; padding: 1rem 1.1rem; border: 1.5px solid #d8e0ee; border-radius: 14px; background: #fff; color: #111827; font: inherit; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
+.sim-card:hover, .sim-card:focus-visible { border-color: #1A3A6B; background: #f3f6fc; transform: translateY(-2px); }
+.sim-card strong { font-size: 1rem; } .sim-card small { color: #56627a; font-size: .85rem; }
+.sim-ico { font-size: 1.5rem; }
+.sim-result { padding: 1.3rem; border-radius: 16px; background: #f3f6fc; border: 1px solid #d8e0ee; }
+.sim-label { margin: 0; color: #56627a; font-size: .9rem; }
+.sim-price { margin: .3rem 0; font-size: clamp(1.6rem, 5vw, 2.3rem); font-weight: 800; color: #1A3A6B; }
+.sim-price span { font-size: 1rem; font-weight: 700; }
+.sim-note, .sim-legal, .sim-recap { margin: .4rem 0 0; font-size: .85rem; color: #56627a; }
+.sim-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.2rem; }
+.sim-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .6rem 1.3rem; border-radius: 999px; border: 2px solid #1A3A6B; background: #fff; color: #1A3A6B; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.sim-btn.primary { background: #1A3A6B; color: #fff; } .sim-btn.primary:hover { background: #2453A3; }
+.sim-btn.wa { background: #2E7D5B; border-color: #2E7D5B; color: #fff; }
+.sim-btn.ghost { border-color: transparent; text-decoration: underline; }
+.sim-btn:disabled { opacity: .6; cursor: wait; }
+.sim-form { display: grid; gap: .8rem; max-width: 520px; }
+.sim-form label { display: grid; gap: .25rem; font-weight: 600; font-size: .92rem; }
+.sim-form input:not([type=checkbox]), .sim-form textarea { padding: .7rem .8rem; border: 1.5px solid #c5cde0; border-radius: 10px; font: inherit; }
+.sim-form .sim-consent { display: flex; gap: .5rem; align-items: flex-start; font-weight: 400; font-size: .85rem; }
+.sim-status { margin: 0; color: #B84450; font-size: .9rem; }
+.sim-done { display: grid; gap: .6rem; justify-items: start; }
+.sim-legal { margin-top: 1.2rem; }

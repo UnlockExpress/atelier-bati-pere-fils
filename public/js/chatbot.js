@@ -168,10 +168,34 @@
         .then(function (a) {
           if (!a[0] || !a[0].success) throw new Error("x");
           f.remove(); var t = ++token; skip = false;
-          botSay("Merci " + v.get("prenom") + ", votre demande est envoyée ✅", t).then(function (ok) { return ok && botSay(cfg.rappelInfo, t); });
+          botSay("Merci " + v.get("prenom") + ", votre demande est envoyée ✅", t).then(function (ok) { return ok && botSay(cfg.rappelInfo, t); }).then(function (ok) {
+            if (!ok) return;
+            var ph = link(cfg.whatsapp + "?text=" + encodeURIComponent("Bonjour, voici une photo de ma serrure / porte (demande de rappel de " + v.get("prenom") + ")."), "chat-btn wa", "Envoyer une photo sur WhatsApp", "fa-brands fa-whatsapp");
+            ph.target = "_blank"; ph.rel = "noopener";
+            var pb = el("div", "chat-handoff"); pb.appendChild(ph); log.appendChild(pb); fadeIn([ph]); bottom();
+          });
         })
         .catch(function () { btn.disabled = false; btn.classList.remove("is-loading"); btn.textContent = "Envoyer"; status.textContent = "L'envoi a échoué. Appelez-nous au " + cfg.tel + " ou écrivez-nous sur WhatsApp."; });
     });
+  }
+
+  /* ───────── question non comprise : signalement facultatif (aucune donnée personnelle) ───────── */
+  function addReport(q) {
+    if (!D || !D.key || log.querySelector(".chat-report[data-q=\"" + token + "\"]")) return;
+    var box = el("div", "chat-report"); box.setAttribute("data-q", String(token));
+    box.innerHTML = '<p>Cette question n\'a pas de réponse prête. Voulez-vous la transmettre à l\'équipe pour améliorer l\'assistant ? Seul le texte de votre question est envoyé : ni nom, ni numéro.</p>';
+    var yes = el("button", "chat-btn ghost", "Oui, transmettre ma question"); yes.type = "button";
+    yes.addEventListener("click", function () {
+      yes.disabled = true; yes.textContent = "Envoi…";
+      var body = new FormData();
+      body.append("access_key", D.key); body.append("subject", "Assistant : question non comprise"); body.append("from_name", "Assistant du site");
+      body.append("question", q.slice(0, 300)); body.append("page", location.pathname); body.append("parcours", trail.slice(-4).join(" > ")); body.append("botcheck", "");
+      fetch("https://api.web3forms.com/submit", { method: "POST", body: body, headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json(); })
+        .then(function (a) { if (!a || !a.success) throw new Error("x"); box.innerHTML = "<p>Merci, votre question a été transmise ✅</p>"; })
+        .catch(function () { yes.disabled = false; yes.textContent = "Oui, transmettre ma question"; });
+    });
+    box.appendChild(yes); log.appendChild(box); fadeIn([box]); bottom();
   }
 
   /* ───────── saisie libre ───────── */
@@ -263,8 +287,8 @@
       }
       // 4. recherche dans le site
       var found = pageSearch(t);
-      if (found.length) return run({ say: ["Je n'ai pas de réponse toute prête, mais ces pages peuvent vous aider :"], links: found.map(function (p) { return { label: p.t, href: p.h }; }), options: [{ label: "Parler à quelqu'un", next: "humain" }, { label: "↺ Menu principal", next: "start" }] });
-      return run("inconnu");
+      if (found.length) return run({ say: ["Je n'ai pas de réponse toute prête, mais ces pages peuvent vous aider :"], links: found.map(function (p) { return { label: p.t, href: p.h }; }), options: [{ label: "Parler à quelqu'un", next: "humain" }, { label: "↺ Menu principal", next: "start" }] }).then(function () { addReport(q); });
+      return run("inconnu").then(function () { addReport(q); });
     });
   }
   function labelOf(id) { return (D.labels && D.labels[id]) || "Voir ce sujet"; }

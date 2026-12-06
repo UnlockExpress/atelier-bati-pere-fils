@@ -210,3 +210,11 @@ Bouton « Aide rapide » en bas à gauche de chaque page. **Pas d'IA** : parcour
 - **77 et 60** : départements ajoutés dans `zones-communes.ts` (communes générées) ; 11 villes approfondies dans `zones-premium-77-60.ts` (Chelles, Meaux, Melun, Pontault-Combault, Lagny-sur-Marne, Champs-sur-Marne, Beauvais, Compiègne, Creil, Senlis, Chantilly). Les communes éloignées (tout le 60 + liste `FAR_77` dans `zones-generator.ts`) n'affichent pas « 30 min à 1 h » : le délai est donné à l'appel.
 - **Destinations à confirmer** (02, 10, 27, 28, 45, 51, 89) : `src/data/zones-confirm.ts`, SANS page par ville. Affichées sur `/pages/intervention` et le plan du site, et reconnues par le chatbot (réponse « à confirmer par téléphone »).
 - **Correctifs** : le CSS des articles (`articles.css`) ne s'applique plus au menu (listes, puces) ; icônes des garanties de l'accueil visibles.
+
+## Simulateur, avis Google, suivi du chatbot, photos (v27)
+
+- **Simulateur de prix** `/pages/simulateur` : situations et options dans `src/data/simulateur.ts` ; **tous les montants viennent de `pricing.ts`** (jour et nuit calculés). Le client choisit sa situation, voit la fourchette TTC, puis envoie sa demande (Web3Forms, clé « devis ») ; un bouton propose ensuite d'envoyer une photo sur WhatsApp. Mention « estimation non contractuelle » affichée.
+- **Photo** : Web3Forms gratuit n'accepte pas les pièces jointes. Après chaque formulaire (page *merci*, simulateur, rappel du chatbot), un bouton « Envoyer la photo sur WhatsApp » ouvre une conversation avec message prérempli.
+- **Suivi du chatbot** : quand l'assistant ne comprend pas, il propose (facultatif) de transmettre la question à l'équipe par e-mail (sujet « Assistant : question non comprise »). Seul le texte de la question, la page et le parcours sont envoyés — jamais de nom ni de téléphone. Les rappels demandés contiennent déjà le parcours du visiteur. Relire ces e-mails chaque semaine pour ajouter les réponses manquantes dans `chatbot.ts` (`chatIntents`).
+- **Demande d'avis Google** : voir `docs/AVIS-GOOGLE.md`.
+- **Tests et GitHub Actions** : voir `docs/TESTS.md`.

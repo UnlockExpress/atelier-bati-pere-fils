@@ -20,6 +20,8 @@ import { company } from "../../data/company";
         Nous vous répondons sous {delais.reponseDevis}. Pour une urgence, appelez-nous directement :
         <a href={`tel:${company.telephoneLien}`}>{company.telephone}</a>.
       </p>
+      <p style="margin-top:20px">Une photo de la serrure ou de la porte accélère le devis :</p>
+      <p style="margin-top:8px"><a href={`${company.whatsapp}?text=${encodeURIComponent("Bonjour, voici une photo pour ma demande de devis envoyée via le site.")}`} class="btn" rel="noopener" target="_blank">Envoyer la photo sur WhatsApp</a></p>
       <p style="margin-top:24px"><a href="/" class="btn">Retour à l'accueil</a></p>
     </div>
   </main>

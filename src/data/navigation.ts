@@ -78,6 +78,7 @@ export const navMenus: NavMenu[] = [
       {
         title: "Connaître le prix",
         items: [
+          { label: "Simulateur de prix", href: "/pages/simulateur", desc: "Estimez en 3 questions", icon: "fa-solid fa-calculator", badge: "nouveau" },
           { label: "Grille des tarifs", href: "/pages/tarifs", desc: `Ouverture de porte ${fromTTC("porte-claquee").toLowerCase()}`, icon: "fa-solid fa-tag" },
           { label: "Prix d'une reproduction de clé", href: "/services/reproduction-cles", desc: "Tarifs de l'atelier avec images", icon: "fa-solid fa-key" },
           { label: "Combien coûte un serrurier ?", href: "/articles/combien-coute-serrurier", desc: "Le guide complet", icon: "fa-solid fa-euro-sign" },

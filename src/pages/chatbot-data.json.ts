@@ -21,7 +21,7 @@ const pages = [
   ...getArticles().map((a) => ({ t: a.cardTitle ?? a.title, h: articlePath(a.slug), k: norm(`${a.title} ${a.excerpt}`) })),
   ...marques.map((m) => ({ t: `Serrurier ${m.name}`, h: marquePath(m.slug), k: norm(`${m.name} ${m.resume}`) })),
   ...[
-    ["Tarifs", "/pages/tarifs", "tarifs prix grille cout"], ["Devis gratuit", "/pages/devis", "devis gratuit estimation"], ["Avis clients", "/pages/avis-clients", "avis clients note google"],
+    ["Tarifs", "/pages/tarifs", "tarifs prix grille cout"], ["Simulateur de prix", "/pages/simulateur", "simulateur simulation estimer estimation prix fourchette combien"], ["Devis gratuit", "/pages/devis", "devis gratuit estimation"], ["Avis clients", "/pages/avis-clients", "avis clients note google"],
     ["Galerie", "/pages/galerie", "galerie photos realisations"], ["FAQ", "/pages/faq", "faq questions frequentes"], ["Blog", "/pages/blog", "blog conseils articles"],
     ["Lexique", "/pages/lexique", "lexique definitions termes techniques"], ["Contact", "/pages/contact", "contact telephone whatsapp mail"],
     ["Syndics et copropriétés", "/pages/coproprietes", "syndic copropriete plaquette partenariat"], ["Certifications et assurances", "/pages/certifications-assurances", "assurance certification decennale a2p"],
