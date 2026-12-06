@@ -187,12 +187,14 @@
   }
   function zoneMatch(t) {
     var padded = " " + t + " ";
-    var m = padded.match(/ (75|77|78|91|92|93|94|95)(\d{3}) /);
+    var m = padded.match(/ (75|77|78|91|92|93|94|95|60|02|10|27|28|45|51|89)(\d{3}) /);
     if (m) {
       var cp = m[1] + m[2], z = D.zones.filter(function (x) { return !x.d && x.p.indexOf(cp) !== -1; })[0];
       if (!z && m[1] === "75") z = D.zones.filter(function (x) { return x.s === "paris-" + parseInt(m[2], 10); })[0];
       if (!z) z = D.zones.filter(function (x) { return x.d && x.s.slice(-2) === m[1]; })[0] || D.zones.filter(function (x) { return m[1] === "75" && x.s === "paris"; })[0];
       if (z) return z;
+      var cd = (D.confirm || []).filter(function (x) { return x.c === m[1]; })[0];
+      if (cd) return { confirm: cd.n, code: cd.c };
       return { unknown: cp };
     }
     var pm = padded.match(/ paris (\d{1,2})( ?(e|eme|er))? /);
@@ -202,7 +204,15 @@
       var n = " " + norm(z.n) + " ";
       if (padded.indexOf(n) !== -1 && (!best || n.length > best.len)) best = { z: z, len: n.length };
     });
-    return best ? best.z : null;
+    if (best) return best.z;
+    var cf = null;
+    (D.confirm || []).forEach(function (d) {
+      d.v.forEach(function (v) {
+        var n = " " + norm(v) + " ";
+        if (padded.indexOf(n) !== -1 && (!cf || n.length > cf.len)) cf = { len: n.length, r: { confirm: v, dep: d.n, code: d.c } };
+      });
+    });
+    return cf ? cf.r : null;
   }
   function lexMatch(t, strict) {
     var padded = " " + t + " ", best = null;
@@ -260,9 +270,10 @@
   function labelOf(id) { return (D.labels && D.labels[id]) || "Voir ce sujet"; }
   function zoneNode(zm, q) {
     var cfg = D.cfg;
+    if (zm.confirm) return { say: ["« " + zm.confirm + " » fait partie de nos destinations à confirmer" + (zm.dep ? " (" + zm.dep + ", " + zm.code + ")" : "") + " : nous n'avons pas de page dédiée, mais nous pouvons nous y déplacer sur demande.", "Appelez-nous : nous confirmons ensemble la disponibilité, le délai et le prix avant tout déplacement."], links: [{ label: "Voir les destinations", href: "/pages/intervention" }], end: true, urgent: true, summary: "Destination à confirmer : " + zm.confirm };
     if (zm.unknown || !zm.n) return { say: ["Je ne trouve pas « " + (zm.unknown || q) + " » dans notre liste de pages, mais nous intervenons dans toute l'Île-de-France.", "Appelez-nous pour confirmer la disponibilité à votre adresse."], links: [{ label: "Toutes les zones", href: "/pages/intervention" }], end: true, urgent: true, summary: "Vérifier une commune : " + (zm.unknown || q) };
     var intro = zm.d ? "Oui, nous couvrons " + zm.n + "." : "Oui, nous intervenons à " + zm.n + ".";
-    return { say: [intro, "En urgence, l'arrivée est généralement de " + cfg.arrivee + ", selon la circulation et le nombre de demandes en cours."], links: [{ label: "Page " + zm.n, href: "/zones/" + zm.s }], options: [{ label: "🚨 J'ai une urgence", next: "urgence" }, { label: "💶 Prix et devis", next: "prix" }, { label: "↺ Menu principal", next: "start" }] };
+    return { say: [intro, zm.f ? "Cette zone est plus éloignée de notre atelier : le délai d'arrivée vous est indiqué dès l'appel, avant tout déplacement." : "En urgence, l'arrivée est généralement de " + cfg.arrivee + ", selon la circulation et le nombre de demandes en cours."], links: [{ label: "Page " + zm.n, href: "/zones/" + zm.s }], options: [{ label: "🚨 J'ai une urgence", next: "urgence" }, { label: "💶 Prix et devis", next: "prix" }, { label: "↺ Menu principal", next: "start" }] };
   }
   function lexNode(e) {
     return { say: [e.t + " : " + e.d], links: [{ label: "Lexique : " + e.t, href: "/pages/lexique#" + e.id }], options: [{ label: "Un autre terme ?", next: "lexique-ask" }, { label: "↺ Menu principal", next: "start" }] };

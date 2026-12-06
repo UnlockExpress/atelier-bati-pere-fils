@@ -6,7 +6,9 @@
  * Les avis affichés sur la page sont ceux de reviews.ts portant le même `zone`.
  */
 import { extraZones } from "./zones-extra";
-import { premiumZones } from "./zones-premium";
+import { premiumZones as premiumBase } from "./zones-premium";
+import { premiumZones7760 } from "./zones-premium-77-60";
+const premiumZones = [...premiumBase, ...premiumZones7760];
 import { generatedZones } from "./zones-generator";
 
 export type ZoneType = "arrondissement" | "ville" | "departement";

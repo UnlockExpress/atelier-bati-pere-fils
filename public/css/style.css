@@ -1588,14 +1588,10 @@ ul {
 }
 
 .guarantee>i {
-  width: 42px;
-  height: 42px;
-  background: rgba(245, 197, 24, .15);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
+  width: 28px;
+  height: 28px;
+  display: block;
+  font-size: 1.5rem;
   color: var(--gold);
   flex-shrink: 0;
 }

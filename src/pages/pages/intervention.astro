@@ -5,6 +5,7 @@ import { map } from "../../data/maps";
 import { galleryPreview } from "../../data/gallery";
 import { getZones, zonePath } from "../../lib/landing";
 import { departements } from "../../data/zones-communes";
+import { destinationsAConfirmer, confirmNote } from "../../data/zones-confirm";
 import { doubleCleVilles, doubleClePath } from "../../data/double-cle";
 
 const zones = getZones();
@@ -48,6 +49,14 @@ const faq = [
       </section>
     ))
   }
+
+  <section class="landing-section">
+    <h2>Destinations à confirmer</h2>
+    <p>{confirmNote}</p>
+    {destinationsAConfirmer.map((d) => (
+      <p><strong>{d.code} – {d.nom}</strong> : {d.villes.join(", ")}.</p>
+    ))}
+  </section>
 
   <section class="landing-section">
     <h2>Double de clé près de l'atelier</h2>

@@ -1,5 +1,6 @@
 ---
 import LandingLayout from "../../layouts/LandingLayout.astro";
+import { destinationsAConfirmer } from "../../data/zones-confirm";
 import { doubleCleVilles, doubleClePath } from "../../data/double-cle";
 import { getServicePages, servicePath, getZones, zonePath } from "../../lib/landing";
 import { getArticles, articlePath } from "../../lib/articles";
@@ -63,6 +64,11 @@ const byCat = Object.entries(categories)
   <section class="landing-section">
     <h2>Services ({services.length})</h2>
     <ul class="landing-list">{services.map((s) => <li><a href={servicePath(s.slug)}>{s.name}</a></li>)}</ul>
+  </section>
+
+  <section class="landing-section">
+    <h2>Destinations à confirmer (sans page dédiée)</h2>
+    {destinationsAConfirmer.map((d) => <p><strong>{d.code} – {d.nom}</strong> : {d.villes.join(", ")}.</p>)}
   </section>
 
   <section class="landing-section">

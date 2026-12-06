@@ -43,6 +43,11 @@ const pickN = <T,>(arr: T[], seed: number, n: number): T[] => {
 };
 const join = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} et ${xs[xs.length - 1]}` : xs.join(""));
 
+/** Communes éloignées de l'atelier (Neuilly-sur-Marne) : pas de délai indicatif de 30 min à 1 h. */
+const FAR_77 = new Set(["meaux", "melun", "le-mee-sur-seine", "dammarie-les-lys", "savigny-le-temple", "moissy-cramayel", "combs-la-ville", "fontainebleau", "nemours", "montereau-fault-yonne", "provins", "coulommiers", "brie-comte-robert", "mitry-mory", "claye-souilly"]);
+export const isFar = (code: string, slug: string): boolean => code === "60" || (code === "77" && FAR_77.has(slug));
+const delaiLoin = "Cette commune est plus éloignée de notre atelier de Neuilly-sur-Marne : le délai d'arrivée dépend de la distance et de la circulation, et il vous est indiqué dès l'appel, avant tout déplacement.";
+
 function cityZone(code: string, name: string, slug: string, cps: string, siblings: string[], names: Map<string, string>): Zone {
   const d = departements[code];
   const h = hash(slug);
@@ -51,6 +56,7 @@ function cityZone(code: string, name: string, slug: string, cps: string, sibling
   const type = isParis ? "arrondissement" : "ville";
   const lieu = prep(name);
   const cp = codes[0];
+  const loin = isFar(code, slug);
   const where = isParis ? `dans Paris (${d.nom}), ${name.replace("Paris ", "arrondissement ")}` : `dans ${d.lib} (${code})`;
   const intro = pick(
     [
@@ -122,7 +128,7 @@ function cityZone(code: string, name: string, slug: string, cps: string, sibling
     sections,
     faq,
     postalCodes: codes,
-    seoTitle: title.length <= 62 ? title : `Serrurier ${name} (${cp}) | Atelier Bati`,
+    seoTitle: title.length <= 62 && !loin ? title : `Serrurier ${name} (${cp}) | Atelier Bati`,
     description: `Serrurier et vitrier ${lieu} (${cp}) : ouverture de porte, changement de serrure, vitrerie, dépannage 24h/24 et 7j/7. Devis avant intervention.`,
     h1: `Serrurier ${lieu} : dépannage 24h/24`,
     intro,
@@ -130,7 +136,7 @@ function cityZone(code: string, name: string, slug: string, cps: string, sibling
     local: [
       `${name} se situe ${where}. Nous intervenons dans toute la commune${isParis ? "" : " et dans ses quartiers"}, de jour comme de nuit, avec un véhicule équipé pour traiter la plupart des cas en un seul passage.`,
       `${focus} ${second}`,
-      `${delai} ${nuit}`,
+      `${loin ? delaiLoin : delai} ${nuit}`,
     ],
     nearby: [d.slug, ...near].slice(0, 6),
   };
@@ -139,6 +145,7 @@ function cityZone(code: string, name: string, slug: string, cps: string, sibling
 function departmentZone(code: string, memberNames: string[]): Zone {
   const d = departements[code];
   const isParis = code === "75";
+  const loinDep = code === "60";
   const intro = isParis
     ? "Atelier Bati intervient dans les 20 arrondissements de Paris, 24h/24 et 7j/7 : ouverture de porte, serrure, vitrerie, blindage, métallerie."
     : `Atelier Bati intervient dans toutes les communes ${isParis ? "" : d.lib.startsWith("l'") ? "de " + d.lib : "de " + d.lib.replace(/^les /, "").replace(/^le /, "").replace(/^la /, "")}${""} (${code}) : serrurerie, vitrerie et métallerie, jour et nuit.`;
@@ -159,7 +166,7 @@ function departmentZone(code: string, memberNames: string[]): Zone {
       isParis
         ? "Notre équipe se déplace dans tous les arrondissements de Paris, du 1er au 20e, pour les particuliers, les commerces, les syndics et les agences."
         : `Notre équipe se déplace dans toutes les communes ${d.lib.startsWith("l'") ? "de " : "de "}${d.lib.replace(/^(les|le|la) /, "")} listées ci-dessous, pour les particuliers, les commerces, les syndics et les agences.`,
-      `${delai} ${nuit}`,
+      `${loinDep ? delaiLoin.replace('Cette commune est plus éloignée','Ces communes sont plus éloignées') : delai} ${nuit}`,
     ],
     nearby: [],
   };

@@ -1,5 +1,7 @@
 import type { APIRoute } from "astro";
 import { chatNodes, chatIntents, chatConfig, chatLabels } from "../data/chatbot";
+import { destinationsAConfirmer } from "../data/zones-confirm";
+import { isFar } from "../data/zones-generator";
 import { getZones, getServicePages, servicePath } from "../lib/landing";
 import { getArticles, articlePath } from "../lib/articles";
 import { lexique } from "../data/lexique";
@@ -35,7 +37,8 @@ export const GET: APIRoute = () => {
     labels: chatLabels,
     cfg: chatConfig,
     key: web3formsKeyDevis,
-    zones: getZones().map((z) => ({ n: z.name, s: z.slug, p: z.postalCodes ?? [], d: z.type === "departement" ? 1 : 0 })),
+    zones: getZones().map((z) => ({ n: z.name, s: z.slug, p: z.postalCodes ?? [], d: z.type === "departement" ? 1 : 0, f: isFar((z.postalCodes?.[0] ?? "").slice(0, 2), z.slug) ? 1 : 0 })),
+    confirm: destinationsAConfirmer.map((d) => ({ c: d.code, n: d.nom, v: d.villes })),
     lexique: lexique.map((t) => ({ t: t.terme, d: t.def, id: idOf(t.terme) })),
     pages,
   };

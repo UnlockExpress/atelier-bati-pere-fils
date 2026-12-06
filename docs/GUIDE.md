@@ -204,3 +204,9 @@ Bouton « Aide rapide » en bas à gauche de chaque page. **Pas d'IA** : parcour
 - **Pages migrées vers `LandingLayout`** : tarifs, intervention (liste des communes lue dans les données), blog (la recherche/filtres/pagination gardent `blog.css`). `devis` reste en l'état (formulaire spécifique). `tarifs.css` supprimé.
 - **Couleurs** : rouge et vert adoucis (`#B84450`, `#2E7D5B`), doré remplacé par du bleu marine pour les textes sur fond blanc dans les menus et le bloc « contact urgence » des articles.
 - **Images** : `brand-logo.png` (og:image et schéma), `Carte_de_l'Ile_de_France.svg` dans la galerie (SVG accepté, ignoré par le redimensionnement automatique).
+
+## Seine-et-Marne, Oise et destinations à confirmer (v26 bis)
+
+- **77 et 60** : départements ajoutés dans `zones-communes.ts` (communes générées) ; 11 villes approfondies dans `zones-premium-77-60.ts` (Chelles, Meaux, Melun, Pontault-Combault, Lagny-sur-Marne, Champs-sur-Marne, Beauvais, Compiègne, Creil, Senlis, Chantilly). Les communes éloignées (tout le 60 + liste `FAR_77` dans `zones-generator.ts`) n'affichent pas « 30 min à 1 h » : le délai est donné à l'appel.
+- **Destinations à confirmer** (02, 10, 27, 28, 45, 51, 89) : `src/data/zones-confirm.ts`, SANS page par ville. Affichées sur `/pages/intervention` et le plan du site, et reconnues par le chatbot (réponse « à confirmer par téléphone »).
+- **Correctifs** : le CSS des articles (`articles.css`) ne s'applique plus au menu (listes, puces) ; icônes des garanties de l'accueil visibles.

@@ -110,7 +110,7 @@ export const navMenus: NavMenu[] = [
       },
       {
         title: "Départements",
-        items: [zone("hauts-de-seine-92", "Hauts-de-Seine (92)"), zone("seine-saint-denis-93", "Seine-Saint-Denis (93)"), zone("val-de-marne-94", "Val-de-Marne (94)"), zone("yvelines-78", "Yvelines (78)"), zone("val-d-oise-95", "Val-d'Oise (95)"), { label: "Toutes les zones", href: "/pages/intervention", icon: "fa-solid fa-arrow-right" }],
+        items: [zone("hauts-de-seine-92", "Hauts-de-Seine (92)"), zone("seine-saint-denis-93", "Seine-Saint-Denis (93)"), zone("val-de-marne-94", "Val-de-Marne (94)"), zone("yvelines-78", "Yvelines (78)"), zone("val-d-oise-95", "Val-d'Oise (95)"), zone("seine-et-marne-77", "Seine-et-Marne (77)"), zone("oise-60", "Oise (60)"), { label: "Toutes les zones", href: "/pages/intervention", icon: "fa-solid fa-arrow-right" }],
       },
     ],
     feature: { art: "carte", title: "Près de chez vous", text: "Paris et toute l'Île-de-France. Retrouvez votre ville pour voir les quartiers couverts et les questions locales.", cta: { label: "Voir toutes les zones", href: "/pages/intervention" } },
