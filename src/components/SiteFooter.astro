@@ -1,5 +1,5 @@
 ---
-import { reviewStats } from "../data/reviews";
+import { reviewStats } from "../data/reviews"; 
 import { company } from "../data/company";
 import { social } from "../data/social";
 import { delais } from "../data/delais";
@@ -9,6 +9,7 @@ import { servicesFor } from "../data/services";
 import CookieSettingsButton from "./cookies/CookieSettingsButton.astro";
 
 const googleMapsAvis = reviewStats.mapsUrl;
+const googleFeedbackUrl = reviewStats.feedbackUrl;
 const services = servicesFor("inFooter");
 const articles = getArticles().slice(0, 6);
 
@@ -103,7 +104,7 @@ const groups = [
         <a class="footer-pill" href={social.snapchat} target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-snapchat" aria-hidden="true"></i> Snapchat</a>
       )}
       <a class="footer-pill" href={googleMapsAvis} target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-star" aria-hidden="true"></i> Voir les avis · 5.0/5</a>
-      <a class="footer-pill" href={googleMapsAvis} target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-comment" aria-hidden="true"></i> Laisser un avis</a>
+      <a class="footer-pill" href={googleFeedbackUrl} target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-comment" aria-hidden="true"></i> Laisser un avis</a>
     </div>
 
     <div class="footer-legal">

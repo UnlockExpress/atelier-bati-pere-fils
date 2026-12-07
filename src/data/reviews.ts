@@ -48,6 +48,7 @@ export const reviewStats = {
   /** Date de la dernière vérification de ces chiffres (AAAA-MM-JJ). */
   updated: "2026-12-01",
   mapsUrl: social.googleMaps,
+  feedbackUrl: social.googleFeedbackUrl,
 };
 
 export const homeLimit = 6;

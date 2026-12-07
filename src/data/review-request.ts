@@ -9,7 +9,7 @@ import { company } from "./company";
 
 export const googleReviewUrl = "https://search.google.com/local/writereview?placeid=ChIJH9o40AkT5kcRyeEf7OmXbOc";
 
-export const reviewLink: string = googleReviewUrl || social.googleMaps;
+export const reviewLink: string = googleReviewUrl || social.googleFeedbackUrl;
 
 /** Message envoyé au client (SMS / WhatsApp). {prenom} et {lien} sont remplacés. Ton neutre : on ne trie pas les clients. */
 export const reviewMessage =
