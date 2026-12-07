@@ -16,7 +16,9 @@ const {
 } = Astro.props;
 
 if (!accessKey) {
-  throw new Error("ContactForm : clé Web3Forms manquante (prop accessKey ou variable PUBLIC_WEB3FORMS_KEY_ACCUEIL).");
+  throw new Error(
+    "ContactForm : clé Web3Forms manquante (prop accessKey ou variable PUBLIC_WEB3FORMS_KEY_ACCUEIL).",
+  );
 }
 ---
 
@@ -38,7 +40,11 @@ if (!accessKey) {
       name="subject"
       value="Nouvelle demande de devis - Atelier Bati Père & Fils"
     />
-    <input type="hidden" name="from_name" value="Site Atelier Bati Père & Fils" />
+    <input
+      type="hidden"
+      name="from_name"
+      value="Site Atelier Bati Père & Fils"
+    />
 
     <!-- Champ anti-spam Web3Forms -->
     <div class="honeypot" aria-hidden="true">
@@ -86,8 +92,12 @@ if (!accessKey) {
       <div class="form-field full-width">
         <label for="cf-service">Type de prestation *</label>
         <select id="cf-service" name="service" required>
-          <option value="" disabled selected>Choisir une prestation</option>
-          {servicesFor("inForms").map((s) => <option value={s.name}>{s.name}</option>)}
+          <option value="" disabled selected>
+            Choisir une prestation
+          </option>
+          {servicesFor("inForms").map((s) => (
+            <option value={s.name}>{s.name}</option>
+          ))}
           <option value="Autre">Autre demande</option>
         </select>
       </div>
@@ -108,7 +118,8 @@ if (!accessKey) {
       <input type="checkbox" name="consent" value="accepted" required />
       <span>
         J'accepte que mes informations soient utilisées pour traiter ma demande.
-        Consultez notre <a href="/pages/confidentialite">politique de confidentialité</a>.
+        Consultez notre{" "}
+        <a href="/pages/confidentialite">politique de confidentialité</a>.
       </span>
     </label>
 
@@ -186,7 +197,9 @@ if (!accessKey) {
     color: #222;
     font: inherit;
     font-size: 14px;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
   }
 
   .form-field textarea {
@@ -265,9 +278,12 @@ if (!accessKey) {
 
   @media (max-width: 600px) {
     .contact-form-section {
-      padding: 22px 18px;
+      padding: 22px 5px;
     }
 
+    .contact-form {
+      padding: 1rem 1rem;
+    }
     .form-grid {
       grid-template-columns: 1fr;
     }
