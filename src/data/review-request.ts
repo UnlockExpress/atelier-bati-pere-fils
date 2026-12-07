@@ -7,7 +7,7 @@
 import { social } from "./social";
 import { company } from "./company";
 
-export const googleReviewUrl = "";
+export const googleReviewUrl = "https://search.google.com/local/writereview?placeid=ChIJH9o40AkT5kcRyeEf7OmXbOc";
 
 export const reviewLink: string = googleReviewUrl || social.googleMaps;
 
