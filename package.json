@@ -1,0 +1,29 @@
+{
+  "name": "atelier-bati-pere-fils-astro",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/bundle-css.mjs && node scripts/responsive-images.mjs && node scripts/check-dist.mjs",
+    "preview": "astro preview",
+    "astro": "astro",
+    "article:new": "node scripts/new-article.mjs",
+    "check": "astro check",
+    "plaquette": "node scripts/build-plaquette.mjs",
+    "qr": "node scripts/build-qr.mjs",
+    "test": "node --test tests/dist.test.mjs",
+    "test:e2e": "node --test tests/e2e.test.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.7",
+    "lightningcss": "^1.33.0",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,108 @@
+---
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import { destinationsAConfirmer } from "../../data/zones-confirm";
+import { doubleCleVilles, doubleClePath } from "../../data/double-cle";
+import { getServicePages, servicePath, getZones, zonePath } from "../../lib/landing";
+import { getArticles, articlePath } from "../../lib/articles";
+import { categories } from "../../data/categories";
+import { marques, marquePath } from "../../data/marques";
+import { departements } from "../../data/zones-communes";
+
+const pages = [
+  ["/", "Accueil"],
+  ["/pages/services", "Nos services"],
+  ["/pages/tarifs", "Tarifs"],
+  ["/pages/devis", "Devis gratuit"],
+  ["/pages/intervention", "Zones d'intervention"],
+  ["/pages/galerie", "Galerie de réalisations"],
+  ["/pages/avis-clients", "Avis clients"],
+  ["/pages/faq", "Questions fréquentes"],
+  ["/pages/blog", "Blog et conseils"],
+  ["/pages/lexique", "Lexique technique"],
+  ["/pages/marques", "Marques"],
+  ["/pages/coproprietes", "Syndics et copropriétés"],
+  ["/pages/entreprise", "L'entreprise"],
+  ["/pages/certifications-assurances", "Certifications et assurances"],
+  ["/pages/contact", "Contact"],
+];
+const legal = [
+  ["/pages/mention", "Mentions légales"],
+  ["/pages/cgv", "Conditions générales de vente"],
+  ["/pages/confidentialite", "Politique de confidentialité"],
+];
+const services = getServicePages();
+const zones = getZones();
+const deps = Object.entries(departements).map(([code, d]) => ({
+  code,
+  nom: d.nom,
+  zone: zones.find((z) => z.slug === d.slug),
+  communes: zones.filter((z) => z.type !== "departement" && z.postalCodes[0]?.startsWith(code)),
+})).filter((d) => d.communes.length > 0 || d.zone);
+const articles = getArticles();
+const byCat = Object.entries(categories)
+  .map(([id, c]) => ({ id, label: c.label, list: articles.filter((a) => a.categories[0] === id) }))
+  .filter((c) => c.list.length > 0);
+---
+
+<LandingLayout
+  title="Plan du site | Atelier Bati Père & Fils"
+  description="Plan du site : toutes les pages, services, zones d'intervention, marques et articles du site Atelier Bati Père & Fils, serrurier en Île-de-France."
+  path="/pages/plan-du-site"
+  h1="Plan du site"
+  kicker="Navigation"
+  breadcrumb={[{ name: "Plan du site" }]}
+>
+  <p slot="intro" class="landing-lead">
+    Toutes les pages du site en un coup d'œil : pages principales, services, marques, zones d'intervention et articles.
+  </p>
+
+  <section class="landing-section">
+    <h2>Pages principales</h2>
+    <ul class="landing-list">{pages.map(([h, l]) => <li><a href={h}>{l}</a></li>)}</ul>
+  </section>
+
+  <section class="landing-section">
+    <h2>Services ({services.length})</h2>
+    <ul class="landing-list">{services.map((s) => <li><a href={servicePath(s.slug)}>{s.name}</a></li>)}</ul>
+  </section>
+
+  <section class="landing-section">
+    <h2>Destinations à confirmer (sans page dédiée)</h2>
+    {destinationsAConfirmer.map((d) => <p><strong>{d.code} – {d.nom}</strong> : {d.villes.join(", ")}.</p>)}
+  </section>
+
+  <section class="landing-section">
+    <h2>Double de clé près de chez vous</h2>
+    <ul class="landing-chips">{doubleCleVilles.map((v) => <li><a href={doubleClePath(v.slug)}>Double de clé {v.name}</a></li>)}</ul>
+  </section>
+
+  <section class="landing-section">
+    <h2>Marques</h2>
+    <ul class="landing-chips">{marques.map((m) => <li><a href={marquePath(m.slug)}>{m.name}</a></li>)}</ul>
+  </section>
+
+  <section class="landing-section">
+    <h2>Zones d'intervention ({zones.length})</h2>
+    {deps.map((d) => (
+      <div class="sitemap-dep">
+        <h3>{d.zone ? <a href={zonePath(d.zone.slug)}>{d.code} – {d.nom}</a> : <>{d.code} – {d.nom}</>}</h3>
+        <ul class="landing-chips">{d.communes.map((z) => <li><a href={zonePath(z.slug)}>{z.name}</a></li>)}</ul>
+      </div>
+    ))}
+  </section>
+
+  <section class="landing-section">
+    <h2>Articles ({articles.length})</h2>
+    {byCat.map((c) => (
+      <div class="sitemap-dep">
+        <h3>{c.label}</h3>
+        <ul class="landing-list">{c.list.map((a) => <li><a href={articlePath(a.slug)}>{a.cardTitle ?? a.title}</a></li>)}</ul>
+      </div>
+    ))}
+  </section>
+
+  <section class="landing-section">
+    <h2>Informations légales</h2>
+    <ul class="landing-list">{legal.map(([h, l]) => <li><a href={h}>{l}</a></li>)}</ul>
+  </section>
+</LandingLayout>

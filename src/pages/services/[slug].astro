@@ -1,0 +1,127 @@
+---
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import { company } from "../../data/company";
+import { getServicePages, getServicePage, servicePath, zonePath, getZones } from "../../lib/landing";
+import { reproductionPrices, euro, priceGrid, range, nightRange, nightSurchargePercent, dayHours, fromTTC } from "../../data/pricing";
+import type { ServicePage } from "../../data/service-pages";
+
+export function getStaticPaths() {
+  return getServicePages().map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props as { page: ServicePage };
+const rows = priceGrid.filter((r) => page.priceIds.includes(r.id));
+const related = page.related.map((s) => getServicePage(s)).filter(Boolean) as ServicePage[];
+const zones = getZones();
+
+const schema = {
+  "@type": "Service",
+  name: page.h1,
+  serviceType: page.name,
+  description: page.description,
+  url: new URL(servicePath(page.slug), company.url).href,
+  areaServed: [
+    { "@type": "AdministrativeArea", name: "Paris" },
+    { "@type": "AdministrativeArea", name: "Île-de-France" },
+  ],
+  provider: { "@type": "Locksmith", "@id": `${company.url}/#entreprise`, name: company.nom, url: company.url, telephone: `+33${company.telephoneLien.replace(/^0/, "")}` },
+};
+---
+
+<LandingLayout
+  title={page.seoTitle}
+  description={page.description}
+  path={servicePath(page.slug)}
+  h1={page.h1}
+  kicker="Serrurerie · Île-de-France · 24h/24"
+  breadcrumb={[{ name: "Services", path: "/pages/services" }, { name: page.name }]}
+  schemas={[schema]}
+  faq={page.faq}
+>
+  <p slot="intro" class="landing-lead">{page.intro}</p>
+
+  <section class="landing-section">
+    <h2>{page.problemsTitle ?? "Dans quels cas nous appeler"}</h2>
+    <ul class="landing-list">{page.problems.map((p) => <li>{p}</li>)}</ul>
+  </section>
+
+  {
+    page.highlights && page.highlights.length > 0 && (
+      <section class="landing-section">
+        <h2>{page.highlightsTitle ?? "Pourquoi nous choisir"}</h2>
+        <ul class="landing-list">{page.highlights.map((h) => <li>{h}</li>)}</ul>
+      </section>
+    )
+  }
+
+  <section class="landing-section">
+    <h2>{page.stepsTitle ?? "Comment se déroule l'intervention"}</h2>
+    <ol class="landing-steps">
+      {page.steps.map((s) => <li><strong>{s.title}</strong>{s.text}</li>)}
+    </ol>
+    {page.good && <p>{page.good}</p>}
+  </section>
+
+  {
+    rows.length > 0 && (
+  <section class="landing-section">
+    <h2>Tarifs indicatifs</h2>
+    {page.fromId && <p class="landing-from">{fromTTC(page.fromId)}</p>}
+    <table class="landing-table">
+      <thead><tr><th>Prestation</th><th>Jour ({dayHours})</th><th>Nuit / week-end</th></tr></thead>
+      <tbody>
+        {rows.map((r) => <tr><td>{r.label}</td><td>{range(r.day)}</td><td>{range(nightRange(r))}</td></tr>)}
+      </tbody>
+    </table>
+    <p class="landing-note">Prix TTC indicatifs, majoration de {nightSurchargePercent} % la nuit, le week-end et les jours fériés. Seul le devis remis avant l'intervention vous engage. <a href="/pages/tarifs">Voir toute la grille tarifaire</a>.</p>
+  </section>
+
+    )
+  }
+
+  {
+    page.reproductionTable && (
+      <section class="landing-section">
+        <h2>Tarifs de reproduction en atelier</h2>
+        <table class="landing-table">
+          <thead><tr><th>Clé / support</th><th>Prix à partir de (TTC)</th></tr></thead>
+          <tbody>
+            {reproductionPrices.map((p) => <tr><td class="key-cell"><img src={p.image} alt="" width="60" height="36" loading="lazy" decoding="async" /><span>{p.label}</span></td><td>{euro(p.from)}</td></tr>)}
+          </tbody>
+        </table>
+        <p class="landing-note">Prix « à partir de » pour une reproduction en atelier ; le tarif exact dépend du modèle exact de la clé ou du badge et vous est annoncé avant la reproduction. Pour un déplacement à domicile, voir la <a href="/pages/tarifs">grille tarifaire</a>.</p>
+      </section>
+    )
+  }
+
+  {
+    rows.length === 0 && !page.reproductionTable && (
+      <section class="landing-section">
+        <h2>Devis et tarifs</h2>
+        <p>
+          Chaque intervention fait l'objet d'un devis remis avant les travaux, établi selon le matériel et la configuration
+          du bâtiment. Les majorations de nuit, de week-end et de jours fériés sont annoncées avant le déplacement. Pour une
+          idée des prix, consultez <a href="/pages/tarifs">la grille tarifaire</a>.
+        </p>
+      </section>
+    )
+  }
+
+  <section class="landing-section">
+    <h2>Zones d'intervention</h2>
+    <p>Nous intervenons à Paris et dans toute l'Île-de-France.</p>
+    <ul class="landing-chips">
+      {zones.map((z) => <li><a href={zonePath(z.slug)}>{z.name}</a></li>)}
+    </ul>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="landing-section">
+        <h2>Nos autres prestations</h2>
+        <ul class="landing-chips">
+          {related.map((r) => <li><a href={servicePath(r.slug)}>{r.name}</a></li>)}
+        </ul>
+      </section>
+    )
+  }
+</LandingLayout>

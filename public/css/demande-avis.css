@@ -1,0 +1,12 @@
+.da-card { display: grid; gap: .8rem; }
+.da-card label { display: grid; gap: .25rem; font-weight: 600; max-width: 420px; }
+.da-card input { padding: .75rem .85rem; border: 1.5px solid #c5cde0; border-radius: 10px; font: inherit; }
+.da-preview { margin: 0; padding: .8rem 1rem; border-radius: 12px; background: #f3f6fc; border: 1px solid #d8e0ee; font-size: .92rem; white-space: pre-wrap; word-break: break-word; }
+.da-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.da-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .6rem 1.3rem; border-radius: 999px; border: 2px solid #1A3A6B; background: #fff; color: #1A3A6B; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.da-btn.primary { background: #1A3A6B; color: #fff; }
+.da-btn.wa { background: #2E7D5B; border-color: #2E7D5B; color: #fff; }
+.da-btn.is-off { opacity: .5; }
+.da-note { margin: 0; font-size: .9rem; color: #56627a; }
+.da-qr { margin: 0; display: grid; justify-items: center; gap: .5rem; text-align: center; padding: 1rem; border: 2px dashed #c5cde0; border-radius: 16px; max-width: 300px; }
+@media print { body * { visibility: hidden; } .da-print, .da-print * { visibility: visible; } .da-print { position: absolute; inset: 0; } .da-btn { display: none; } }

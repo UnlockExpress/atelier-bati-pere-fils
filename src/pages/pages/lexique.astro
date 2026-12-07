@@ -1,0 +1,92 @@
+---
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import { company } from "../../data/company";
+import { lexique, lexiqueCategories } from "../../data/lexique";
+
+const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const termes = [...lexique].sort((a, b) => norm(a.terme).localeCompare(norm(b.terme), "fr"));
+const known = new Set(termes.map((t) => t.terme));
+for (const t of termes) for (const v of t.voir ?? []) {
+  if (!known.has(v)) throw new Error(`Lexique : « ${t.terme} » renvoie vers un terme inconnu « ${v} ».`);
+}
+const idOf = (t: string) => "t-" + norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const letters = [...new Set(termes.map((t) => norm(t.terme)[0].toUpperCase()))];
+const cats = Object.entries(lexiqueCategories);
+
+const schema = {
+  "@type": "DefinedTermSet",
+  name: "Lexique de la serrurerie, de la vitrerie et de la métallerie",
+  url: `${company.url}/pages/lexique`,
+  hasDefinedTerm: termes.map((t) => ({ "@type": "DefinedTerm", name: t.terme, description: t.def, url: `${company.url}/pages/lexique#${idOf(t.terme)}` })),
+};
+---
+
+<LandingLayout
+  title="Lexique serrurerie : définitions A2P, cylindre, multipoints"
+  description="Lexique de la serrurerie, de la vitrerie et de la métallerie : plus de 40 termes expliqués simplement. Recherche, tri alphabétique et par catégorie."
+  path="/pages/lexique"
+  h1="Lexique de la serrurerie, de la vitrerie et de la métallerie"
+  kicker="Lexique"
+  breadcrumb={[{ name: "Lexique" }]}
+  schemas={[schema]}
+>
+  <p slot="intro" class="landing-lead">
+    Cylindre, A2P, multipoints, gâche électrique… Retrouvez ici les termes techniques que vous croiserez dans un devis, un contrat d'assurance ou une conversation avec un serrurier, expliqués sans jargon.
+  </p>
+
+  <section class="landing-section lex" id="lexique" data-lexique>
+    <div class="lex-tools" role="search">
+      <label class="lex-search">
+        <span class="sr-only">Rechercher un terme</span>
+        <input type="search" id="lex-q" placeholder="Rechercher un terme (ex. cylindre, A2P, badge…)" autocomplete="off" data-lex-q />
+      </label>
+      <label class="lex-sort">
+        <span>Trier par</span>
+        <select data-lex-sort>
+          <option value="az">A → Z</option>
+          <option value="za">Z → A</option>
+          <option value="cat">Catégorie</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="lex-cats" role="group" aria-label="Filtrer par catégorie">
+      <button type="button" class="lex-chip is-active" data-cat="">Toutes</button>
+      {cats.map(([id, label]) => <button type="button" class="lex-chip" data-cat={id}>{label}</button>)}
+    </div>
+
+    <nav class="lex-letters" aria-label="Aller à la lettre" data-lex-letters>
+      {letters.map((l) => <a href={`#lettre-${l}`} data-letter={l}>{l}</a>)}
+    </nav>
+
+    <p class="lex-count" role="status" aria-live="polite" data-lex-count>{termes.length} termes</p>
+
+    <div class="lex-list" data-lex-list>
+      {termes.map((t) => (
+        <article class="lex-item" id={idOf(t.terme)} data-cat={t.cat} data-letter={norm(t.terme)[0].toUpperCase()} data-term={norm(t.terme)} data-text={norm(t.terme + " " + t.def)}>
+          <h3>{t.terme}</h3>
+          <span class="lex-tag">{lexiqueCategories[t.cat]}</span>
+          <p>{t.def}</p>
+          {(t.voir?.length || t.lien) && (
+            <p class="lex-more">
+              {t.voir?.length ? <>Voir aussi : {t.voir.map((v, i) => <><a href={`#${idOf(v)}`} data-lex-jump>{v}</a>{i < t.voir!.length - 1 ? ", " : ""}</>)}</> : null}
+              {t.lien ? <> <a class="lex-link" href={t.lien.href}>{t.lien.label} →</a></> : null}
+            </p>
+          )}
+        </article>
+      ))}
+    </div>
+    <p class="lex-empty" data-lex-empty hidden>Aucun terme ne correspond. Essayez un autre mot, ou <a href="/pages/contact">posez-nous la question</a>.</p>
+  </section>
+
+  <section class="landing-final">
+    <h2>Un terme de votre devis ou de votre contrat vous échappe ?</h2>
+    <p>Nous vous l'expliquons simplement, sans engagement.</p>
+    <div class="landing-cta">
+      <a class="btn-call" href={`tel:${company.telephoneLien}`}>Appeler {company.telephone}</a>
+      <a class="btn-devis" href="/pages/contact">Poser une question</a>
+    </div>
+  </section>
+
+  <script is:inline src="/js/lexique.js" defer></script>
+</LandingLayout>

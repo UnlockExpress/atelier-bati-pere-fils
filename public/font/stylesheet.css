@@ -1,0 +1,72 @@
+/*
+ * Polices du site (hébergées ici, aucun appel externe).
+ *   --font-display : titres h1 / h2, grands chiffres      → Sniglet
+ *   --font-heading : h3-h4, menu, boutons, libellés       → Arima
+ *   --font-body    : texte courant                        → PT Sans Caption
+ */
+:root {
+  --font-display: 'Sniglet', 'Arima', system-ui, sans-serif;
+  --font-heading: 'Arima', 'PT Sans Caption', system-ui, sans-serif;
+  --font-body: 'PT Sans Caption', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+/* Sniglet n'existe qu'en graisse 400 ici : la même police sert pour toutes les graisses demandées (pas de gras synthétique, pas de débordement). */
+@font-face {
+  font-family: 'Sniglet';
+  src: url('/font/sniglet-v18-latin_latin-ext-regular.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PT Sans Caption';
+  src: url('/font/pt-sans-caption-v20-latin_latin-ext-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PT Sans Caption';
+  src: url('/font/pt-sans-caption-v20-latin_latin-ext-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arima';
+  src: url('/font/arima-v7-latin_latin-ext-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arima';
+  src: url('/font/arima-v7-latin_latin-ext-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arima';
+  src: url('/font/arima-v7-latin_latin-ext-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arima';
+  src: url('/font/arima-v7-latin_latin-ext-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

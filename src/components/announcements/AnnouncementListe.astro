@@ -1,0 +1,68 @@
+---
+/**
+ * Annonce « liste » : titre + lignes libellé/prix (`items`) et/ou arguments (`points`) + mention (`note`).
+ * Pour reproduire une affiche en version propre et lisible (au lieu d'une photo).
+ */
+import type { Announcement } from "../../data/announcements";
+
+interface Props {
+  announcement: Announcement;
+}
+const { announcement } = Astro.props;
+---
+
+<article class={`announcement-liste ${announcement.type}`}>
+  <div class="liste-content">
+    {announcement.eyebrow && <span class="eyebrow">{announcement.eyebrow}</span>}
+    <h2>{announcement.title}</h2>
+    {announcement.message && <p class="intro">{announcement.message}</p>}
+
+    {announcement.items && (
+      <ul class="items">
+        {announcement.items.map((it) => (
+          <li>
+            {it.image && <img src={it.image} alt="" width="60" height="36" loading="lazy" decoding="async" />}
+            <span class="lbl">{it.label}</span><span class="prc">{it.price}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {announcement.points && (
+      <ul class="points">
+        {announcement.points.map((pt) => (
+          <li><strong>{pt.title}</strong><span>{pt.text}</span></li>
+        ))}
+      </ul>
+    )}
+
+    {announcement.note && <p class="note">{announcement.note}</p>}
+
+    <div class="actions">
+      {announcement.cta && <a class="primary-button" href={announcement.cta.href}>{announcement.cta.label}</a>}
+      {announcement.secondaryCta && <a class="secondary-button" href={announcement.secondaryCta.href}>{announcement.secondaryCta.label}</a>}
+    </div>
+  </div>
+</article>
+
+<style>
+  .announcement-liste { background: #fff; color: #1f2937; }
+  .liste-content { padding: 28px 26px 24px; }
+  .eyebrow { display: inline-block; margin-bottom: 8px; color: #8a6a00; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  h2 { margin: 0 0 8px; font-size: 24px; line-height: 1.2; color: #111827; }
+  .intro { margin: 0 0 14px; color: #4b5563; line-height: 1.5; }
+  .items, .points { list-style: none; margin: 0 0 14px; padding: 0; }
+  .items li { display: flex; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px dashed #d1d5db; font-size: 15px; }
+  .items li:last-child { border-bottom: 0; }
+  .items img { flex: none; width: 60px; height: 36px; object-fit: contain; }
+  .lbl { flex: 1; }
+  .prc { font-weight: 700; color: #8a1c24; white-space: nowrap; }
+  .points li { display: grid; gap: 2px; padding: 10px 14px; margin-bottom: 8px; border-left: 4px solid #F5C518; background: #f8fafc; border-radius: 6px; font-size: 15px; line-height: 1.45; }
+  .points strong { color: #111827; }
+  .note { margin: 0 0 6px; padding: 8px 12px; background: #fff8e1; border-radius: 6px; font-size: 13px; font-weight: 700; color: #6b4f00; text-align: center; }
+  .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .primary-button, .secondary-button { display: inline-block; padding: 12px 18px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 700; }
+  .primary-button { background: #8a1c24; color: #fff; }
+  .secondary-button { border: 1px solid #cbd5e1; color: #1f2937; }
+  @media (max-width: 560px) { .liste-content { padding: 22px 18px 20px; } h2 { font-size: 21px; } }
+</style>

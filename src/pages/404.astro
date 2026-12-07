@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { company } from "../data/company";
+---
+
+<BaseLayout
+  title="Page introuvable (404) | Atelier Bati Père & Fils"
+  description="Cette page n'existe pas ou a été déplacée. Retrouvez nos services de serrurerie, nos tarifs et notre numéro d'urgence 24h/24."
+  path="/404"
+  noindex
+>
+  <Fragment slot="head"><link rel="stylesheet" href="/css/style.css" /><link rel="stylesheet" href="/css/404.css" /></Fragment>
+  <main class="nf">
+    <div class="nf-wrap">
+      <div class="nf-code" aria-hidden="true">
+        <span>4</span>
+        <svg class="nf-lock" viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 42V28a18 18 0 0 1 36 0v14" fill="none" stroke="#1a3a6b" stroke-width="9" stroke-linecap="round" />
+          <rect x="6" y="40" width="68" height="52" rx="12" fill="#f5c518" />
+          <circle cx="40" cy="62" r="7.5" fill="#1a3a6b" />
+          <rect x="37" y="66" width="6" height="14" rx="3" fill="#1a3a6b" />
+        </svg>
+        <span>4</span>
+      </div>
+      <h1>Oups, cette porte est fermée à clé</h1>
+      <p class="nf-lead">
+        La page que vous cherchez n'existe pas ou a été déplacée. Pas de panique : en cas d'urgence (porte claquée, clé cassée, serrure bloquée), nous répondons au téléphone 24h/24 et 7j/7.
+      </p>
+      <div class="nf-cta">
+        <a class="nf-call" href={`tel:${company.telephoneLien}`}>Appeler {company.telephone}</a>
+        <a class="nf-home" href="/">Retour à l'accueil</a>
+      </div>
+
+      <form class="nf-search" action="/pages/blog" method="get" role="search">
+        <label class="sr-only" for="nf-q">Rechercher un article</label>
+        <input id="nf-q" type="search" name="q" placeholder="Ex. : clé cassée, porte blindée, tarif" autocomplete="off" />
+        <button type="submit">Chercher</button>
+      </form>
+
+      <div class="nf-grid">
+        <a class="nf-card" href="/pages/services"><strong>Nos services</strong><span>Ouverture de porte, serrures, blindage, vitrerie…</span></a>
+        <a class="nf-card" href="/pages/tarifs"><strong>Tarifs</strong><span>Prix à partir de, annoncés avant intervention</span></a>
+        <a class="nf-card" href="/pages/intervention"><strong>Zones d'intervention</strong><span>Paris, Seine-Saint-Denis, Val-de-Marne…</span></a>
+        <a class="nf-card" href="/pages/devis"><strong>Demander un devis</strong><span>Réponse rapide, sans engagement</span></a>
+        <a class="nf-card" href="/pages/galerie"><strong>Galerie</strong><span>Nos prestations en images</span></a>
+        <a class="nf-card" href="/pages/blog"><strong>Blog et conseils</strong><span>Guides pratiques pour sécuriser votre porte</span></a>
+        <a class="nf-card" href="/pages/faq"><strong>Questions fréquentes</strong><span>Délais, prix, garanties</span></a>
+      </div>
+      <p class="nf-more">Un lien cassé sur notre site ? <a href={`mailto:${company.email}`}>Prévenez-nous</a>.</p>
+    </div>
+  </main>
+</BaseLayout>

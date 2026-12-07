@@ -1,0 +1,110 @@
+---
+import { company } from "../data/company";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import Favicons from "../components/Favicons.astro";
+import LocalBusinessSchema from "../components/LocalBusinessSchema.astro";
+import CookieBanner from "../components/cookies/CookieBanner.astro";
+import CookiePreferences from "../components/cookies/CookiePreferences.astro";
+import Chatbot from "../components/Chatbot.astro";
+import AnnouncementModal from "../components/announcements/AnnouncementModal.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Chemin de la page (ex. "/pages/mention"), pour la balise canonical */
+  path: string;
+  current?: "services" | "tarifs" | "intervention" | "galerie" | "devis" | "faq" | "blog";
+  home?: boolean;
+  ogImage?: string;
+  noindex?: boolean;
+  /** Type Open Graph : "article" pour les articles de blog (aperçus de partage). */
+  ogType?: "website" | "article";
+}
+const {
+  title,
+  description,
+  path,
+  current,
+  home = false,
+  ogImage = `${company.url}/brand-logo.png`,
+  noindex = false,
+  ogType = "website",
+} = Astro.props;
+const canonical = new URL(path, company.url).href;
+
+/** Fil d'Ariane structuré (Google) ajouté automatiquement aux pages /pages/* indexables. */
+const crumbLabels: Record<string, string> = {
+  services: "Services", tarifs: "Tarifs", intervention: "Zones d'intervention", galerie: "Galerie", devis: "Devis",
+  faq: "FAQ", blog: "Blog", entreprise: "L'entreprise", mention: "Mentions légales", cgv: "Conditions générales de vente",
+  confidentialite: "Politique de confidentialité",
+  lexique: "Lexique", coproprietes: "Syndics et copropriétés", marques: "Marques", "certifications-assurances": "Certifications et assurances",
+  "plan-du-site": "Plan du site", "avis-clients": "Avis clients", contact: "Contact",
+};
+const crumbKey = path.replace(/^\/pages\//, "");
+const breadcrumbLd =
+  !noindex && path.startsWith("/pages/") && crumbLabels[crumbKey]
+    ? JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: `${company.url}/` },
+          { "@type": "ListItem", position: 2, name: crumbLabels[crumbKey], item: canonical },
+        ],
+      }).replace(/</g, "\\u003c")
+    : null;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="google-site-verification"
+      content="lLTlN5ZDy0CMUBXsRRKXeKjtsndSJyvegbzikdT73VY"
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={company.nom} />
+    <meta property="og:image" content={ogImage} />
+
+    {breadcrumbLd && <script type="application/ld+json" is:inline set:html={breadcrumbLd} />}
+    <Favicons />
+    <link rel="preload" href="/font/pt-sans-caption-v20-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/font/sniglet-v18-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/font/stylesheet.css" />
+    <link rel="stylesheet" href="/css/typography.css" />
+    <link rel="stylesheet" href="/css/icons.css" />
+
+    <!-- CSS / JS propres à chaque page -->
+    {home && <LocalBusinessSchema />}
+    <slot name="head" />
+
+    <!-- headerFooter.css reste en dernier : il surcharge les CSS de page, comme avant la migration -->
+    <link rel="stylesheet" href="/css/headerFooter.css" />
+    <link rel="stylesheet" href="/css/footer.css" />
+    <script is:inline src="/js/headerFooter.js" defer></script>
+    <script is:inline src="/js/nav.js" defer></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <SiteHeader current={current} home={home} />
+    <span id="contenu" tabindex="-1"></span>
+    <slot />
+    <SiteFooter />
+    <CookieBanner />
+    <CookiePreferences />
+    <AnnouncementModal />
+    <Chatbot />
+  </body>
+</html>

@@ -1,0 +1,380 @@
+
+---
+import { announcements } from "../../data/announcements";
+
+import AnnouncementImage from "./AnnouncementImage.astro";
+import AnnouncementHtml from "./AnnouncementHtml.astro";
+import AnnouncementBanner from "./AnnouncementBanner.astro";
+import AnnouncementFlyer from "./AnnouncementFlyer.astro";
+import AnnouncementListe from "./AnnouncementListe.astro";
+---
+
+<dialog
+  id="announcement-modal"
+  class="announcement-modal"
+  aria-label="Annonce Atelier Bati Père & Fils"
+>
+  <button
+    type="button"
+    class="announcement-close"
+    aria-label="Fermer l'annonce"
+    data-announcement-close
+  >
+    &times;
+  </button>
+
+  {
+    announcements.map((announcement) => (
+      <div
+        class="announcement-card"
+        data-announcement-card={announcement.id}
+        data-enabled={announcement.enabled}
+        data-start-date={announcement.startDate ?? ""}
+        data-end-date={announcement.endDate ?? ""}
+        data-priority={announcement.priority ?? (announcement.layout === "flyer" ? 10 : 0)}
+        hidden
+      >
+        {announcement.layout === "image" && (
+          <AnnouncementImage announcement={announcement} />
+        )}
+
+        {announcement.layout === "html" && (
+          <AnnouncementHtml announcement={announcement} />
+        )}
+
+        {announcement.layout === "liste" && (
+          <AnnouncementListe announcement={announcement} />
+        )}
+
+        {announcement.layout === "flyer" && (
+          <AnnouncementFlyer announcement={announcement} />
+        )}
+
+        {announcement.layout === "banner" && (
+          <AnnouncementBanner announcement={announcement} />
+        )}
+      </div>
+    ))
+  }
+
+  <!-- Navigation du carrousel : toutes les annonces actives se parcourent dans la même fenêtre (affichée par le script s'il y en a plusieurs) -->
+  <div class="announcement-nav" data-announcement-nav hidden>
+    <button type="button" class="announcement-arrow" data-announcement-prev aria-label="Annonce précédente">&#8249;</button>
+    <div class="announcement-dots" data-announcement-dots></div>
+    <span class="announcement-count" data-announcement-count aria-live="polite"></span>
+    <button type="button" class="announcement-arrow" data-announcement-next aria-label="Annonce suivante">&#8250;</button>
+  </div>
+</dialog>
+
+<script>
+  import { getCookieConsent } from "../../scripts/cookie-consent";
+
+  const modal = document.querySelector<HTMLDialogElement>(
+    "#announcement-modal"
+  );
+
+  if (modal) {
+    const SESSION_KEY = "atelier-bati-announcement-shown";
+    const ROTATION_KEY = "atelier-bati-announcement-last";
+
+    const cards = Array.from(
+      modal.querySelectorAll<HTMLElement>("[data-announcement-card]")
+    );
+
+    function getCurrentDate(): string {
+      const today = new Date();
+
+      return [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0"),
+      ].join("-");
+    }
+
+    function isEligible(card: HTMLElement): boolean {
+      const today = getCurrentDate();
+      const start = card.dataset.startDate;
+      const end = card.dataset.endDate;
+
+      return (
+        card.dataset.enabled === "true" &&
+        (!start || today >= start) &&
+        (!end || today <= end)
+      );
+    }
+
+    // Toutes les annonces actives sont parcourables dans la même fenêtre (flèches, points, clavier, balayage).
+    // L'annonce affichée en premier change à chaque nouvelle session (rotation), pour répartir l'exposition.
+    let slides: HTMLElement[] = [];
+    let current = 0;
+
+    function orderedSlides(): HTMLElement[] {
+      const eligible = cards.filter(isEligible);
+      if (eligible.length === 0) return [];
+
+      // Les annonces les plus prioritaires (flyers) passent en premier ;
+      // à l'intérieur de chaque groupe de même priorité on fait tourner la première à chaque session.
+      const prio = (c: HTMLElement) => Number(c.dataset.priority || 0);
+      const levels = [...new Set(eligible.map(prio))].sort((a, b) => b - a);
+      const lastId = localStorage.getItem(ROTATION_KEY);
+
+      return levels.flatMap((level) => {
+        const group = eligible.filter((c) => prio(c) === level);
+        const lastIndex = group.findIndex((c) => c.dataset.announcementCard === lastId);
+        const first =
+          lastIndex === -1
+            ? (level === levels[0] ? Math.floor(Math.random() * group.length) : 0)
+            : (lastIndex + 1) % group.length;
+        return [...group.slice(first), ...group.slice(0, first)];
+      });
+    }
+
+    const nav = modal.querySelector<HTMLElement>("[data-announcement-nav]");
+    const dotsBox = modal.querySelector<HTMLElement>("[data-announcement-dots]");
+    const countBox = modal.querySelector<HTMLElement>("[data-announcement-count]");
+
+    function show(index: number): void {
+      if (slides.length === 0 || !modal) return;
+      current = (index + slides.length) % slides.length;
+
+      cards.forEach((card) => {
+        card.hidden = card !== slides[current];
+      });
+
+      dotsBox
+        ?.querySelectorAll<HTMLButtonElement>("button")
+        .forEach((dot, i) => {
+          dot.setAttribute("aria-current", i === current ? "true" : "false");
+        });
+
+      if (countBox) countBox.textContent = `${current + 1} / ${slides.length}`;
+      modal.scrollTop = 0;
+    }
+
+    function buildNav(): void {
+      if (!nav || !dotsBox || slides.length < 2) return;
+
+      slides.forEach((_, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "announcement-dot";
+        dot.setAttribute("aria-label", `Annonce ${i + 1} sur ${slides.length}`);
+        dot.addEventListener("click", () => show(i));
+        dotsBox.appendChild(dot);
+      });
+
+      nav.hidden = false;
+      modal
+        ?.querySelector("[data-announcement-prev]")
+        ?.addEventListener("click", () => show(current - 1));
+      modal
+        ?.querySelector("[data-announcement-next]")
+        ?.addEventListener("click", () => show(current + 1));
+
+      modal?.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") show(current + 1);
+        if (event.key === "ArrowLeft") show(current - 1);
+      });
+
+      // Balayage tactile
+      let startX = 0;
+      modal?.addEventListener(
+        "touchstart",
+        (event) => {
+          startX = event.changedTouches[0].clientX;
+        },
+        { passive: true }
+      );
+      modal?.addEventListener(
+        "touchend",
+        (event) => {
+          const dx = event.changedTouches[0].clientX - startX;
+          if (Math.abs(dx) > 60) show(current + (dx < 0 ? 1 : -1));
+        },
+        { passive: true }
+      );
+    }
+
+    function displayAnnouncement(): void {
+      try {
+        if (!modal || sessionStorage.getItem(SESSION_KEY)) return;
+
+        slides = orderedSlides();
+        if (slides.length === 0) return;
+
+        buildNav();
+        show(0);
+        modal.showModal();
+
+        sessionStorage.setItem(SESSION_KEY, "true");
+        localStorage.setItem(
+          ROTATION_KEY,
+          slides[0].dataset.announcementCard ?? ""
+        );
+      } catch (error) {
+        console.error("Impossible d'afficher l'annonce :", error);
+      }
+    }
+
+    modal
+      .querySelector<HTMLButtonElement>("[data-announcement-close]")
+      ?.addEventListener("click", () => {
+        modal.close();
+      });
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        modal.close();
+      }
+    });
+
+    modal.addEventListener("cancel", () => {
+      modal.close();
+    });
+
+    // La modale rend le reste de la page inerte : on attend donc que le visiteur
+    // ait répondu à la bannière cookies (sinon il ne pourrait pas cliquer dessus).
+    const start = (): void => {
+      if (getCookieConsent()) {
+        displayAnnouncement();
+      } else {
+        window.addEventListener("cookie-consent-updated", displayAnnouncement, {
+          once: true,
+        });
+      }
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", start, { once: true });
+    } else {
+      start();
+    }
+  }
+</script>
+
+<style>
+  .announcement-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto; /* le reset CSS du site supprime le centrage natif du <dialog> */
+    width: min(92%, 620px);
+    max-width: 620px;
+    max-height: 90vh;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    overflow: auto;
+    background: #fff;
+    color: #222;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 25%);
+  }
+
+  .announcement-modal::backdrop {
+    background: rgb(0 0 0 / 65%);
+    backdrop-filter: blur(4px);
+  }
+
+  /* Flyer (image seule) : fond noir comme les affiches, image entière visible sans défilement */
+  .announcement-modal:has(.announcement-card:not([hidden]) > :global(.announcement-flyer)) {
+    width: min(92%, 560px);
+    background: #0b0b0b;
+    overflow: hidden;
+  }
+
+  .announcement-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background: rgb(17 24 39 / 92%);
+    color: #fff;
+  }
+
+  .announcement-nav[hidden] {
+    display: none;
+  }
+
+  .announcement-arrow {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 12%);
+    color: #fff;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .announcement-arrow:hover,
+  .announcement-arrow:focus-visible {
+    background: #f5c518;
+    color: #111827;
+  }
+
+  .announcement-dots {
+    display: flex;
+    gap: 2px;
+  }
+
+  /* zone de clic 24 px, point visible 10 px */
+  :global(.announcement-dot) {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+  }
+
+  :global(.announcement-dot)::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 45%);
+  }
+
+  :global(.announcement-dot[aria-current="true"])::before {
+    background: #f5c518;
+  }
+
+  .announcement-count {
+    min-width: 3.2em;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .announcement-card[hidden] {
+    display: none !important;
+  }
+
+  .announcement-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #222;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+  }
+
+  @media (max-width: 560px) {
+    .announcement-modal {
+      width: 94%;
+      max-height: 88vh;
+      border-radius: 12px;
+    }
+  }
+</style>

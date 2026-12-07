@@ -1,0 +1,87 @@
+
+---
+interface Props {
+  embedUrl: string;
+  mapsUrl: string;
+  title?: string;
+}
+
+const {
+  embedUrl,
+  mapsUrl,
+  title = "Localisation de notre entreprise",
+} = Astro.props;
+---
+
+<div class="google-map" data-google-map>
+  <div class="map-placeholder" data-map-placeholder>
+    <p>
+      Pour afficher notre carte, vous devez autoriser le chargement
+      de Google Maps.
+    </p>
+
+    <button type="button" data-cookie-settings>
+      Autoriser Google Maps
+    </button>
+
+    <a href={mapsUrl} target="_blank" rel="noopener noreferrer">
+      Voir directement sur Google Maps
+    </a>
+  </div>
+
+  <iframe
+    data-map-iframe
+    data-src={embedUrl}
+    title={title}
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen
+    hidden
+  ></iframe>
+</div>
+
+<style>
+  .google-map [hidden] {
+    display: none !important;
+  }
+
+  .google-map {
+    width: 100%;
+    min-height: 350px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #f4f4f4;
+  }
+
+  .google-map iframe {
+    display: block;
+    width: 100%;
+    height: 350px;
+    border: 0;
+  }
+
+  .map-placeholder {
+    min-height: 350px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .map-placeholder button {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 5px;
+    background: #a45b25;
+    color: white;
+    cursor: pointer;
+  }
+
+  .map-placeholder a {
+    color: #333;
+    font-size: 14px;
+  }
+</style>

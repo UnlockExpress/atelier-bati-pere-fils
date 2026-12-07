@@ -1,0 +1,50 @@
+---
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import { company } from "../../data/company";
+import { marques, marquePath } from "../../data/marques";
+---
+
+<LandingLayout
+  title="Marques de serrures : Vachette, Picard, Fichet, ABUS, ISEO"
+  description="Dépannage, remplacement et reproduction de clés pour les marques Vachette, Picard, Fichet, Héraclès, ABUS, ISEO, dormakaba et Valente en Île-de-France."
+  path="/pages/marques"
+  h1="Marques de serrurerie sur lesquelles nous intervenons"
+  kicker="Marques"
+  breadcrumb={[{ name: "Marques" }]}
+>
+  <p slot="intro" class="landing-lead">
+    Quelle que soit la marque de votre serrure ou de votre cylindre, nous intervenons pour l'ouvrir, la réparer, la remplacer ou reproduire ses clés. Choisissez votre marque pour voir les interventions les plus fréquentes et nos conseils.
+  </p>
+
+  <section class="landing-section">
+    <h2>Choisir votre marque</h2>
+    <div class="brand-grid">
+      {marques.map((m) => (
+        <a class="brand-card" href={marquePath(m.slug)}>
+          <strong>{m.name}</strong>
+          {m.pays && <span class="brand-origin">{m.pays}</span>}
+          <p>{m.resume}</p>
+          <span class="brand-more">Voir les interventions →</span>
+        </a>
+      ))}
+    </div>
+    <p class="landing-note">
+      Les marques citées appartiennent à leurs propriétaires respectifs. Nous posons et dépannons ces produits ; nous ne sommes pas installateur agréé ou revendeur officiel de ces marques, sauf mention contraire.
+    </p>
+  </section>
+
+  <section class="landing-section">
+    <h2>Votre marque n'est pas dans la liste ?</h2>
+    <p>Nous intervenons aussi sur d'autres marques de serrures, de cylindres, de portes et de systèmes de fermeture. Appelez-nous avec le nom inscrit sur la clé, la tranche de la serrure ou le cylindre : nous vous disons rapidement ce qui est possible.</p>
+    <p><a href="/pages/lexique">Besoin d'un terme technique ? Consultez le lexique</a> · <a href="/pages/certifications-assurances">Certifications et assurances</a></p>
+  </section>
+
+  <section class="landing-final">
+    <h2>Une serrure à dépanner ou à remplacer ?</h2>
+    <p>Prix annoncé avant intervention. Disponible 24h/24 et 7j/7.</p>
+    <div class="landing-cta">
+      <a class="btn-call" href={`tel:${company.telephoneLien}`}>Appeler {company.telephone}</a>
+      <a class="btn-devis" href="/pages/devis">Devis gratuit</a>
+    </div>
+  </section>
+</LandingLayout>

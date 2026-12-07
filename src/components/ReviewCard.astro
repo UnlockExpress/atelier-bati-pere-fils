@@ -1,0 +1,21 @@
+---
+import ReviewDate from "./ReviewDate.astro";
+
+interface Props {
+  author: string;
+  rating: number;
+  text: string;
+  date?: string;
+}
+
+const { author, rating, text, date } = Astro.props;
+const stars = Math.max(0, Math.min(5, Math.round(rating)));
+---
+
+<!-- Balisage identique à l'ancien : le style vient de /css/style.css (.review-card) -->
+<div class="review-card" data-aos="zoom-in">
+  <h3>{author}</h3>
+  {date && <span class="date"><ReviewDate date={date} /></span>}
+  <div class="stars" role="img" aria-label={`Note de ${stars} sur 5`}>{"★".repeat(stars)}{"☆".repeat(5 - stars)}</div>
+  <p class="translated">{text}</p>
+</div>

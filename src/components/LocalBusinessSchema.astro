@@ -1,0 +1,56 @@
+---
+import { getZones } from "../lib/landing";
+import { company } from "../data/company";
+import { social } from "../data/social";
+
+/**
+ * Données structurées LocalBusiness (Locksmith) — page d'accueil.
+ * Volontairement SANS aggregateRating / review : Google ignore les avis d'une entreprise sur elle-même.
+ */
+const data = {
+  "@context": "https://schema.org",
+  "@type": "Locksmith",
+  "@id": `${company.url}/#entreprise`,
+  name: company.nom,
+  legalName: company.denomination,
+  url: company.url,
+  sameAs: [social.snapchat, social.googleMaps].filter(Boolean),
+  ...(social.googleMaps ? { hasMap: social.googleMaps } : {}),
+  image: `${company.url}/brand-logo.png`,
+  logo: `${company.url}/brand-logo.png`,
+  telephone: `+33${company.telephoneLien.replace(/^0/, "")}`,
+  email: company.email,
+  description: `${company.activite}. Intervention à Paris et en Île-de-France.`,
+  foundingDate: company.dateCreation.split("/").reverse().join("-"),
+  taxID: company.siret.replace(/\s/g, ""),
+  ...(company.tva ? { vatID: company.tva } : {}),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: company.adresse.rue,
+    postalCode: company.adresse.codePostal,
+    addressLocality: company.adresse.ville,
+    addressCountry: "FR",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: 48.8570284, longitude: 2.5327511 },
+  areaServed: [
+    { "@type": "AdministrativeArea", name: "Paris" },
+    { "@type": "AdministrativeArea", name: "Île-de-France" },
+    ...getZones().map((z) => ({ "@type": z.type === "ville" ? "City" : "AdministrativeArea", name: z.name })),
+  ],
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "00:00",
+    closes: "23:59",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: `+33${company.telephoneLien.replace(/^0/, "")}`,
+    contactType: "customer service",
+    availableLanguage: "French",
+  },
+};
+const json = JSON.stringify(data).replace(/</g, "\\u003c");
+---
+
+<script type="application/ld+json" set:html={json} />

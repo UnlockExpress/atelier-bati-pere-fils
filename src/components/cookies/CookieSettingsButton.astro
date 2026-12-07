@@ -1,0 +1,40 @@
+
+---
+interface Props {
+  label?: string;
+}
+
+const { label = "Gérer mes cookies" } = Astro.props;
+---
+
+<button
+  type="button"
+  class="cookie-settings-button"
+  data-cookie-settings
+>
+  {label}
+</button>
+
+<style>
+  .cookie-settings-button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .cookie-settings-button:hover {
+    color: #a45b25;
+  }
+
+  .cookie-settings-button:focus-visible {
+    outline: 2px solid #a45b25;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+</style>

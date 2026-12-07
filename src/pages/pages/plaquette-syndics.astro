@@ -1,0 +1,130 @@
+---
+/**
+ * Plaquette « syndics » imprimable (A4, 2 pages). Toutes les infos viennent des fichiers de données.
+ * PDF téléchargeable : `npm run plaquette` (regénère public/docs/plaquette-syndics.pdf).
+ */
+import { company } from "../../data/company";
+import { about } from "../../data/about";
+import { delais } from "../../data/delais";
+import { fromPrice, euro, nightSurchargePercent } from "../../data/pricing";
+import { reviewStats } from "../../data/reviews";
+const a = about.assurance;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Plaquette syndics | {company.nom}</title>
+    <link rel="canonical" href={`${company.url}/pages/coproprietes`} />
+    <link rel="stylesheet" href="/font/stylesheet.css" />
+    <style is:inline>
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #e5e7eb; font-family: "PT Sans Caption", Arial, sans-serif; color: #1c2230; }
+      .sheet { width: 210mm; min-height: 297mm; margin: 12px auto; padding: 16mm 16mm 14mm; background: #fff; display: flex; flex-direction: column; page-break-after: always; break-after: page; }
+      .sheet:last-child { page-break-after: auto; break-after: auto; }
+      @media print { body { background: #fff; } .sheet { margin: 0; } .noprint { display: none; } }
+      header.top { display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #F5C518; padding-bottom: 10px; margin-bottom: 14px; }
+      .brand { font-family: Sniglet, Arial, sans-serif; font-size: 22px; color: #1A3A6B; }
+      .brand small { display: block; font-size: 12px; color: #56627a; font-family: "PT Sans Caption", Arial, sans-serif; }
+      .tel { text-align: right; font-weight: 700; font-size: 18px; color: #D32F3F; }
+      .tel small { display: block; font-size: 11px; color: #56627a; font-weight: 400; }
+      h1 { margin: 0 0 6px; font-family: Sniglet, Arial, sans-serif; font-size: 26px; line-height: 1.15; color: #0d0f14; }
+      h2 { margin: 16px 0 8px; font-family: Sniglet, Arial, sans-serif; font-size: 16px; color: #1A3A6B; border-bottom: 2px solid #F5C518; padding-bottom: 3px; }
+      p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.5; }
+      ul, ol { margin: 0 0 8px; padding-left: 18px; font-size: 12.5px; line-height: 1.5; }
+      .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+      .box { border: 1px solid #dfe5ef; border-radius: 8px; padding: 8px 12px; background: #f8fafc; margin-bottom: 8px; }
+      table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      td, th { border-bottom: 1px solid #e5e7eb; padding: 5px 4px; text-align: left; }
+      th { background: #1A3A6B; color: #fff; }
+      footer.bottom { margin-top: auto; padding-top: 10px; border-top: 1px solid #dfe5ef; font-size: 10.5px; color: #56627a; }
+      .noprint { text-align: center; margin: 12px; }
+      .noprint button { padding: 10px 18px; font: inherit; font-weight: 700; border: 0; border-radius: 999px; background: #1A3A6B; color: #fff; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <p class="noprint"><button type="button" onclick="window.print()">Imprimer / enregistrer en PDF</button></p>
+
+    <section class="sheet">
+      <header class="top">
+        <div class="brand">{company.nom}<small>Serrurerie · Vitrerie · Métallerie · Île-de-France</small></div>
+        <div class="tel">{company.telephone}<small>Urgence 24h/24 · 7j/7</small></div>
+      </header>
+      <h1>Votre partenaire serrurerie pour les syndics et copropriétés</h1>
+      <p>Dépannage, gestion des clés et des badges, travaux de sécurisation : un interlocuteur unique, un prix annoncé avant intervention et un compte rendu pour chaque passage.</p>
+
+      <h2>Nos prestations</h2>
+      <div class="cols">
+        <ul>
+          <li>Dépannage d'urgence 24h/24 (halls, portes palières, locaux techniques, parkings)</li>
+          <li>Remplacement de cylindres, organigramme de clés</li>
+          <li>Badges, télécommandes, contrôle d'accès</li>
+        </ul>
+        <ul>
+          <li>Portes de hall, de garage et de parking</li>
+          <li>Vitrerie et mise en sécurité après effraction</li>
+          <li>Métallerie : grilles, garde-corps, portillons</li>
+        </ul>
+      </div>
+
+      <h2>Notre méthode</h2>
+      <ol>
+        <li><strong>Demande</strong> : adresse, contact sur place, nature du problème, urgence.</li>
+        <li><strong>Prix annoncé avant travaux</strong> : tout supplément vous est signalé avant exécution.</li>
+        <li><strong>Intervention et contrôle</strong> : vérification du fonctionnement avec l'occupant ou le gardien.</li>
+        <li><strong>Compte rendu</strong> transmis au syndic ou au gestionnaire.</li>
+      </ol>
+
+      <h2>Délais et repères tarifaires</h2>
+      <div class="box">
+        <p><strong>Arrivée en urgence :</strong> généralement {delais.arriveeUrgence}, selon le secteur et la circulation. <strong>Devis :</strong> réponse sous {delais.reponseDevis}.</p>
+        <p style="margin:0">Ouverture de porte à partir de <strong>{euro(fromPrice("porte-claquee"))} TTC</strong> en journée ; majoration de {nightSurchargePercent} % la nuit, le week-end et les jours fériés. Prix exact annoncé avant intervention.</p>
+      </div>
+      <footer class="bottom">{company.denomination} – {company.formeJuridique} – SIREN {company.siren} – {company.adresse.rue}, {company.adresse.codePostal} {company.adresse.ville}</footer>
+    </section>
+
+    <section class="sheet">
+      <header class="top">
+        <div class="brand">{company.nom}<small>Plaquette syndics – page 2</small></div>
+        <div class="tel">{company.telephone}<small>{company.email}</small></div>
+      </header>
+
+      <h2 style="margin-top:0">Pourquoi nous confier vos immeubles</h2>
+      <ul>
+        <li>Un interlocuteur unique qui qualifie la demande et organise l'intervention.</li>
+        <li>Un réseau de {about.partenaires} pour absorber les pics d'activité.</li>
+        <li>Matériel de reproduction de clés et de badges, outillage de serrurerie et de métallerie.</li>
+        <li>Marques posées et dépannées : {about.marques.join(", ")}.</li>
+      </ul>
+
+      <h2>Garanties et assurance</h2>
+      <div class="box">
+        <p style="margin:0">Assurance {a.garanties} (activité : {a.activite.toLowerCase()}). Attestation transmise sur demande. Cylindres et serrures certifiés A2P disponibles lorsque l'assurance de la copropriété l'exige.</p>
+      </div>
+
+      <h2>Zone d'intervention</h2>
+      <p>Paris et toute l'Île-de-France : Paris intra-muros, Hauts-de-Seine (92), Seine-Saint-Denis (93), Val-de-Marne (94), Yvelines (78), Val-d'Oise (95).</p>
+
+      <h2>Ce que vous recevez à chaque intervention</h2>
+      <table>
+        <thead><tr><th>Document</th><th>Contenu</th></tr></thead>
+        <tbody>
+          <tr><td>Prix annoncé</td><td>Avant intervention, par téléphone ou par écrit</td></tr>
+          <tr><td>Compte rendu</td><td>Nature de l'intervention, matériel posé, photos si besoin</td></tr>
+          <tr><td>Facture</td><td>Au nom de la copropriété ou du gestionnaire</td></tr>
+          <tr><td>Attestation d'assurance</td><td>Sur demande</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Contact</h2>
+      <div class="box">
+        <p style="margin:0"><strong>{company.telephone}</strong> (appel, SMS, WhatsApp) · <strong>{company.email}</strong> · {company.url.replace("https://", "")}<br />Note Google : {reviewStats.rating.toFixed(1)}/5 sur plus de {reviewStats.count} avis. Demande de partenariat : {company.url.replace("https://", "")}/pages/coproprietes</p>
+      </div>
+      <footer class="bottom">Document d'information non contractuel. Délais indicatifs, précisés lors de votre demande. © {new Date().getFullYear()} {company.nom}.</footer>
+    </section>
+  </body>
+</html>

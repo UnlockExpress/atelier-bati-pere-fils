@@ -1,0 +1,62 @@
+---
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import { company } from "../../data/company";
+import { delais } from "../../data/delais";
+import { marques, marquePath, type Marque } from "../../data/marques";
+import { fromPrice, euro, nightSurchargePercent } from "../../data/pricing";
+
+export function getStaticPaths() {
+  return marques.map((m) => ({ params: { slug: m.slug }, props: { marque: m } }));
+}
+const { marque: m } = Astro.props as { marque: Marque };
+const autres = marques.filter((x) => x.slug !== m.slug);
+const faq = [
+  { q: `Pouvez-vous ouvrir une porte avec une serrure ${m.name} sans la casser ?`, a: `Dans la majorité des cas, oui : nous privilégions une ouverture non destructive. Si la serrure est très résistante ou endommagée, nous vous prévenons avant d'envisager un remplacement. Une ouverture de porte claquée démarre à ${euro(fromPrice("porte-claquee"))} TTC en journée, avec une majoration de ${nightSurchargePercent} % la nuit, le week-end et les jours fériés.` },
+  { q: `Peut-on reproduire une clé ${m.name} ?`, a: "Cela dépend du modèle. Une clé plate se copie facilement ; une clé de sûreté ou brevetée demande la carte propriétaire ou une commande auprès du fabricant. Appelez-nous avec le nom inscrit sur la clé : nous vous disons si la copie est possible et à quel prix." },
+  { q: `Faut-il changer toute la serrure ${m.name} ou seulement le cylindre ?`, a: "Souvent, le cylindre seul suffit, notamment après une perte de clé ou un changement de locataire. Le remplacement de la serrure complète se justifie si le mécanisme est usé, forcé ou de niveau de sécurité insuffisant." },
+  { q: `Quel est le délai d'intervention pour une serrure ${m.name} ?`, a: `En urgence, l'arrivée est généralement de ${delais.arriveeUrgence}, selon le secteur et la circulation. Le délai exact vous est donné lors de l'appel.` },
+];
+const schema = {
+  "@type": "Service",
+  name: `Dépannage et remplacement de serrures ${m.name}`,
+  provider: { "@id": `${company.url}/#entreprise` },
+  areaServed: "Paris et Île-de-France",
+};
+---
+
+<LandingLayout
+  title={`Serrurier ${m.name} Île-de-France : dépannage, clés, cylindre`}
+  description={`Dépannage, remplacement de cylindre et reproduction de clés ${m.name} à Paris et en Île-de-France. Prix annoncé avant intervention, 24h/24.`}
+  path={marquePath(m.slug)}
+  h1={`Serrurier ${m.name} à Paris et en Île-de-France`}
+  kicker={`Marque ${m.name}`}
+  breadcrumb={[{ name: "Marques", path: "/pages/marques" }, { name: m.name }]}
+  schemas={[schema]}
+  faq={faq}
+>
+  <p slot="intro" class="landing-lead">
+    {m.resume} Nous intervenons sur les produits {m.name} : ouverture, dépannage, remplacement de cylindre, changement de serrure et reproduction de clés.
+  </p>
+
+  <section class="landing-section">
+    <h2>Produits {m.name} sur lesquels nous intervenons</h2>
+    <ul class="landing-list">{m.produits.map((p) => <li>{p}</li>)}</ul>
+  </section>
+
+  <section class="landing-section">
+    <h2>Quand nous appeler pour du {m.name}</h2>
+    <ul class="landing-list">{m.cas.map((c) => <li>{c}</li>)}</ul>
+    <p>Voir aussi : <a href="/services/ouverture-porte">ouverture de porte</a>, <a href="/services/remplacement-cylindre">remplacement de cylindre</a>, <a href="/services/reproduction-cles">reproduction de clés</a>.</p>
+  </section>
+
+  <section class="landing-section">
+    <h2>Notre conseil {m.name}</h2>
+    <p>{m.conseil}</p>
+    <p class="landing-note">Nous posons et dépannons cette marque ; nous ne sommes pas installateur agréé ou revendeur officiel {m.name}. {m.name} est une marque de son propriétaire.</p>
+  </section>
+
+  <section class="landing-section">
+    <h2>Autres marques</h2>
+    <ul class="landing-chips">{autres.map((x) => <li><a href={marquePath(x.slug)}>{x.name}</a></li>)}</ul>
+  </section>
+</LandingLayout>

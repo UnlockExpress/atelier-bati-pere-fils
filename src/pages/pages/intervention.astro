@@ -1,0 +1,87 @@
+---
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import GoogleMap from "../../components/maps/GoogleMap.astro";
+import { map } from "../../data/maps";
+import { galleryPreview } from "../../data/gallery";
+import { getZones, zonePath } from "../../lib/landing";
+import { departements } from "../../data/zones-communes";
+import { destinationsAConfirmer, confirmNote } from "../../data/zones-confirm";
+import { doubleCleVilles, doubleClePath } from "../../data/double-cle";
+
+const zones = getZones();
+const deps = Object.entries(departements)
+  .map(([code, d]) => ({
+    code,
+    nom: d.nom,
+    zone: zones.find((z) => z.slug === d.slug),
+    communes: zones.filter((z) => z.type !== "departement" && z.postalCodes[0]?.startsWith(code)),
+  }))
+  .filter((d) => d.communes.length > 0 || d.zone);
+const faq = [
+  { q: "Dans quelles zones intervenez-vous ?", a: "Dans tout Paris (1er au 20e arrondissement) et dans les départements d'Île-de-France : Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne, Val-d'Oise, Yvelines et Essonne. Retrouvez la liste des communes sur cette page." },
+  { q: "Quel est le délai d'arrivée ?", a: "Le délai indicatif est généralement de 30 minutes à 1 heure en urgence ; il est précisé lors de l'appel selon la localisation et la circulation." },
+];
+---
+
+<LandingLayout
+  title="Serrurier urgence Paris et IDF 24/7 | Atelier Bati Père & Fils"
+  description="Besoin d’un serrurier en urgence à Paris ? Intervention rapide 24/7 en Île-de-France. Ouverture de porte et dépannage avec Atelier Bati Père & Fils."
+  path="/pages/intervention"
+  h1="Serrurier d'urgence à Paris et en Île-de-France"
+  kicker="Zones d'intervention"
+  breadcrumb={[{ name: "Interventions" }]}
+  faq={faq}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/css/galerie.css" />
+  </Fragment>
+  <p slot="intro" class="landing-lead">
+    Serrurier et vitrier d'urgence disponible 24h/24 et 7j/7 dans toute l'Île-de-France : retrouvez ci-dessous toutes les communes desservies.
+  </p>
+
+  {
+    deps.map((d) => (
+      <section class="landing-section">
+        <h2>{d.zone ? <a href={zonePath(d.zone.slug)}>{d.code} – {d.nom}</a> : <>{d.code} – {d.nom}</>}</h2>
+        <ul class="landing-chips">
+          {d.communes.map((z) => <li><a href={zonePath(z.slug)}>{z.name}</a></li>)}
+        </ul>
+      </section>
+    ))
+  }
+
+  <section class="landing-section">
+    <h2>Destinations à confirmer</h2>
+    <p>{confirmNote}</p>
+    {destinationsAConfirmer.map((d) => (
+      <p><strong>{d.code} – {d.nom}</strong> : {d.villes.join(", ")}.</p>
+    ))}
+  </section>
+
+  <section class="landing-section">
+    <h2>Double de clé près de l'atelier</h2>
+    <ul class="landing-chips">
+      {doubleCleVilles.map((v) => <li><a href={doubleClePath(v.slug)}>Double de clé {v.name}</a></li>)}
+    </ul>
+  </section>
+
+  <section class="landing-section">
+    <h2>Nous trouver</h2>
+    <GoogleMap embedUrl={map.embedUrl} mapsUrl={map.mapsUrl} />
+  </section>
+
+  <section class="landing-section gallery-section" aria-labelledby="galerie-titre">
+    <h2 id="galerie-titre">Nos prestations en images</h2>
+    <ul class="gallery-mosaic">
+      {galleryPreview.map((g) => (
+        <li>
+          <a href="/pages/galerie" aria-label={`Voir la galerie : ${g.title}`}>
+            <img src={g.src} width={g.width} height={g.height} alt={g.alt} loading="lazy" decoding="async" />
+            <span>{g.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="gallery-more" href="/pages/galerie">Voir toute la galerie →</a>
+  </section>
+</LandingLayout>

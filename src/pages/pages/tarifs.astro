@@ -1,0 +1,78 @@
+---
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import ZoneChips from "../../components/ZoneChips.astro";
+import { company } from "../../data/company";
+import { getServicePages, servicePath } from "../../lib/landing";
+import { priceGrid, range, nightRange, nightSurchargePercent, dayHours, fromTTC } from "../../data/pricing";
+
+const services = getServicePages().filter((s) => s.fromId);
+const faq = [
+  { q: "Les tarifs incluent-ils le déplacement ?", a: "Oui, les tarifs TTC de la grille incluent le déplacement et la main-d'œuvre à Paris et en proche banlieue. Le devis est communiqué avant l'intervention." },
+  { q: "Pourquoi les prix varient-ils autant ?", a: "Le prix final dépend du type de serrure (monopoint, multipoints, blindée), de la marque, de l'horaire d'intervention (jour, nuit, week-end) et de la complexité technique. C'est pourquoi un prix précis est annoncé avant de se déplacer." },
+  { q: "Y a-t-il une majoration la nuit et le week-end ?", a: `Oui, une majoration de ${nightSurchargePercent} % s'applique la nuit (20h-8h), le week-end et les jours fériés. Elle est toujours annoncée avant l'intervention.` },
+  { q: "Comment obtenir un devis précis ?", a: `Appelez-nous au ${company.telephone} ou envoyez votre demande via la page devis : décrivez votre situation (type de porte, serrure, urgence) et nous vous communiquons un tarif avant de nous déplacer.` },
+  { q: "L'assurance peut-elle rembourser l'intervention ?", a: "Dans de nombreux cas (effraction, tentative de cambriolage, perte de clés selon contrat). Nous fournissons une facture détaillée pour vos démarches auprès de votre assureur." },
+  { q: "Le paiement se fait-il avant ou après l'intervention ?", a: "Après : vous payez une fois le travail terminé et validé, par carte bancaire ou en espèces. Nous ne demandons pas d'acompte pour une intervention de dépannage." },
+];
+---
+
+<LandingLayout
+  title="Tarifs serrurier Paris, prix clairs | Atelier Bati Père & Fils"
+  description="Consultez nos tarifs de serrurerie à Paris. Prix clairs, sans surprise. Intervention rapide en Île-de-France avec Atelier Bati Père & Fils."
+  path="/pages/tarifs"
+  h1="Tarifs serrurier Paris : des prix transparents"
+  kicker="Disponible 24h/24 – 7j/7"
+  breadcrumb={[{ name: "Tarifs" }]}
+  faq={faq}
+>
+  <p slot="intro" class="landing-lead">
+    Tous nos prix TTC incluent déplacement et main-d'œuvre. Devis gratuit par téléphone, tarif annoncé avant intervention, sans frais cachés.
+  </p>
+
+  <section class="landing-section">
+    <h2>Estimez votre intervention</h2>
+    <p>Répondez à 3 questions et obtenez une fourchette de prix, puis envoyez votre demande. <a href="/pages/simulateur"><strong>Ouvrir le simulateur de prix →</strong></a></p>
+  </section>
+
+  <section class="landing-section">
+    <h2>Grille tarifaire</h2>
+    <p>Majoration nuit (20h–8h), week-end et jours fériés : <strong>+{nightSurchargePercent} %</strong>.</p>
+    <div class="landing-table-wrap">
+      <table class="landing-table">
+        <thead>
+          <tr><th scope="col">Service</th><th scope="col">Jour ({dayHours})</th><th scope="col">Nuit / week-end</th></tr>
+        </thead>
+        <tbody>
+          {priceGrid.map((row) => (
+            <tr><th scope="row">{row.label}</th><td>{range(row.day)}</td><td>{range(nightRange(row))}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="landing-note">
+      Prix indicatifs TTC : ils peuvent varier selon la marque du matériel, le niveau de sécurité et la complexité de l'intervention. Le devis exact est communiqué avant le déplacement.
+    </p>
+  </section>
+
+  <section class="landing-section">
+    <h2>Pourquoi nos tarifs sont transparents</h2>
+    <ul class="landing-list">
+      <li><strong>Devis gratuit</strong> — prix communiqué par téléphone avant déplacement.</li>
+      <li><strong>Paiement après</strong> — vous payez une fois l'intervention terminée et validée (CB, espèces).</li>
+      <li><strong>Facture détaillée</strong> — fournie pour vos démarches d'assurance ou votre comptabilité.</li>
+    </ul>
+  </section>
+
+  <section class="landing-section">
+    <h2>Prix « à partir de » par prestation</h2>
+    <ul class="landing-list">
+      {services.map((s) => <li><a href={servicePath(s.slug)}>{s.name}</a> — {fromTTC(s.fromId!)}</li>)}
+    </ul>
+  </section>
+
+  <section class="landing-section">
+    <h2>Zones d'intervention</h2>
+    <p>Nous intervenons dans tout Paris (1<sup>er</sup> au 20<sup>e</sup> arrondissement) et en Île-de-France.</p>
+    <ZoneChips />
+  </section>
+</LandingLayout>

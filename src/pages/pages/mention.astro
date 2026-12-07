@@ -1,0 +1,175 @@
+---
+import LegalPage from "../../components/LegalPage.astro";
+import { company, adresseComplete } from "../../data/company";
+import { siegeComplete } from "../../data/about";
+---
+
+<LegalPage
+  title="Mentions légales | Atelier Bati Père & Fils"
+  description="Mentions légales du site serrurerieatelierbati.fr : éditeur (Atelier Bati Père & Fils, SIRET 101 316 909 00015), hébergeur, propriété intellectuelle."
+  path="/pages/mention"
+  heading="Mentions légales"
+  intro={`Informations légales relatives au site ${company.domaine}, édité par ${company.nom}, serrurier et vitrier intervenant à Paris et en Île-de-France.`}
+  sommaire={[
+    { id: "editeur", label: "1. Éditeur" },
+    { id: "hebergement", label: "2. Hébergement" },
+    { id: "propriete", label: "3. Propriété intellectuelle" },
+    { id: "donnees", label: "4. Données personnelles" },
+    { id: "cookies", label: "5. Cookies" },
+    { id: "responsabilite", label: "6. Responsabilité" },
+    { id: "droit", label: "7. Droit applicable" },
+  ]}
+>
+  <article class="ml-bloc" id="editeur" data-aos="zoom-in">
+    <h2>1. Éditeur du site</h2>
+    <p>
+      <strong>Dénomination sociale :</strong> {company.denomination}
+    </p>
+    <p>
+      <strong>Nom commercial :</strong> {company.nom}
+    </p>
+    <p>
+      <strong>Forme juridique :</strong> {company.formeJuridique}
+    </p>
+    {company.capital && (
+      <p>
+        <strong>Capital social :</strong> {company.capital}
+      </p>
+    )}
+    <p>
+      <strong>Siège social :</strong> {siegeComplete}, France
+    </p>
+    {siegeComplete !== adresseComplete && (
+      <p>
+        <strong>Local commercial et bureau :</strong> {adresseComplete}, France
+      </p>
+    )}
+    <p>
+      <strong>Immatriculation :</strong>{" "}
+      {company.rcsGreffe ? `RCS ${company.rcsGreffe}` : "SIREN"} {company.siren}{" "}
+      – SIRET (siège) {company.siret}
+    </p>
+    {company.tva && (
+      <p>
+        <strong>N° de TVA intracommunautaire :</strong> {company.tva}
+      </p>
+    )}
+    <p>
+      <strong>Activité principale (APE) :</strong> {company.codeApe} –{" "}
+      {company.libelleApe}
+    </p>
+    <p>
+      <strong>Directeur de la publication :</strong> {company.president},
+      Président
+    </p>
+    <p>
+      <strong>Téléphone :</strong>{" "}
+      <a href={`tel:${company.telephoneLien}`}>{company.telephone}</a>
+    </p>
+    <p>
+      <strong>Email :</strong>{" "}
+      <a href={`mailto:${company.email}`}>{company.email}</a>
+    </p>
+    <p>
+      <strong>Zone d’intervention :</strong> {company.zone}
+    </p>
+    <p>
+      <strong>Activité :</strong> {company.activite}. L’entreprise est basée à{" "}
+      {company.adresse.ville} ({company.adresse.codePostal}) et intervient chez
+      ses clients à Paris et en Île-de-France.
+    </p>
+    {company.assurance.assureur && (
+      <p>
+        <strong>Assurance professionnelle :</strong>{" "}
+        {company.assurance.assureur}{" "}
+        {company.assurance.contact && <> – {company.assurance.contact}</>}
+        {company.assurance.couverture && (
+          <> – couverture géographique : {company.assurance.couverture}</>
+        )}
+      </p>
+    )}
+  </article>
+
+  <article class="ml-bloc" id="hebergement" data-aos="zoom-in">
+    <h2>2. Hébergement du site</h2>
+    <p>
+      <strong>Hébergeur :</strong> {company.hebergeur.nom}
+    </p>
+    <p>
+      <strong>Adresse :</strong> {company.hebergeur.adresse}
+    </p>
+    <p>
+      <strong>Site web :</strong>{" "}
+      <a href={company.hebergeur.site} target="_blank" rel="noopener">
+        {company.hebergeur.site.replace("https://", "")}
+      </a>
+    </p>
+    <p>
+      Le nom de domaine <strong>{company.domaine}</strong> est enregistré auprès
+      de {company.registrarNomDeDomaine}.
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="propriete" data-aos="zoom-in">
+    <h2>3. Propriété intellectuelle</h2>
+    <p>
+      L’ensemble du contenu du site (textes, images, logos, éléments graphiques,
+      structure) est protégé par la législation française et internationale
+      relative au droit d’auteur et à la propriété intellectuelle.
+    </p>
+    <p>
+      Toute reproduction, représentation, distribution ou modification, totale
+      ou partielle, est interdite sans autorisation écrite préalable de{" "}
+      {company.nom}.
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="donnees" data-aos="zoom-in">
+    <h2>4. Données personnelles</h2>
+    <p>
+      Les informations transmises via les formulaires du site, par téléphone ou
+      par WhatsApp sont traitées par {company.nom} pour répondre aux demandes
+      d’intervention et de devis.
+    </p>
+    <p>
+      Pour savoir comment elles sont utilisées, combien de temps elles sont
+      conservées et comment exercer vos droits (accès, rectification,
+      effacement, opposition…), consultez notre{" "}
+      <a href="/pages/confidentialite">politique de confidentialité</a>.
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="cookies" data-aos="zoom-in">
+    <h2>5. Cookies et traceurs</h2>
+    <p>
+      Ce site n’utilise pas de cookies de mesure d’audience ni de publicité.
+      Certains contenus intégrés (par exemple une carte Google Maps) peuvent
+      déposer leurs propres traceurs lorsqu’ils sont affichés : le détail figure
+      dans la{" "}
+      <a href="/pages/confidentialite#cookies">politique de confidentialité</a>.
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="responsabilite" data-aos="zoom-in">
+    <h2>6. Responsabilité</h2>
+    <p>
+      {company.nom} s’efforce de publier des informations exactes et à jour. Les
+      contenus d’information (articles, guides, fourchettes de prix) sont donnés
+      à titre indicatif : seul le devis remis avant intervention engage
+      l’entreprise.
+    </p>
+    <p>
+      Le site peut contenir des liens vers des sites tiers (Google, WhatsApp,
+      Snapchat…) dont {company.nom} ne maîtrise pas le contenu.
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="droit" data-aos="zoom-in">
+    <h2>7. Droit applicable</h2>
+    <p>
+      Le présent site et ses mentions légales sont soumis au droit français. Les
+      conditions applicables aux prestations figurent dans les{" "}
+      <a href="/pages/cgv">conditions générales de vente</a>.
+    </p>
+  </article>
+</LegalPage>

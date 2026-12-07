@@ -1,0 +1,132 @@
+---
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { getArticles } from "../../lib/articles";
+import { categories, categoryOrder } from "../../data/categories";
+
+/* ── Réglages de la pagination ─────────────────────────────────────────
+   Le nombre de pages se calcule tout seul à partir des articles de
+   src/data/articles.ts : rien à changer quand tu ajoutes un article. */
+const ARTICLES_PER_PAGE = 9; // articles affichés par page
+const MAX_PAGE_NUMBERS = 7; // numéros affichés au maximum : 1 2 3 4 … 7 8 9
+
+const articles = getArticles();
+const filters = [
+  { id: "all", label: "Tous", count: articles.length },
+  ...(articles.some((a) => a.isNew)
+    ? [{ id: "nouveau", label: "Nouveaux", count: articles.filter((a) => a.isNew).length }]
+    : []),
+  // seulement les catégories qui ont au moins un article
+  ...categoryOrder
+    .filter((id) => articles.some((a) => a.categories.includes(id)))
+    .map((id) => ({
+      id,
+      label: categories[id].label,
+      count: articles.filter((a) => a.categories.includes(id)).length,
+    })),
+];
+const faq = [
+  {
+    "q": "Comment savoir si ma serrure doit être changée ?",
+    "a": "Une serrure doit être remplacée si elle devient difficile à tourner, si elle est endommagée, après une tentative d’effraction ou une perte de clés."
+  },
+  {
+    "q": "Quelle serrure choisir pour ma porte d'entrée ?",
+    "a": "Pour une bonne sécurité, il est recommandé de choisir une serrure certifiée A2P adaptée au niveau de protection souhaité."
+  },
+  {
+    "q": "Combien coûte le changement d'une serrure à Paris ?",
+    "a": "Le tarif dépend du modèle de serrure, du niveau de sécurité et de l’urgence de l’intervention. Un devis doit toujours être communiqué avant travaux."
+  },
+  {
+    "q": "Les serrures connectées sont-elles sûres ?",
+    "a": "Oui, les serrures connectées modernes offrent un bon niveau de sécurité lorsqu’elles sont installées correctement et régulièrement mises à jour."
+  },
+  {
+    "q": "Que faire après une effraction ?",
+    "a": "Prévenez immédiatement la police, sécurisez votre logement et contactez votre assurance pour déclarer le sinistre."
+  },
+  {
+    "q": "Une porte blindée est-elle vraiment efficace ?",
+    "a": "Oui, une porte blindée renforce considérablement la sécurité de votre logement et ralentit les tentatives d’effraction."
+  }
+];
+---
+
+<LandingLayout
+  title="Blog serrurerie Paris : conseils | Atelier Bati Père & Fils"
+  description="Conseils en serrurerie, sécurité et dépannage à Paris. Astuces pratiques par Atelier Bati Père & Fils en Île-de-France."
+  path="/pages/blog"
+  h1="Blog serrurerie : actualités et conseils"
+  kicker="Conseils de nos serruriers"
+  breadcrumb={[{ name: "Blog" }]}
+  faq={faq}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/css/blog.css" />
+    <script is:inline src="/js/blog.js" defer></script>
+  </Fragment>
+  <p slot="intro" class="landing-lead">Sécurité, dépannage, serrures et vitrerie : nos guides pratiques pour réagir vite et choisir le bon matériel.</p>
+
+    <section class="blog" id="blog">
+        <!-- Recherche (blog.js) -->
+        <div class="blog-search" role="search">
+            <label for="blog-search-input" class="sr-only">Rechercher un article</label>
+            <svg class="blog-search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+            <input
+                id="blog-search-input"
+                type="search"
+                placeholder="Rechercher un article : clé cassée, porte blindée, tarif…"
+                autocomplete="off"
+                enterkeyhint="search"
+                spellcheck="false"
+            />
+            <button type="button" class="blog-search-clear" hidden aria-label="Effacer la recherche">×</button>
+        </div>
+        <p class="blog-search-status" role="status" aria-live="polite"></p>
+
+        <!-- Filtres -->
+        <div class="blog-filters">
+            {
+                filters.map((f, i) => (
+                    <button
+                        type="button"
+                        class={i === 0 ? "filter-btn active" : "filter-btn"}
+                        data-filter={f.id}
+                    >
+                        <span class="filter-label">{f.label}</span>
+                        <span class="filter-count" aria-hidden="true">{f.count}</span>
+                        <span class="sr-only"> ({f.count} article{f.count > 1 ? "s" : ""})</span>
+                    </button>
+                ))
+            }
+        </div>
+
+        <!-- Grille articles -->
+        <div class="blog-grid" data-per-page={ARTICLES_PER_PAGE}>
+            {articles.map((article) => <ArticleCard article={article} />)}
+        </div>
+
+        <p class="blog-empty" hidden>
+            Aucun article ne correspond à votre recherche.
+            <button type="button" class="blog-empty-reset">Effacer la recherche et les filtres</button>
+        </p>
+
+        <!-- Pagination : numéros générés par blog.js (masquée s'il n'y a qu'une page) -->
+        <div
+            class="pagination display-none"
+            role="navigation"
+            aria-label="Pagination des articles"
+            data-max-numbers={MAX_PAGE_NUMBERS}
+        >
+            <button type="button" class="page-btn prev" aria-label="Page précédente">
+                <span class="page-btn-label">Précédent</span>
+                <span class="page-btn-arrow" aria-hidden="true">‹</span>
+            </button>
+            <button type="button" class="page-btn next" aria-label="Page suivante">
+                <span class="page-btn-label">Suivant</span>
+                <span class="page-btn-arrow" aria-hidden="true">›</span>
+            </button>
+        </div>
+    </section>
+</LandingLayout>

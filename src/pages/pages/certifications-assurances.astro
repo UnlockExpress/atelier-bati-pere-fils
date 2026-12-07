@@ -1,0 +1,80 @@
+---
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import { company } from "../../data/company";
+import { about } from "../../data/about";
+const a = about.assurance;
+const faq = [
+  { q: "Quelle assurance couvre vos interventions ?", a: `Nous sommes assurés en ${a.garanties}, pour l'activité ${a.activite.toLowerCase()}. L'attestation d'assurance est transmise sur simple demande.` },
+  { q: "Que signifie A2P ?", a: "A2P est une certification qui évalue la résistance à l'effraction d'un cylindre, d'une serrure ou d'un blindage. Elle se décline en 1, 2 ou 3 étoiles. Votre assureur peut exiger un produit certifié pour garantir un vol : vérifiez votre contrat." },
+  { q: "Pouvez-vous me fournir un justificatif pour mon assurance habitation ?", a: "Oui : facture détaillée précisant la référence du matériel posé et, pour les produits certifiés A2P, la mention de la certification, à joindre à votre dossier." },
+  { q: "Êtes-vous certifiés ou agréés par les fabricants ?", a: "Non, nous ne revendiquons aucun agrément ni statut d'installateur officiel auprès des fabricants. Nous posons leurs produits. Si nous en obtenons un, il sera indiqué ici." },
+];
+const docs = [
+  ["Attestation d'assurance", `Responsabilité civile et décennale${a.assureur ? ` (${a.assureur})` : ""}`],
+  ["Extrait Kbis / identifiants", `SIREN ${company.siren}, SIRET ${company.siret}`],
+  ["Devis et facture détaillés", "Matériel posé, références et garanties mentionnés"],
+];
+---
+
+<LandingLayout
+  title="Certifications, assurances et garanties | Atelier Bati"
+  description="Assurance RC et décennale, garantie, normes A2P et résistance à l'effraction : ce que couvre notre intervention et les documents que nous pouvons vous remettre."
+  path="/pages/certifications-assurances"
+  h1="Certifications, assurances et garanties"
+  kicker="Transparence"
+  breadcrumb={[{ name: "Certifications et assurances" }]}
+  faq={faq}
+>
+  <p slot="intro" class="landing-lead">
+    Ce que couvre notre assurance, ce que signifient les certifications A2P et ce que nous pouvons vous remettre pour votre dossier d'assurance, de copropriété ou de sinistre. Nous n'affichons que ce que nous pouvons justifier.
+  </p>
+
+  <section class="landing-section">
+    <h2>Notre assurance</h2>
+    <ul class="landing-list">
+      <li>Responsabilité civile professionnelle : dommages causés lors d'une intervention.</li>
+      <li>Responsabilité décennale : travaux de construction relevant de la garantie décennale.</li>
+      <li>Attestation transmise sur simple demande, par e-mail.</li>
+    </ul>
+    <p class="landing-note">Activité assurée : {a.activite}.{a.assureur ? ` Assureur : ${a.assureur}.` : ""}</p>
+  </section>
+
+  <section class="landing-section">
+    <h2>Les certifications des produits (A2P)</h2>
+    <p>La certification A2P concerne le produit posé, pas l'artisan. Elle évalue sa résistance à l'effraction :</p>
+    <table class="landing-table">
+      <thead><tr><th>Niveau</th><th>Résistance indicative</th><th>Usage courant</th></tr></thead>
+      <tbody>
+        <tr><td>A2P 1 étoile</td><td>Environ 5 minutes</td><td>Habitat à risque modéré</td></tr>
+        <tr><td>A2P 2 étoiles</td><td>Environ 10 minutes</td><td>Habitat courant, exigence fréquente des assureurs</td></tr>
+        <tr><td>A2P 3 étoiles</td><td>Environ 15 minutes</td><td>Risque élevé, locaux sensibles</td></tr>
+      </tbody>
+    </table>
+    <p class="landing-note">Durées indicatives selon le référentiel de certification. Vérifiez le niveau demandé par votre assureur.</p>
+    <p>Autres repères utiles : la résistance à l'effraction des portes et fenêtres se mesure aussi en classes RC (norme EN 1627). Voir le <a href="/pages/lexique">lexique</a> pour le détail.</p>
+  </section>
+
+  <section class="landing-section">
+    <h2>Garanties</h2>
+    <ul class="landing-list">
+      <li>Garantie de 2 ans, selon les conditions indiquées sur votre devis.</li>
+      <li>Prix annoncé avant intervention, matériel et références indiqués sur le devis.</li>
+      <li>Facture détaillée utilisable auprès de votre assureur.</li>
+    </ul>
+    <p>Conditions détaillées : <a href="/pages/cgv">conditions générales de vente</a>.</p>
+  </section>
+
+  <section class="landing-section">
+    <h2>Documents que nous pouvons vous remettre</h2>
+    <dl class="landing-facts">
+      {docs.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+    </dl>
+    <p>Demande par e-mail à <a href={`mailto:${company.email}?subject=Demande%20d%27attestation`}>{company.email}</a> ou depuis la <a href="/pages/contact">page contact</a>.</p>
+  </section>
+
+  <section class="landing-section">
+    <h2>Ce que nous ne revendiquons pas</h2>
+    <p>Aucun agrément ni statut d'installateur officiel auprès des fabricants, aucune qualification de type Qualibat ou équivalent. Nous préférons une page honnête à des logos que nous ne pourrions pas justifier. Si cela change, cette page sera mise à jour.</p>
+    <p>En savoir plus sur l'entreprise : <a href="/pages/entreprise">notre présentation</a> · <a href="/pages/marques">marques sur lesquelles nous intervenons</a>.</p>
+  </section>
+</LandingLayout>

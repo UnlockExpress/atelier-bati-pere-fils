@@ -1,0 +1,137 @@
+
+---
+import type { Announcement } from "../../data/announcements";
+
+interface Props {
+  announcement: Announcement;
+}
+
+const { announcement } = Astro.props;
+---
+
+<article class={`announcement-image ${announcement.type}`}>
+  {announcement.image && (
+    announcement.cta ? (
+      <a
+        class="image-link"
+        href={announcement.cta.href}
+        aria-label={announcement.cta.label}
+      >
+        <img loading="lazy" decoding="async"
+          src={announcement.image}
+          alt={announcement.imageAlt ?? announcement.title}
+        />
+      </a>
+    ) : (
+      <img loading="lazy" decoding="async"
+        src={announcement.image}
+        alt={announcement.imageAlt ?? announcement.title}
+      />
+    )
+  )}
+
+  <div class="image-content">
+    {announcement.eyebrow && (
+      <span class="eyebrow">{announcement.eyebrow}</span>
+    )}
+
+    <h2>{announcement.title}</h2>
+    <p>{announcement.message}</p>
+
+    <div class="actions">
+      {announcement.cta && (
+        <a class="primary-button" href={announcement.cta.href}>
+          {announcement.cta.label}
+        </a>
+      )}
+
+      {announcement.secondaryCta && (
+        <a class="secondary-button" href={announcement.secondaryCta.href}>
+          {announcement.secondaryCta.label}
+        </a>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .announcement-image {
+    overflow: hidden;
+    background: #fff;
+    color: #252525;
+  }
+
+  .image-link {
+    display: block;
+  }
+
+  .announcement-image img {
+    display: block;
+    width: 100%;
+    max-height: 430px;
+    object-fit: contain;
+    background: #f5f5f5;
+  }
+
+  .image-content {
+    padding: 24px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #a45b25;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 24px;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    display: inline-block;
+    padding: 12px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .primary-button {
+    background: #a45b25;
+    color: #fff;
+  }
+
+  .secondary-button {
+    border: 1px solid #ddd;
+    color: #333;
+  }
+
+  @media (max-width: 560px) {
+    .image-content {
+      padding: 20px;
+    }
+
+    h2 {
+      font-size: 21px;
+    }
+  }
+</style>

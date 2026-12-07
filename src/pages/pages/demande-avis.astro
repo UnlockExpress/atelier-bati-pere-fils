@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { company } from "../../data/company";
+import { reviewLink, reviewMessage } from "../../data/review-request";
+---
+
+<BaseLayout
+  title="Demande d'avis client | Atelier Bati Père & Fils"
+  description="Outil interne : envoyer au client le lien pour laisser un avis Google après une intervention."
+  path="/pages/demande-avis"
+  noindex
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/css/landing.css" />
+    <link rel="stylesheet" href="/css/demande-avis.css" />
+    <script is:inline src="/js/demande-avis.js" defer></script>
+  </Fragment>
+  <main class="landing" id="demande-avis" data-lien={reviewLink} data-msg={reviewMessage} data-prefixe="33">
+    <div class="landing-container">
+      <header class="landing-head">
+        <p class="landing-kicker">Usage interne</p>
+        <h1>Demander un avis Google au client</h1>
+        <p class="landing-lead">À utiliser juste après l'intervention, depuis le téléphone du technicien : 20 secondes. La demande est envoyée à tous les clients, sans tri.</p>
+      </header>
+
+      <section class="landing-section da-card">
+        <h2>1. Envoyer le lien</h2>
+        <label>Prénom du client<input id="da-prenom" autocomplete="off"></label>
+        <label>Téléphone mobile<input id="da-tel" type="tel" inputmode="tel" placeholder="06 00 00 00 00" autocomplete="off"></label>
+        <p class="da-preview" id="da-preview"></p>
+        <div class="da-actions">
+          <a class="da-btn primary" id="da-sms" href="#">Envoyer par SMS</a>
+          <a class="da-btn wa" id="da-wa" href="#" target="_blank" rel="noopener">Envoyer par WhatsApp</a>
+          <button class="da-btn" id="da-copy" type="button">Copier le message</button>
+        </div>
+        <p class="da-note" id="da-status" role="status"></p>
+      </section>
+
+      <section class="landing-section da-card da-print">
+        <h2>2. Ou montrer / imprimer le QR code</h2>
+        <p>Le client scanne et arrive directement sur la fiche Google. À imprimer sur la facture, le devis ou une carte laissée sur place.</p>
+        <figure class="da-qr">
+          <img src="/img/qr-avis.svg" width="220" height="220" alt="QR code pour laisser un avis Google à Atelier Bati" />
+          <figcaption><strong>Votre avis nous aide.</strong><br />Scannez pour noter {company.nom} sur Google.</figcaption>
+        </figure>
+        <button class="da-btn" type="button" onclick="window.print()">Imprimer cette carte</button>
+      </section>
+
+      <section class="landing-section">
+        <h2>Bonnes pratiques</h2>
+        <ul class="landing-list">
+          <li>Demandez à <strong>tous</strong> les clients, pas seulement aux satisfaits : trier les avis est interdit.</li>
+          <li>N'offrez rien en échange d'un avis (remise, cadeau) : c'est contraire aux règles de Google et à la loi.</li>
+          <li>Envoyez le message dans les 24 heures, tant que l'intervention est fraîche.</li>
+          <li>Répondez aux avis, positifs comme négatifs, depuis votre fiche Google.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</BaseLayout>

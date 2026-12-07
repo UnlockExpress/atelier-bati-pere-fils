@@ -1,0 +1,74 @@
+---
+import { reviewStats } from "../data/reviews";
+import { company } from "../data/company";
+import { delais } from "../data/delais";
+import { navMenus, navCta, navWhatsapp } from "../data/navigation";
+import NavIllustration from "./NavIllustration.astro";
+
+interface Props {
+  /** Page courante, pour surligner le menu parent */
+  current?: "services" | "entreprise" | "tarifs" | "intervention" | "galerie" | "devis" | "faq" | "blog";
+  home?: boolean;
+}
+const { current } = Astro.props;
+const isActive = (match: string[]) => !!current && match.includes(current);
+---
+
+<header class="header" id="header">
+  <nav class="nav-container" aria-label="Navigation principale">
+    <a href="/" class="logo">
+      <img src="/brand-icon.png" alt="" class="logo-header" width="45" height="45" loading="eager" fetchpriority="high" decoding="async" />
+      <span>Atelier Bati<span class="logo-title"> père &amp; fils</span></span>
+    </a>
+
+    <ul class="mn-list" id="mn-list">
+      {navMenus.map((m) => (
+        <li class={`mn-item${isActive(m.match) ? " is-current" : ""}`} data-mn-item>
+          <button type="button" class="mn-trigger" aria-expanded="false" aria-controls={`mn-${m.id}`} data-mn-trigger>
+            <i class={m.icon} aria-hidden="true"></i><span>{m.label}</span><i class="fa-solid fa-chevron-down mn-chev" aria-hidden="true"></i>
+          </button>
+          <div class="mn-panel" id={`mn-${m.id}`}>
+            <div class="mn-feature">
+              <NavIllustration art={m.feature.art} />
+              <strong>{m.feature.title}</strong>
+              <p>{m.feature.text}</p>
+              <a class="mn-feature-cta" href={m.feature.cta.href}>{m.feature.cta.label} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="mn-groups">
+              {m.groups.map((g) => (
+                <div class="mn-group">
+                  <h3>{g.title}</h3>
+                  <ul>
+                    {g.items.map((it) => (
+                      <li>
+                        <a href={it.href}>
+                          {it.icon && <span class="mn-ico"><i class={it.icon} aria-hidden="true"></i></span>}
+                          <span class="mn-txt"><span class="mn-label">{it.label}{it.badge && <em>{it.badge}</em>}</span>{it.desc && <small>{it.desc}</small>}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </li>
+      ))}
+      <li class="mn-mobile-only mn-quick">
+        <a class="mn-q call" href={navCta.href}><i class="fa-solid fa-phone" aria-hidden="true"></i> Appeler</a>
+        <a class="mn-q wa" href={navWhatsapp} rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+        <a class="mn-q devis" href="/pages/devis"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Devis gratuit · {delais.reponseDevis}</a>
+        <p class="mn-rating"><a href={reviewStats.mapsUrl} target="_blank" rel="noopener">★ {reviewStats.rating.toFixed(1)} sur Google</a> · Paris &amp; Île-de-France</p>
+      </li>
+    </ul>
+
+    <div class="emergency-contact">
+      <a href={navCta.href} class="cta-button primary"><i class="fas fa-phone" aria-hidden="true"></i><span class="cta-text"><small>Urgence 24h/24</small><strong>{company.telephone}</strong></span></a>
+    </div>
+
+    <a class="mn-callfab" href={navCta.href} aria-label={`Appeler le ${company.telephone}`}><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+    <button type="button" class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mn-list">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>

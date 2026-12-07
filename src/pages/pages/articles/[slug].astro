@@ -1,0 +1,34 @@
+---
+/**
+ * Anciennes adresses des articles : /pages/articles/<slug>.html
+ * → redirection vers /articles/<slug> (voir src/data/legacy-redirects.ts).
+ */
+import { company } from "../../../data/company";
+import { legacyArticleSlugs } from "../../../data/legacy-redirects";
+import { articlePath, getArticle } from "../../../lib/articles";
+
+export function getStaticPaths() {
+  return legacyArticleSlugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const target = getArticle(slug!) ? articlePath(slug!) : "/pages/blog";
+const absolute = new URL(target, company.url).href;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirection…</title>
+    <link rel="canonical" href={absolute} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <script is:inline define:vars={{ target }}>
+      location.replace(target);
+    </script>
+  </head>
+  <body>
+    <p>Cette page a changé d'adresse : <a href={target}>cliquez ici pour la retrouver</a>.</p>
+  </body>
+</html>

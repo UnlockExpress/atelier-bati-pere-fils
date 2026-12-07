@@ -1,0 +1,25 @@
+---
+import { formatReviewDate } from "../utils/formatReviewDate";
+
+interface Props {
+  /** Date ISO (exacte ou estimée) */
+  date: string;
+  class?: string;
+}
+const { date, class: className } = Astro.props;
+---
+
+<!-- Texte de repli (sans JavaScript, robots) : « novembre 2026 ». Le script le remplace par « il y a 2 mois ». -->
+<time class={className} datetime={date} data-relative>{formatReviewDate(date)}</time>
+
+<script>
+  import { relativeFr } from "../utils/relativeDate";
+
+  document.querySelectorAll<HTMLTimeElement>("time[data-relative]").forEach((el) => {
+    const text = relativeFr(el.dateTime);
+    if (text) {
+      el.title = el.textContent ?? "";
+      el.textContent = text;
+    }
+  });
+</script>

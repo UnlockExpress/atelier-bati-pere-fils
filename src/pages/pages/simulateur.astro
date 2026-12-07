@@ -1,0 +1,41 @@
+---
+import LandingLayout from "../../layouts/LandingLayout.astro";
+import { company } from "../../data/company";
+import { simulatorData } from "../../data/simulateur";
+import { web3formsKeyDevis } from "../../lib/web3forms";
+import { nightSurchargePercent } from "../../data/pricing";
+
+const data = simulatorData();
+const faq = [
+  { q: "Le prix du simulateur est-il définitif ?", a: "Non : c'est une estimation non contractuelle, calculée à partir de notre grille tarifaire TTC. Le prix exact vous est annoncé avant l'intervention, et un devis écrit est remis pour tout remplacement ou travaux planifiés." },
+  { q: "Que comprend la fourchette ?", a: "Le déplacement et la main-d'œuvre, tels qu'indiqués sur la page Tarifs. Le matériel spécifique (marque, niveau de sécurité) peut faire varier le montant dans la fourchette." },
+  { q: "Pourquoi une majoration la nuit ?", a: `Une majoration de ${nightSurchargePercent} % s'applique la nuit (20h–8h), le week-end et les jours fériés ; elle est incluse dans l'estimation si vous la sélectionnez.` },
+];
+---
+
+<LandingLayout
+  title="Simulateur de prix serrurier : estimez votre intervention | Atelier Bati"
+  description="Décrivez votre situation (porte claquée, serrure bloquée, vitre cassée…) et obtenez une fourchette de prix TTC en 3 questions, puis envoyez votre demande."
+  path="/pages/simulateur"
+  h1="Simulateur de prix : estimez votre intervention"
+  kicker="Estimation en 3 questions"
+  breadcrumb={[{ name: "Tarifs", path: "/pages/tarifs" }, { name: "Simulateur" }]}
+  faq={faq}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/css/simulateur.css" />
+    <script is:inline src="/js/simulateur.js" defer></script>
+  </Fragment>
+  <p slot="intro" class="landing-lead">
+    Décrivez votre situation, obtenez une fourchette de prix TTC, puis envoyez votre demande : nous vous rappelons et le prix exact est annoncé avant toute intervention.
+  </p>
+
+  <section class="landing-section sim" id="simulateur" data-key={web3formsKeyDevis} data-tel={company.telephone} data-tellien={company.telephoneLien} data-wa={company.whatsapp}>
+    <script type="application/json" id="sim-data" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />
+    <noscript>
+      <p>Le simulateur nécessite JavaScript. Consultez notre <a href="/pages/tarifs">grille tarifaire</a> ou appelez-nous au <a href={`tel:${company.telephoneLien}`}>{company.telephone}</a>.</p>
+    </noscript>
+    <div class="sim-app" aria-live="polite"></div>
+    <p class="sim-legal">Estimation non contractuelle, établie d'après notre grille tarifaire TTC. Le prix exact est annoncé avant l'intervention ; un devis écrit est remis pour les travaux.</p>
+  </section>
+</LandingLayout>
