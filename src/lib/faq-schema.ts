@@ -3,11 +3,16 @@
  * (blocs .faq-card > .faq-question / .faq-answer) : le schéma ne peut donc pas diverger du texte visible.
  * Usage : import src from "./faq.astro?raw"; const json = faqJsonLd(src);
  */
-import { fromPrice, euro, nightSurchargePercent } from "../data/pricing";
+import { fromPrice, euro, nightSurchargePercent, paiement } from "../data/pricing";
+import { company } from "../data/company";
+import { reviewStats } from "../data/reviews";
 
 /** Résout les expressions de prix de faq.astro ({f("id")}, {nightSurchargePercent}) pour le JSON-LD. */
 const resolve = (h: string): string =>
-  h.replace(/\{f\("([a-z0-9-]+)"\)\}/g, (_m, id: string) => euro(fromPrice(id))).replace(/\{nightSurchargePercent\}/g, String(nightSurchargePercent));
+  h.replace(/\{f\("([a-z0-9-]+)"\)\}/g, (_m, id: string) => euro(fromPrice(id))).replace(/\{nightSurchargePercent\}/g, String(nightSurchargePercent))
+    .replace(/\{company\.telephone\}/g, company.telephone)
+    .replace(/\{reviewStats\.rating\.toFixed\(1\)\}/g, reviewStats.rating.toFixed(1))
+    .replace(/\{paiement\.long\}/g, paiement.long);
 
 const clean = (html: string): string =>
   resolve(html)

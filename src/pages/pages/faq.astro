@@ -1,8 +1,9 @@
 ---
 import { company } from "../../data/company";
+import { reviewStats } from "../../data/reviews";
 import faqSource from "./faq.astro?raw";
 import { faqJsonLd } from "../../lib/faq-schema";
-import { fromPrice, euro, nightSurchargePercent } from "../../data/pricing";
+import { fromPrice, euro, nightSurchargePercent, paiement } from "../../data/pricing";
 // Prix : toujours via f("id") (voir src/data/pricing.ts) — jamais de montant écrit en dur.
 const f = (id: string) => euro(fromPrice(id));
 const faqLd = faqJsonLd(faqSource);
@@ -464,7 +465,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                                     vérifiable, dispose d'avis Google réels, ne
                                     demande pas de paiement d'avance. Atelier
                                     Bati Père & Fils répond à tous ces critères
-                                    avec une note de 4.9/5 sur Google.
+                                    avec une note de {reviewStats.rating.toFixed(1)}/5 sur Google.
                                 </p>
                             </div>
                         </div>
@@ -651,7 +652,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                                 <p>
                                     Toujours après. Vous payez uniquement une
                                     fois le travail terminé et validé. Nous
-                                    acceptons carte bancaire, espèces. Nous ne
+                                    acceptons {paiement.long}. Nous ne
                                     demandons jamais d'acompte.
                                 </p>
                             </div>
@@ -704,7 +705,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                                     dans les <em>2 à 4 heures ouvrées</em>. Pour
                                     une urgence (porte bloquée, vitre cassée),
                                     appelez-nous directement au{" "}
-                                    <em>07 64 51 29 54</em>
+                                    <em>{company.telephone}</em>
                                     pour un tarif immédiat.
                                 </p>
                             </div>

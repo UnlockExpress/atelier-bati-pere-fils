@@ -61,8 +61,11 @@ const schema = {
 
     <p class="lex-count" role="status" aria-live="polite" data-lex-count>{termes.length} termes</p>
 
+    <h2 class="sr-only">Termes du lexique</h2>
     <div class="lex-list" data-lex-list>
-      {termes.map((t) => (
+      {termes.map((t, i) => (
+        <>
+        {(i === 0 || norm(termes[i - 1].terme)[0] !== norm(t.terme)[0]) && <span id={`lettre-${norm(t.terme)[0].toUpperCase()}`} class="lex-anchor"></span>}
         <article class="lex-item" id={idOf(t.terme)} data-cat={t.cat} data-letter={norm(t.terme)[0].toUpperCase()} data-term={norm(t.terme)} data-text={norm(t.terme + " " + t.def)}>
           <h3>{t.terme}</h3>
           <span class="lex-tag">{lexiqueCategories[t.cat]}</span>
@@ -74,6 +77,7 @@ const schema = {
             </p>
           )}
         </article>
+        </>
       ))}
     </div>
     <p class="lex-empty" data-lex-empty hidden>Aucun terme ne correspond. Essayez un autre mot, ou <a href="/pages/contact">posez-nous la question</a>.</p>

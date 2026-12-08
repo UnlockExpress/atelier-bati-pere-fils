@@ -2,11 +2,12 @@
 import { delais } from "../../data/delais";
 import ZoneChips from "../../components/ZoneChips.astro";
 import { company } from "../../data/company";
+import { reviewStats } from "../../data/reviews";
 import faqSource from "./devis.astro?raw";
 import { faqJsonLd } from "../../lib/faq-schema";
 const faqLd = faqJsonLd(faqSource);
 import { servicesFor } from "../../data/services";
-import { fromShort } from "../../data/pricing";
+import { fromShort, paiement } from "../../data/pricing";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { web3formsKeyDevis } from "../../lib/web3forms";
 ---
@@ -487,9 +488,9 @@ import { web3formsKeyDevis } from "../../lib/web3forms";
           <span class="trust-icon">⭐</span>
           <div class="trust-text">
             <strong>
-              <span class="stars">★★★★★</span> 5/5 sur Google
+              <span class="stars">★★★★★</span> {reviewStats.rating.toFixed(1)}/5 sur Google
             </strong>
-            <span>Plus de 30 avis clients vérifiés</span>
+            <span>Plus de {reviewStats.count} avis clients vérifiés</span>
           </div>
         </div>
 
@@ -536,7 +537,7 @@ import { web3formsKeyDevis } from "../../lib/web3forms";
         <div class="trust-item">
           <span class="trust-icon">💳</span>
           <div class="trust-text">
-            <strong>Paiement CB, espèces ou virement</strong>
+            <strong>Paiement {paiement.court}</strong>
             <span>Accepté</span>
           </div>
         </div>

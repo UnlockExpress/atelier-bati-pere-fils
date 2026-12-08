@@ -7,7 +7,8 @@ import ReviewDate from "../../components/ReviewDate.astro";
 import { fromTTC, fromPrice, euro, nightSurchargePercent } from "../../data/pricing";
 import { getDoubleCle, doubleClePath } from "../../data/double-cle";
 import type { Zone } from "../../data/zones";
-import { prep, de } from "../../data/zones-generator";
+import { prep, de, isFar } from "../../data/zones-generator";
+import { delais } from "../../data/delais";
 import { departements } from "../../data/zones-communes";
 
 export function getStaticPaths() {
@@ -21,16 +22,25 @@ const localReviews = reviews.filter((r) => r.zone === zone.slug);
 
 const dep = Object.values(departements).find((d) => d.slug === zone.slug);
 const lieu = zone.type === "departement" ? `dans ${dep ? dep.lib : "le " + zone.name}` : prep(zone.name);
+const code = zone.postalCodes[0]?.slice(0, 2) ?? "";
+const far = isFar(code, zone.slug);
+const hasOwnDelay = (zone.faq ?? []).some((f) => /temps|délai|delai/i.test(f.q));
 const faq = [
   ...(zone.faq ?? []),
   {
     q: zone.type === "departement" ? `Quelles communes ${lieu} desservez-vous ?` : `Dans quels secteurs ${de(zone.name)} intervenez-vous ?`,
     a: `Nous intervenons dans ${zone.type === "departement" ? "tout le département" : zone.type === "arrondissement" ? "tout l'arrondissement" : "toute la commune"} : ${zone.areas.join(", ")}${zone.postalCodes.length ? ` (${zone.postalCodes.join(", ")})` : ""}.`,
   },
-  {
-    q: `Quel est le délai d'arrivée d'un serrurier ${lieu} ?`,
-    a: "Le délai indicatif d'arrivée est généralement de 30 minutes à 1 heure, mais peut varier selon la localisation, les conditions de circulation, l'accessibilité du site et le nombre de demandes en cours. Il vous est précisé lors de l'appel.",
-  },
+  ...(hasOwnDelay
+    ? []
+    : [
+        {
+          q: `Quel est le délai d'arrivée d'un serrurier ${lieu} ?`,
+          a: far
+            ? "Cette zone est plus éloignée de notre atelier de Neuilly-sur-Marne : le délai d'arrivée dépend de la distance, de la circulation et du nombre de demandes en cours. Il vous est indiqué dès l'appel, avant tout déplacement."
+            : `Le délai indicatif d'arrivée est généralement de ${delais.arriveeUrgence}, mais peut varier selon la localisation, les conditions de circulation, l'accessibilité du site et le nombre de demandes en cours. Il vous est précisé lors de l'appel.`,
+        },
+      ]),
   {
     q: `Combien coûte une ouverture de porte ${lieu} ?`,
     a: `Une ouverture de porte claquée démarre à ${euro(fromPrice("porte-claquee"))} TTC en journée. Une majoration de ${nightSurchargePercent} % s'applique la nuit, le week-end et les jours fériés. Le prix exact est annoncé avant l'intervention.`,

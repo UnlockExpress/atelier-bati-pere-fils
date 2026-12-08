@@ -8,6 +8,16 @@
 export const nightSurchargePercent = 50;
 export const dayHours = "8h–20h";
 
+/** SOURCE UNIQUE des moyens de paiement acceptés (pages, CGV, FAQ, chatbot). */
+export const paiement = {
+  long: "carte bancaire, espèces ou virement",
+  court: "CB, espèces ou virement",
+  /** Puces compactes (accueil). */
+  puce: "CB, espèces, virement",
+  /** Rappel utile : jamais d'acompte pour un dépannage. */
+  acompte: "Aucun acompte n'est demandé pour un dépannage : vous payez une fois le travail terminé et validé.",
+};
+
 export interface PriceRow {
   id: string;
   label: string;

@@ -4,7 +4,7 @@ import { company } from "../data/company";
 import ReviewCard from "../components/ReviewCard.astro";
 import { reviews, reviewStats, homeLimit } from "../data/reviews";
 const reviewStatsDate = reviewStats.updated.split("-").reverse().join("/");
-import { fromShort, fromPrice, euro } from "../data/pricing";
+import { fromShort, fromPrice, euro, paiement } from "../data/pricing";
 import { web3formsKeyAccueil } from "../lib/web3forms";
 import GoogleMap from "../components/maps/GoogleMap.astro";
 import { map } from "../data/maps";
@@ -71,7 +71,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <a href={`tel:${company.telephoneLien}`} class="hero-btn hero-btn-primary">
                         <i class="fas fa-phone"></i> Appeler — Urgence 24/7
                     </a>
-                    <a href={company.whatsapp} target="_blank" class="hero-btn hero-btn-outline">
+                    <a href={company.whatsapp} target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-outline">
                         <i class="fab fa-whatsapp"></i> WhatsApp
                     </a>
                 </div>
@@ -144,7 +144,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <li><i class="fa-solid fa-file-signature" aria-hidden="true"></i> Devis gratuit</li>
                 <li><i class="fa-solid fa-euro-sign" aria-hidden="true"></i> Prix annoncé d'avance</li>
                 <li><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> Facture détaillée</li>
-                <li><i class="fa-solid fa-credit-card" aria-hidden="true"></i> CB acceptée</li>
+                <li><i class="fa-solid fa-credit-card" aria-hidden="true"></i> {paiement.puce}</li>
                 <li><i class="fa-solid fa-lock" aria-hidden="true"></i> Matériel A2P disponible</li>
             </ul>
         </div>
@@ -983,7 +983,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <i class="fa-solid fa-phone"></i> {company.telephone}
                 </a>
 
-                <a href={company.whatsapp} target="_blank" class="btn-whatsapp">
+                <a href={company.whatsapp} target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
                     <i class="fa-brands fa-whatsapp"></i> WhatsApp
                 </a>
 

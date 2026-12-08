@@ -279,7 +279,7 @@ html:not(.js-nav) .mn-item:hover > .mn-panel, .mn-item.is-open > .mn-panel { opa
 .mn-feature-cta:hover { background: var(--navy-light); transform: translateX(2px); }
 
 .mn-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .4rem 1rem; padding: 1.2rem 1.3rem; }
-.mn-group h3 { margin: 0 0 .5rem; padding-bottom: .4rem; border-bottom: 1px solid #eef0f4; font-family: var(--font-body, system-ui, sans-serif); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); }
+.mn-group h3, .mn-group .mn-group-title { margin: 0 0 .5rem; padding-bottom: .4rem; border-bottom: 1px solid #eef0f4; font-family: var(--font-body, system-ui, sans-serif); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); }
 .mn-group ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
 .mn-group a { display: flex; align-items: flex-start; gap: .65rem; padding: .5rem .55rem; border-radius: 10px; color: #1f2937; text-decoration: none; transition: background .18s; }
 .mn-group a:hover { background: #f5f7fb; }

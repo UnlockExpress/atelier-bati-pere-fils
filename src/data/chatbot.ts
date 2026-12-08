@@ -11,7 +11,7 @@
  */
 import { delais } from "./delais";
 import { company } from "./company";
-import { fromTTC, fromPrice, euro, nightSurchargePercent, dayHours, reproductionPrices, extraFromPrices } from "./pricing";
+import { fromTTC, fromPrice, euro, nightSurchargePercent, dayHours, reproductionPrices, extraFromPrices, paiement } from "./pricing";
 
 export interface ChatOption { label: string; next: string }
 export interface ChatLink { label: string; href: string }
@@ -151,6 +151,7 @@ export const chatNodes: Record<string, ChatNode> = {
       { label: "Clés, badges, télécommandes", next: "cles" },
       { label: "Nuit, week-end, jours fériés", next: "prix-nuit" },
       { label: "Comment le prix est fixé", next: "prix-fixe" },
+      { label: "Moyens de paiement", next: "paiement" },
       { label: "Devis gratuit", next: "devis" },
       MENU,
     ],
@@ -164,6 +165,11 @@ export const chatNodes: Record<string, ChatNode> = {
     say: [`Tarif de jour : de ${dayHours}. En dehors (nuit), le week-end et les jours fériés : majoration de ${nightSurchargePercent} %.`, "La majoration vous est indiquée avant intervention, comme le prix total."],
     links: [{ label: "Grille des tarifs", href: "/pages/tarifs" }],
     options: [{ label: "Appeler pour une urgence", next: "humain" }, { label: "Autres tarifs", next: "prix" }],
+  },
+  paiement: {
+    say: [`Vous pouvez régler par ${paiement.long}, une fois l'intervention terminée et validée.`, paiement.acompte, "Une facture détaillée vous est remise. Les paiements en espèces restent plafonnés par la loi : pour un montant élevé, privilégiez la carte ou le virement."],
+    links: [{ label: "Conditions de paiement (CGV)", href: "/pages/cgv#paiement" }, { label: "Grille des tarifs", href: "/pages/tarifs" }],
+    options: [{ label: "Comment le prix est fixé", next: "prix-fixe" }, { label: "Demander un devis", next: "devis" }, MENU],
   },
   "prix-fixe": {
     say: ["1. Vous décrivez la situation (par téléphone ou WhatsApp, une photo aide).", "2. Nous vous annonçons le prix avant de partir ou avant de commencer.", "3. Tout supplément (matériel, difficulté imprévue) est signalé avant exécution : vous décidez.", `Les prix de la page Tarifs sont des repères « à partir de » ; le montant exact dépend de la serrure et du lieu.`],
@@ -444,6 +450,7 @@ export const chatIntents: { mots: string[]; next: string; w?: number }[] = [
   { mots: ["quelqu un est enferme", "enfant enferme", "bebe enferme", "personne enfermee", "enferme a l interieur", "malaise", "pompier", "danger", "gaz"], next: "danger", w: 2 },
   { mots: ["prix", "tarif", "combien", "cout", "coute", "cher", "budget"], next: "prix" },
   { mots: ["nuit", "week end", "weekend", "ferie", "dimanche", "majoration"], next: "prix-nuit", w: 1.2 },
+  { mots: ["paiement", "payer", "paye", "reglement", "regler", "carte bancaire", "carte bleue", "cb", "espece", "especes", "virement", "cheque", "acompte", "facture"], next: "paiement", w: 1.6 },
   { mots: ["comment est fixe", "supplement", "mauvaise surprise", "prix annonce"], next: "prix-fixe", w: 1.2 },
   { mots: ["devis", "estimation", "rendez vous", "rdv"], next: "devis", w: 1.3 },
   { mots: ["multipoint", "blindage", "renforcer ma porte", "porte palliere", "securiser"], next: "securiser-porte" },

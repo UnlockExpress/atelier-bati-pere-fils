@@ -37,7 +37,7 @@ const isActive = (match: string[]) => !!current && match.includes(current);
             <div class="mn-groups">
               {m.groups.map((g) => (
                 <div class="mn-group">
-                  <h3>{g.title}</h3>
+                  <p class="mn-group-title">{g.title}</p>
                   <ul>
                     {g.items.map((it) => (
                       <li>

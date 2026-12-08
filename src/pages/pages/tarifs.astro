@@ -3,7 +3,7 @@ import LandingLayout from "../../layouts/LandingLayout.astro";
 import ZoneChips from "../../components/ZoneChips.astro";
 import { company } from "../../data/company";
 import { getServicePages, servicePath } from "../../lib/landing";
-import { priceGrid, range, nightRange, nightSurchargePercent, dayHours, fromTTC } from "../../data/pricing";
+import { priceGrid, range, nightRange, nightSurchargePercent, dayHours, fromTTC, paiement } from "../../data/pricing";
 
 const services = getServicePages().filter((s) => s.fromId);
 const faq = [
@@ -12,7 +12,7 @@ const faq = [
   { q: "Y a-t-il une majoration la nuit et le week-end ?", a: `Oui, une majoration de ${nightSurchargePercent} % s'applique la nuit (20h-8h), le week-end et les jours fériés. Elle est toujours annoncée avant l'intervention.` },
   { q: "Comment obtenir un devis précis ?", a: `Appelez-nous au ${company.telephone} ou envoyez votre demande via la page devis : décrivez votre situation (type de porte, serrure, urgence) et nous vous communiquons un tarif avant de nous déplacer.` },
   { q: "L'assurance peut-elle rembourser l'intervention ?", a: "Dans de nombreux cas (effraction, tentative de cambriolage, perte de clés selon contrat). Nous fournissons une facture détaillée pour vos démarches auprès de votre assureur." },
-  { q: "Le paiement se fait-il avant ou après l'intervention ?", a: "Après : vous payez une fois le travail terminé et validé, par carte bancaire ou en espèces. Nous ne demandons pas d'acompte pour une intervention de dépannage." },
+  { q: "Le paiement se fait-il avant ou après l'intervention ?", a: `Après : vous payez une fois le travail terminé et validé, par ${paiement.long}. Nous ne demandons pas d'acompte pour une intervention de dépannage.` },
 ];
 ---
 
@@ -58,7 +58,7 @@ const faq = [
     <h2>Pourquoi nos tarifs sont transparents</h2>
     <ul class="landing-list">
       <li><strong>Devis gratuit</strong> — prix communiqué par téléphone avant déplacement.</li>
-      <li><strong>Paiement après</strong> — vous payez une fois l'intervention terminée et validée (CB, espèces).</li>
+      <li><strong>Paiement après</strong> — vous payez une fois l'intervention terminée et validée ({paiement.court}).</li>
       <li><strong>Facture détaillée</strong> — fournie pour vos démarches d'assurance ou votre comptabilité.</li>
     </ul>
   </section>

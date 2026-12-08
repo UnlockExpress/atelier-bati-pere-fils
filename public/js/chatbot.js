@@ -17,7 +17,15 @@
   /* ───────── utilitaires ───────── */
   function norm(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-  function bottom() { log.scrollTop = log.scrollHeight; }
+  /* Défilement « début de réponse » : on garde en haut de la zone le début du message en cours
+     (la question de l'utilisateur, sinon la 1re bulle du bot) ; on ne descend jamais plus bas que ça. */
+  var anchor = null, pendingMe = false;
+  var coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+  function bottom() {
+    if (!anchor || !anchor.isConnected) { log.scrollTop = log.scrollHeight; return; }
+    var d = anchor.getBoundingClientRect().top - log.getBoundingClientRect().top - 8;
+    if (d > 0) log.scrollTop += d;
+  }
   function wait(ms, t) {
     return new Promise(function (res) { setTimeout(res, (reduce || skip) ? Math.min(ms, 60) : ms); }).then(function () { return t === token; });
   }
@@ -32,6 +40,7 @@
     d.setAttribute("aria-hidden", "true");
     if (label) { d.appendChild(el("span", "tlabel", label)); }
     for (var i = 0; i < 3; i++) d.appendChild(el("span", "dot"));
+    if (!anchor) anchor = d;
     log.appendChild(d); bottom(); return d;
   }
   function typeInto(node, text, t) {
@@ -55,11 +64,11 @@
     var delay = 380 + Math.min(1000, text.length * 6);
     return wait(delay, t).then(function (ok) {
       if (!ok) { d.remove(); return false; }
-      var b = el("div", "chat-msg bot"); log.replaceChild(b, d);
+      var b = el("div", "chat-msg bot"); log.replaceChild(b, d); if (anchor === d) anchor = b;
       return typeInto(b, text, t).then(function () { live.textContent = text; return t === token; });
     });
   }
-  function me(text) { log.appendChild(el("div", "chat-msg me", text)); bottom(); }
+  function me(text) { var m = el("div", "chat-msg me", text); log.appendChild(m); anchor = m; pendingMe = true; bottom(); }
   function clearChoices() { log.querySelectorAll(".chat-choices, .chat-handoff, .chat-links").forEach(function (n) { n.remove(); }); }
   function fadeIn(nodes) { nodes.forEach(function (n, i) { n.style.setProperty("--i", i); }); }
 
@@ -74,6 +83,7 @@
 
   function run(nodeOrId) {
     var t = ++token; skip = false; clearChoices();
+    if (!pendingMe) anchor = null; pendingMe = false;
     return ensure().then(function (ok) {
       if (t !== token) return;
       var n = typeof nodeOrId === "string" ? (D && D.nodes[nodeOrId]) || (D && D.nodes.inconnu) : nodeOrId;
@@ -89,7 +99,7 @@
           if (n.options) renderChoices(n.options, false);
           else if (n.end) handoff(n);
           else if (!n.ask) renderChoices([{ label: "↺ Menu principal", next: "start" }], false);
-          if (n.ask) { awaiting = n.ask; input.placeholder = "Votre commune ou code postal…"; input.focus(); }
+          if (n.ask) { awaiting = n.ask; input.placeholder = "Votre commune ou code postal…"; if (!coarse) input.focus(); }
           else { awaiting = null; input.placeholder = "Décrivez votre problème…"; }
           bottom();
         });
@@ -303,15 +313,28 @@
     return { say: [e.t + " : " + e.d], links: [{ label: "Lexique : " + e.t, href: "/pages/lexique#" + e.id }], options: [{ label: "Un autre terme ?", next: "lexique-ask" }, { label: "↺ Menu principal", next: "start" }] };
   }
 
+  /* ───────── mobile : le panneau suit la zone réellement visible (clavier ouvert) ───────── */
+  var vv = window.visualViewport, small = window.matchMedia && matchMedia("(max-width: 480px)");
+  function fitViewport() {
+    if (!vv || !small || !small.matches || panel.hidden) return;
+    if (vv.height > window.innerHeight * 0.85) { unfit(); return; } // pas de clavier : mise en page normale
+    root.style.top = vv.offsetTop + 6 + "px"; root.style.bottom = "auto";
+    panel.style.height = Math.max(240, vv.height - 12) + "px";
+  }
+  function unfit() { root.style.top = ""; root.style.bottom = ""; panel.style.height = ""; }
+  if (vv) { vv.addEventListener("resize", fitViewport); vv.addEventListener("scroll", fitViewport); }
+  input.addEventListener("focus", function () { setTimeout(fitViewport, 250); });
+
   /* ───────── ouverture / fermeture ───────── */
   function open() {
     panel.hidden = false; launcher.setAttribute("aria-expanded", "true"); launcher.hidden = true; document.body.classList.add("chat-open");
     load().catch(function () {}); // préchargement
     if (!started) { started = true; run("start"); }
-    setTimeout(function () { input.focus(); }, 60);
+    if (!coarse) setTimeout(function () { input.focus(); }, 60); // mobile : pas de clavier à l'ouverture
+    fitViewport(); log.scrollTop = 0;
   }
-  function close() { token++; document.body.classList.remove("chat-open"); panel.hidden = true; launcher.hidden = false; launcher.setAttribute("aria-expanded", "false"); launcher.focus(); }
-  function reset() { token++; log.textContent = ""; trail = []; awaiting = null; run("start"); }
+  function close() { token++; unfit(); document.body.classList.remove("chat-open"); panel.hidden = true; launcher.hidden = false; launcher.setAttribute("aria-expanded", "false"); launcher.focus(); }
+  function reset() { token++; log.textContent = ""; trail = []; anchor = null; pendingMe = false; awaiting = null; run("start"); }
 
   launcher.addEventListener("click", open);
   root.querySelector("[data-chat-close]").addEventListener("click", close);

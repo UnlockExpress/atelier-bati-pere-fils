@@ -2,6 +2,7 @@
 import LegalPage from "../../components/LegalPage.astro";
 import { company } from "../../data/company";
 import { siegeComplete } from "../../data/about";
+import { paiement } from "../../data/pricing";
 ---
 
 <LegalPage
@@ -141,8 +142,8 @@ import { siegeComplete } from "../../data/about";
     <h2>6. Facturation et paiement</h2>
     <p>
       Le prix est payable à l’issue de l’intervention, sur remise de la facture,
-      par les moyens de paiement indiqués au devis (carte bancaire, virement,
-      espèces dans la limite prévue par la loi…). Une facture est remise pour
+      par les moyens de paiement indiqués au devis ({paiement.long} ; les paiements en
+      espèces restent plafonnés par la loi). Une facture est remise pour
       toute prestation.
     </p>
     <p>
