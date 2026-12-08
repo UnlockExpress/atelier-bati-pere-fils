@@ -50,7 +50,7 @@ export const cookieConfig = {
   messages: {
     bannerTitle: "Votre confidentialité compte",
     bannerDescription:
-      "Nous utilisons des services externes, notamment Google Maps. Vous pouvez accepter ou refuser leur activation.",
+      "Nous utilisons des services externes, notamment Google Maps (voir la politique de confidentialité). Vous pouvez accepter ou refuser leur activation.",
 
     acceptAll: "Tout accepter",
     rejectAll: "Tout refuser",

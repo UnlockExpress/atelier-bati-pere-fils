@@ -6,20 +6,22 @@ import { siegeComplete } from "../../data/about";
 
 <LegalPage
   title="Politique de confidentialité | Atelier Bati Père & Fils"
-  description="Comment Atelier Bati Père & Fils collecte et utilise vos données personnelles (formulaires, téléphone, WhatsApp), durées de conservation et droits RGPD."
+  description="Données collectées par Atelier Bati Père & Fils (formulaires, chatbot, simulateur, plaquette, WhatsApp, Google Maps), consentement, durées de conservation et droits RGPD."
   path="/pages/confidentialite"
   heading="Politique de confidentialité"
-  intro={`${company.nom} respecte votre vie privée. Cette page explique quelles données nous collectons lorsque vous utilisez ce site ou nous contactez, pourquoi, et comment exercer vos droits.`}
+  intro={`${company.nom} respecte votre vie privée. Cette page explique quelles données sont collectées lorsque vous utilisez ce site ou nous contactez, pourquoi, avec quels prestataires, et comment exercer vos droits.`}
   sommaire={[
     { id: "responsable", label: "1. Responsable" },
     { id: "donnees", label: "2. Données collectées" },
-    { id: "finalites", label: "3. Finalités" },
-    { id: "destinataires", label: "4. Destinataires" },
-    { id: "transferts", label: "5. Transferts hors UE" },
-    { id: "duree", label: "6. Durées" },
-    { id: "droits", label: "7. Vos droits" },
-    { id: "cookies", label: "8. Cookies et contenus tiers" },
-    { id: "securite", label: "9. Sécurité" },
+    { id: "finalites", label: "3. Finalités et bases légales" },
+    { id: "consentement", label: "4. Consentement" },
+    { id: "destinataires", label: "5. Destinataires" },
+    { id: "transferts", label: "6. Transferts hors UE" },
+    { id: "duree", label: "7. Durées" },
+    { id: "droits", label: "8. Vos droits" },
+    { id: "cookies", label: "9. Cookies et stockage local" },
+    { id: "avis", label: "10. Demandes d’avis" },
+    { id: "securite", label: "11. Sécurité et mises à jour" },
   ]}
 >
   <article class="ml-bloc" id="responsable" data-aos="zoom-in">
@@ -37,200 +39,293 @@ import { siegeComplete } from "../../data/about";
 
   <article class="ml-bloc" id="donnees" data-aos="zoom-in">
     <h2>2. Données collectées</h2>
-    <p>Nous ne collectons que les informations que vous nous transmettez :</p>
+    <p>
+      Nous ne collectons que ce que vous nous transmettez, ou ce qui est
+      techniquement nécessaire à l’affichage du site :
+    </p>
     <ul>
       <li>
-        <strong>Formulaire de contact</strong> (page d’accueil) : nom, prénom,
-        adresse e-mail, numéro de téléphone, message.
+        <strong>Formulaire de contact</strong> (page d’accueil et page
+        Contact) : nom, prénom, e-mail, téléphone, message.
       </li>
       <li>
-        <strong>Formulaire de devis</strong> : nom et prénom, téléphone, e-mail,
-        type d’intervention, adresse de l’intervention, date et créneau
+        <strong>Formulaire de devis</strong> : nom et prénom, téléphone,
+        e-mail, type d’intervention, adresse de l’intervention, date et créneau
         souhaités, description des travaux.
       </li>
       <li>
-        <strong>Appel téléphonique ou message WhatsApp</strong> : numéro de
-        téléphone et contenu des échanges.
+        <strong>Formulaire de partenariat syndic / copropriété</strong> : nom,
+        fonction, structure, coordonnées, message.
       </li>
       <li>
-        <strong>Données techniques</strong> : comme sur tout site web, l’adresse
-        IP et les informations de votre navigateur sont traitées par l’hébergeur
-        et les services tiers dont les contenus s’affichent sur le site (voir
-        article 8).
+        <strong>Chatbot</strong> : si vous demandez à être rappelé, les
+        coordonnées et le message que vous saisissez dans le formulaire du
+        chatbot. Si une question reste sans réponse, vous pouvez aussi
+        l’envoyer à notre équipe (« signalement ») : seuls le texte de la
+        question, la page consultée et les dernières étapes de votre parcours
+        dans le chatbot sont transmis, sans coordonnées, et
+        uniquement après que vous avez cliqué sur le bouton d’envoi.
+      </li>
+      <li>
+        <strong>Simulateur de prix</strong> : les réponses que vous choisissez
+        (type d’intervention, options) servent au calcul affiché dans votre
+        navigateur. Elles ne nous sont transmises que si vous demandez
+        ensuite un devis ou un rappel, avec les coordonnées que vous
+        saisissez.
+      </li>
+      <li>
+        <strong>Appel téléphonique, SMS ou WhatsApp</strong> : numéro de
+        téléphone, contenu des échanges et photos que vous choisissez
+        d’envoyer. Les formulaires du site ne permettent pas de joindre de
+        fichier : pour nous montrer un problème, vous pouvez nous envoyer des
+        photos par WhatsApp, à votre initiative.
+      </li>
+      <li>
+        <strong>Plaquette syndics</strong> : le téléchargement du PDF ne
+        demande aucune information et n’est pas suivi par le site.
+      </li>
+      <li>
+        <strong>Données techniques</strong> : adresse IP, date et heure,
+        navigateur, pages demandées, traitées par l’hébergeur et par les
+        services tiers dont les contenus s’affichent (voir articles 5 et 9).
       </li>
     </ul>
     <p>
-      Nous ne vous demandons aucune donnée sensible et nous ne vendons aucune
-      donnée.
+      Les champs marqués comme obligatoires sont nécessaires pour traiter votre
+      demande ; sans eux, nous ne pouvons pas y répondre. Merci de ne pas
+      saisir de données sensibles (santé, opinions, etc.) dans les champs
+      libres. Nous ne vendons aucune donnée.
     </p>
   </article>
 
   <article class="ml-bloc" id="finalites" data-aos="zoom-in">
-    <h2>3. Pourquoi nous utilisons vos données</h2>
+    <h2>3. Finalités et bases légales</h2>
     <ul>
       <li>
-        <strong>Répondre à votre demande</strong> d’intervention, de devis ou de
-        renseignement, et organiser l’intervention.{" "}
-        <em>
-          Base légale : mesures précontractuelles prises à votre demande et
-          exécution du contrat (art. 6.1.b RGPD).
-        </em>
+        <strong>Répondre à votre demande</strong> (contact, devis, rappel,
+        intervention). <em>Base légale : mesures précontractuelles prises à
+        votre demande et exécution du contrat (art. 6.1.b RGPD).</em>
       </li>
       <li>
-        <strong>Établir les devis, factures et la comptabilité</strong>, et
-        gérer d’éventuelles réclamations.{" "}
-        <em>
-          Base légale : obligations légales et intérêt légitime (art. 6.1.c et
-          6.1.f).
-        </em>
+        <strong>Établir devis, factures et comptabilité</strong>, gérer
+        d’éventuelles réclamations ou garanties. <em>Base légale : obligation
+        légale et intérêt légitime (art. 6.1.c et 6.1.f).</em>
       </li>
       <li>
-        <strong>Assurer la sécurité du site</strong> et prévenir les abus
-        (messages automatisés).{" "}
+        <strong>Améliorer le chatbot</strong> grâce aux questions que vous
+        choisissez de nous signaler. <em>Base légale : votre consentement,
+        donné par le clic d’envoi (art. 6.1.a).</em>
+      </li>
+      <li>
+        <strong>Afficher la carte Google Maps</strong>. <em>Base légale :
+        votre consentement (art. 6.1.a et art. 82 de la loi Informatique et
+        Libertés).</em>
+      </li>
+      <li>
+        <strong>Sécurité du site</strong> et lutte contre les messages
+        automatisés. <em>Base légale : intérêt légitime (art. 6.1.f).</em>
+      </li>
+      <li>
+        <strong>Demander un avis après une intervention</strong> (article 10).{" "}
         <em>Base légale : intérêt légitime (art. 6.1.f).</em>
       </li>
     </ul>
     <p>
-      Vos données ne sont pas utilisées pour de la prospection commerciale sans
-      votre accord, ni pour du profilage.
+      Vos données ne servent ni à de la prospection commerciale sans votre
+      accord, ni à du profilage, ni à des décisions automatisées.
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="consentement" data-aos="zoom-in">
+    <h2>4. Consentement : ce qui le demande et ce qui ne le demande pas</h2>
+    <p>
+      <strong>Votre accord préalable est demandé</strong> pour les contenus
+      tiers qui contactent des serveurs externes à l’affichage de la page :
+      aujourd’hui, <strong>Google Maps</strong> uniquement. Tant que vous ne
+      l’avez pas accepté, aucune connexion à Google n’est établie pour la
+      carte ; un lien vers la carte reste disponible.
+    </p>
+    <p>
+      <strong>Aucun accord n’est nécessaire</strong> pour les éléments
+      strictement nécessaires : mémorisation de votre choix de consentement,
+      affichage du chatbot et du simulateur (qui fonctionnent dans votre
+      navigateur), formulaires que vous envoyez de vous-même.
+    </p>
+    <p>
+      Vous pouvez accepter, refuser ou modifier votre choix à tout moment via
+      « Gérer mes cookies » en bas de chaque page. Refuser est aussi simple
+      qu’accepter, et le refus ne limite pas l’accès au site. Votre choix est
+      conservé 180 jours, puis redemandé.
     </p>
   </article>
 
   <article class="ml-bloc" id="destinataires" data-aos="zoom-in">
-    <h2>4. Qui reçoit vos données</h2>
+    <h2>5. Qui reçoit vos données</h2>
     <p>
       Vos données sont destinées à {company.nom}. Pour faire fonctionner le
       site, nous faisons appel à des prestataires :
     </p>
     <ul>
       <li>
-        <strong>Web3Forms</strong> (web3forms.com) : service qui transmet par
-        e-mail les messages saisis dans nos formulaires.
+        <strong>Web3Forms</strong> (exploité par Web3Creative, Inde) : reçoit
+        les messages saisis dans nos formulaires, dont ceux du chatbot et du
+        simulateur, et les transmet par e-mail. Il agit comme sous-traitant,
+        avec des sous-traitants ultérieurs (hébergement et e-mail sur AWS,
+        réseau Cloudflare, outils anti-spam). Selon sa documentation, les
+        soumissions ne sont pas conservées au-delà de la transmission, des
+        journaux techniques pouvant subsister quelques mois et les données
+        d’une soumission pouvant être conservées jusqu’à trois ans.
       </li>
       <li>
-        <strong>Google</strong> : messagerie qui reçoit ces e-mails ; cartes
-        Google Maps affichées sur certaines pages.
+        <strong>Google</strong> (Gmail) : messagerie qui reçoit ces e-mails ;
+        Google Maps et Google Avis, si vous les utilisez.
       </li>
       <li>
-        <strong>WhatsApp (Meta)</strong> : si vous nous écrivez via WhatsApp.
+        <strong>WhatsApp (Meta)</strong> et <strong>Snapchat</strong> : si
+        vous cliquez sur les liens correspondants et nous écrivez via ces
+        applications ; leurs propres politiques s’appliquent alors.
       </li>
       <li>
-        <strong>GitHub</strong> (GitHub Pages) : hébergement du site.
+        <strong>GitHub</strong> (GitHub Pages) : hébergement du site ; GitHub
+        peut journaliser les adresses IP des visiteurs.
       </li>
     </ul>
     <p>
-      Ces prestataires agissent pour notre compte ou, pour les contenus qu’ils
-      fournissent directement (Google Maps, WhatsApp), selon leurs propres
-      politiques. Nous pouvons également communiquer des données aux autorités
-      lorsque la loi l’exige.
+      Nous pouvons aussi communiquer des données aux autorités lorsque la loi
+      l’exige. Nous ne cédons vos données à aucun tiers à des fins
+      commerciales.
     </p>
   </article>
 
   <article class="ml-bloc" id="transferts" data-aos="zoom-in">
-    <h2>5. Transferts hors de l’Union européenne</h2>
+    <h2>6. Transferts hors de l’Union européenne</h2>
     <p>
-      Certains prestataires cités ci-dessus (Google, Meta, GitHub, Cloudflare…)
-      peuvent traiter des données aux États-Unis. Ces transferts s’appuient sur
-      les mécanismes prévus par le RGPD (décision d’adéquation, notamment le
-      Data Privacy Framework, ou clauses contractuelles types) selon le
-      prestataire.
+      Certains prestataires (Web3Forms et ses sous-traitants, Google, Meta,
+      GitHub, Cloudflare…) traitent des données hors de l’Union européenne,
+      notamment aux États-Unis, et pour Web3Forms aussi en Inde. Ces
+      transferts reposent sur les garanties prévues par le RGPD : décision
+      d’adéquation (Data Privacy Framework pour les prestataires certifiés) ou
+      clauses contractuelles types, selon le prestataire. Vous pouvez en
+      demander des informations en nous écrivant.
     </p>
   </article>
 
   <article class="ml-bloc" id="duree" data-aos="zoom-in">
-    <h2>6. Combien de temps nous les conservons</h2>
+    <h2>7. Combien de temps nous les conservons</h2>
     <ul>
       <li>
-        <strong>Demandes de contact et de devis sans suite :</strong> 3 ans à
-        compter du dernier échange.
+        <strong>Demandes de contact et de devis sans suite :</strong> 3 ans
+        après le dernier échange.
       </li>
       <li>
-        <strong>Clients :</strong> pendant la durée de la relation
-        contractuelle, puis 5 ans (prescription civile) ; les devis et factures
-        sont conservés 10 ans pour des raisons comptables.
+        <strong>Clients :</strong> durée de la relation contractuelle, puis 5
+        ans (prescription civile) ; devis et factures : 10 ans (obligation
+        comptable).
+      </li>
+      <li>
+        <strong>Signalements du chatbot :</strong> 12 mois maximum, sans
+        coordonnées.
+      </li>
+      <li>
+        <strong>Choix de consentement (stockage local) :</strong> 180 jours.
       </li>
       <li>
         <strong>Données techniques :</strong> selon les durées appliquées par
-        chaque prestataire.
+        chaque prestataire (hébergeur, Web3Forms, Google).
       </li>
     </ul>
   </article>
 
   <article class="ml-bloc" id="droits" data-aos="zoom-in">
-    <h2>7. Vos droits</h2>
-    <p>Vous disposez à tout moment des droits suivants sur vos données :</p>
+    <h2>8. Vos droits</h2>
+    <p>Vous disposez à tout moment des droits suivants :</p>
     <ul>
       <li>accès et copie de vos données ;</li>
       <li>rectification des données inexactes ;</li>
       <li>effacement, dans les cas prévus par la loi ;</li>
       <li>limitation du traitement et opposition, pour motif légitime ;</li>
+      <li>opposition à tout moment à une prospection ;</li>
       <li>portabilité des données que vous nous avez fournies ;</li>
-      <li>
-        définition de directives sur le sort de vos données après votre décès.
-      </li>
+      <li>retrait de votre consentement à tout moment, sans effet sur ce qui a été fait avant ;</li>
+      <li>directives sur le sort de vos données après votre décès.</li>
     </ul>
     <p>
       Pour exercer ces droits, écrivez-nous à{" "}
-      <a href={`mailto:${company.email}`}>{company.email}</a> en précisant votre
-      demande. Nous pouvons vous demander un justificatif d’identité en cas de
-      doute. Nous répondons dans un délai d’un mois.
+      <a href={`mailto:${company.email}`}>{company.email}</a>. Nous pouvons
+      vous demander un justificatif d’identité en cas de doute et répondons
+      sous un mois.
     </p>
     <p>
-      Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir
-      la CNIL (Commission Nationale de l’Informatique et des Libertés), 3 place
-      de Fontenoy, TSA 80715, 75334 Paris Cedex 07 –{" "}
-      <a href="https://www.cnil.fr" target="_blank" rel="noopener">
-        www.cnil.fr
-      </a>
-      .
+      Vous pouvez saisir la CNIL (Commission Nationale de l’Informatique et
+      des Libertés), 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07 –{" "}
+      <a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>.
     </p>
   </article>
 
   <article class="ml-bloc" id="cookies" data-aos="zoom-in">
-    <h2>8. Cookies et contenus tiers</h2>
+    <h2>9. Cookies, stockage local et contenus tiers</h2>
     <p>
-      Ce site n’utilise{" "}
-      <strong>aucun cookie de mesure d’audience ni de publicité</strong>, et ne
-      dépose pas de cookie de son propre chef. Seul votre choix de consentement est
-      enregistré dans le stockage local de votre navigateur (6 mois), pour ne pas
-      vous le redemander à chaque page.
-    </p>
-    <p>
-      Certaines pages affichent toutefois des contenus fournis par des tiers.
-      Pour les afficher, votre navigateur contacte leurs serveurs, qui reçoivent
-      votre adresse IP et peuvent déposer leurs propres cookies. <strong>Google
-      Maps n’est chargé qu’après votre accord</strong> (bandeau affiché à votre
-      première visite) :
+      Ce site n’utilise <strong>aucun cookie de mesure d’audience ni de
+      publicité</strong> et ne dépose pas de cookie de son propre chef. Il
+      utilise le stockage de votre navigateur pour :
     </p>
     <ul>
       <li>
-        <strong>Google Maps</strong> (page d’accueil et page « Interventions »)
-        –{" "}
-        <a
-          href="https://policies.google.com/privacy"
-          target="_blank"
-          rel="noopener"
-        >
-          politique de confidentialité de Google
-        </a>{" "}
-        ;
+        mémoriser votre choix de consentement (180 jours) ;
+      </li>
+      <li>
+        éviter de vous réafficher la même annonce (une fois par session, avec
+        rotation entre les annonces) ;
+      </li>
+      <li>
+        faire fonctionner le chatbot et le simulateur pendant votre visite.
       </li>
     </ul>
     <p>
-      Vous pouvez modifier votre choix à tout moment avec le lien « Gérer mes
-      cookies » en bas de chaque page, ou supprimer ou bloquer les cookies depuis
-      les paramètres de votre navigateur. Si nous ajoutons un jour un outil de
-      mesure d’audience, nous demanderons votre consentement et mettrons cette
-      page à jour.
+      Ces informations restent dans votre navigateur et ne nous sont pas
+      transmises. Vous pouvez les effacer depuis ses paramètres.
+    </p>
+    <p>
+      <strong>Contenus tiers soumis à votre accord :</strong>
+    </p>
+    <ul>
+      <li>
+        <strong>Google Maps</strong> (page d’accueil, page « Interventions »)
+        : une fois accepté, Google reçoit votre adresse IP et peut déposer ses
+        cookies –{" "}
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">politique de confidentialité de Google</a>.
+      </li>
+    </ul>
+    <p>
+      <strong>Liens sortants :</strong> WhatsApp, Snapchat, Google Avis et la
+      CNIL ne reçoivent aucune donnée tant que vous ne cliquez pas ; une fois
+      sur leur site, leurs propres règles s’appliquent. Si nous ajoutons un
+      jour un outil de mesure d’audience ou d’autres services tiers, nous
+      demanderons votre consentement et mettrons cette page à jour.
+    </p>
+  </article>
+
+  <article class="ml-bloc" id="avis" data-aos="zoom-in">
+    <h2>10. Demandes d’avis après intervention</h2>
+    <p>
+      Après une intervention, nous pouvons vous envoyer, depuis notre
+      téléphone, <strong>un seul message</strong> (SMS ou WhatsApp) contenant
+      un lien vers notre fiche Google pour vous inviter à donner votre avis.
+      Ce message est lié à votre prestation, vous pouvez vous y opposer à tout
+      moment (« non merci » suffit) et nous n’enverrons aucune relance. Le site
+      ne stocke ni ne reçoit aucune donnée à ce sujet. L’avis, s’il est
+      publié, relève de Google et de votre compte Google.
     </p>
   </article>
 
   <article class="ml-bloc" id="securite" data-aos="zoom-in">
-    <h2>9. Sécurité et modifications</h2>
+    <h2>11. Sécurité et mises à jour</h2>
     <p>
-      Le site est servi en HTTPS et nous limitons l’accès aux données aux
-      personnes qui en ont besoin pour traiter votre demande. Cette politique
-      peut évoluer ; la date de dernière mise à jour figure en bas de page.
+      Le site est servi en HTTPS et l’accès aux données est limité aux
+      personnes qui en ont besoin. Nous ne pouvons toutefois garantir une
+      sécurité absolue de la transmission sur Internet : pour une information
+      sensible, préférez le téléphone. Cette politique peut évoluer ; la date
+      de dernière mise à jour figure en bas de page.
     </p>
   </article>
 </LegalPage>
