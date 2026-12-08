@@ -22,7 +22,7 @@ Reporter fidèlement les informations de l'extrait Kbis (document à garder hors
 1. Dépôt GitHub, Settings → Pages → Source : **GitHub Actions**.
 2. Copier `docs/deploy.yml.exemple` dans `.github/workflows/deploy.yml`.
 3. `public/CNAME` (déjà présent) garde le domaine `serrurerieatelierbati.fr` dans le site construit. Le `.gitignore` ignorait `CNAME` : une exception a été ajoutée pour `public/CNAME`.
-4. Fusionner `migration/astro` dans `main` seulement après test de l'aperçu (`npm run build && npm run preview`).
+4. Travailler sur une branche, ouvrir une pull request : le workflow `ci.yml` vérifie types, build et tests avant la fusion dans `main` (qui déclenche le déploiement).
 5. IONOS : enregistrements DNS inchangés (A vers GitHub Pages ou CNAME `www`). HTTPS : cocher « Enforce HTTPS » dans Pages.
 6. Les anciennes URLs `.html` des articles redirigent vers les nouvelles (voir `legacy-redirects.ts`).
 

@@ -25,7 +25,7 @@ npm run test:e2e       # tests de navigateur
 ```
 
 ## GitHub Actions
-Le fichier `.github/workflows/ci.yml` s'exécute à chaque `push` (branches `main` et `migration/astro`) et à chaque pull request : types (`npm run check`) → build → tests statiques → tests de navigateur. Il **ne publie rien** : votre workflow de déploiement GitHub Pages reste inchangé.
+Le fichier `.github/workflows/ci.yml` s'exécute à chaque `push` (branche `main`) et à chaque pull request : types (`npm run check`) → build → tests statiques → tests de navigateur. Il **ne publie rien** : votre workflow de déploiement GitHub Pages reste inchangé.
 - Résultat : onglet **Actions** du dépôt ; une croix rouge indique l'étape en échec (le journal donne le message).
 - Secrets : si `PUBLIC_WEB3FORMS_KEY_ACCUEIL` / `_DEVIS` existent dans *Settings → Secrets*, ils sont utilisés ; sinon une valeur factice sert au test.
 - Pour **bloquer le déploiement quand un test échoue** : dans votre workflow de déploiement, ajoutez `needs: verifier` (si les deux jobs sont dans le même fichier) ou activez la règle « Require status checks » dans *Settings → Branches*.

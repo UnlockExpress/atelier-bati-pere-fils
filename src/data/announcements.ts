@@ -102,7 +102,7 @@ export const announcements: Announcement[] = [
   {
     id: "devis-gratuit",
     title: "Devis gratuit, prix annoncé avant toute intervention",
-    message: `Décrivez votre problème en 2 minutes : ${delais.reponseDevisPhrase.toLowerCase()}. En urgence, appelez-nous : arrivée en moyenne ${delais.arriveeCourte}, 24h/24 et 7j/7.`,
+    message: `Décrivez votre problème en 2 minutes : ${delais.reponseDevisPhrase.toLowerCase()}. En urgence, appelez-nous : arrivée ${delais.arriveeSecteur}, 24h/24 et 7j/7.`,
     type: "info",
     layout: "html",
     enabled: false,

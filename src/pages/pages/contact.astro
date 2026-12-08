@@ -14,7 +14,7 @@ const schema = {
   about: { "@id": `${company.url}/#entreprise` },
 };
 const canaux = [
-  { icon: "fa-solid fa-phone", titre: "Téléphone", texte: company.telephone, href: `tel:${company.telephoneLien}`, note: `Urgence 24h/24 · arrivée généralement ${delais.arriveeUrgence}` },
+  { icon: "fa-solid fa-phone", titre: "Téléphone", texte: company.telephone, href: `tel:${company.telephoneLien}`, note: `Urgence 24h/24 · arrivée ${delais.arriveeSecteur}` },
   { icon: "fa-brands fa-whatsapp", titre: "WhatsApp", texte: "Écrire sur WhatsApp", href: company.whatsapp, note: "Photo de la serrure ou de la porte bienvenue" },
   { icon: "fa-solid fa-envelope", titre: "E-mail", texte: company.email, href: `mailto:${company.email}`, note: `Réponse sous ${delais.reponseDevis}` },
 ];

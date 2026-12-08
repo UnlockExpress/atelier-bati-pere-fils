@@ -67,7 +67,7 @@ export const navMenus: NavMenu[] = [
         ],
       },
     ],
-    feature: { art: "serrure", title: "Bloqué dehors ?", text: `Intervention 24h/24, arrivée généralement ${delais.arriveeUrgence}. Prix annoncé avant de commencer.`, cta: { label: "Tous les services", href: "/pages/services" } },
+    feature: { art: "serrure", title: "Bloqué dehors ?", text: `Intervention 24h/24, arrivée ${delais.arriveeSecteur}. Prix annoncé avant de commencer.`, cta: { label: "Tous les services", href: "/pages/services" } },
   },
   {
     id: "tarifs",

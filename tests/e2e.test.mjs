@@ -70,3 +70,22 @@ test("pas de défilement horizontal sur mobile", async () => {
   }
   await ctx.close();
 });
+
+test("chatbot mobile : pas de clavier à l'ouverture, début de réponse visible", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true });
+  await ctx.route("https://api.web3forms.com/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: '{"success":true}' }));
+  const p = await ctx.newPage();
+  await p.addInitScript(() => { try { sessionStorage.setItem("atelier-bati-announcement-shown", "true"); } catch {} });
+  await p.goto(`${base}/pages/faq`);
+  await p.getByText("Tout refuser").first().click().catch(() => {});
+  await p.click("[data-chat-open]");
+  await p.waitForTimeout(600);
+  const focusInInput = await p.evaluate(() => !!document.activeElement?.closest(".chatbot-input"));
+  assert.equal(focusInInput, false, "le champ ne doit pas prendre le focus (clavier) à l'ouverture sur mobile");
+  const top = await p.evaluate(() => document.querySelector(".chatbot-log").scrollTop);
+  assert.equal(top, 0, "le message d'accueil doit rester visible");
+  await p.fill("#chatbot-text", "je peux payer par cb ?");
+  await p.keyboard.press("Enter");
+  await p.waitForFunction(() => document.querySelector(".chatbot-log")?.textContent.includes("carte bancaire, espèces ou virement"), null, { timeout: 8000 });
+  await ctx.close();
+});

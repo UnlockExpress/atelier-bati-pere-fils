@@ -4,7 +4,7 @@ name: CI
 # N'écrase pas votre workflow de déploiement GitHub Pages : ce fichier ne publie rien.
 on:
   push:
-    branches: [main, migration/astro]
+    branches: [main]
   pull_request:
 
 concurrency:
